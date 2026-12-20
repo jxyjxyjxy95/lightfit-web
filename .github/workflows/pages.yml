@@ -1,0 +1,61 @@
+name: Deploy LightFit with Sakura icon
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: lightfit-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Render the Sakura home-screen icon
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          from math import cos, sin, pi, hypot
+          from struct import pack
+          import zlib
+          size = 180
+          vectors = [(cos(i*2*pi/5-pi/2), sin(i*2*pi/5-pi/2)) for i in range(5)]
+          raw = bytearray()
+          for row in range(size):
+              raw.append(0)
+              for col in range(size):
+                  x, y = (col-89.5)/size, (row-89.5)/size
+                  fade = min(1, hypot(x+.4,y+.45))
+                  color = (255, round(244-45*fade), round(249-18*fade))
+                  if hypot(x,y) < .344:
+                      color = (255, 242, 247)
+                  for c,s in vectors:
+                      a,b = x*c+y*s, y*c-x*s
+                      if ((a-.151)/.14)**2+(b/.108)**2 < 1 and not (a>.247 and abs(b)<(a-.247)*.58):
+                          color = (249, round(128+155*a), round(164+75*a))
+                          break
+                  if hypot(x,y)<.038 or any(hypot(x-.064*c,y-.064*s)<.009 for c,s in vectors):
+                      color = (255,244,217)
+                  raw.extend(color)
+          def chunk(kind,data):
+              return pack('>I',len(data))+kind+data+pack('>I',zlib.crc32(kind+data))
+          png=bytes.fromhex('89504e470d0a1a0a')+chunk(b'IHDR',pack('>IIBBBBB',size,size,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(raw))+chunk(b'IEND',b'')
+          Path('_site/apple-touch-icon.png').write_bytes(png)
+          page=Path('_site/index.html')
+          html=page.read_text()
+          assert '<title>' in html
+          tags='<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="轻燃 Fit">'
+          page.write_text(html.replace('<title>',tags+'<title>',1))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
