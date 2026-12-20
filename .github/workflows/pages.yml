@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -53,8 +53,20 @@ jobs:
           html=page.read_text()
           assert '<title>' in html
           tags='<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="轻燃 Fit">'
-          page.write_text(html.replace('<title>',tags+'<title>',1))
+          if 'rel="apple-touch-icon"' not in html:
+              page.write_text(html.replace('<title>',tags+'<title>',1))
           PY
+      - name: Save icon and its reference in the main branch
+        run: |
+          cp _site/apple-touch-icon.png apple-touch-icon.png
+          cp _site/index.html index.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- apple-touch-icon.png index.html
+          if ! git diff --cached --quiet; then
+            git commit -m 'Store the LightFit home screen icon'
+            git push origin HEAD:main
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
