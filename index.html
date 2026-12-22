@@ -201,9 +201,6 @@ body #classic #stats>div:before{display:none}
 #stats em{font-style:normal;font-size:10px}
 #classic #rings circle:nth-child(odd){stroke:#fff;stroke-opacity:1}
 #classic #rings circle:nth-child(even){transition:stroke-dasharray .36s}
-#views{display:flex;gap:3px;border-radius:17px;background:#ffffffba;padding:3px}
-#views button{flex:1;padding:3px;min-height:33px;font-size:12px;border-radius:14px;background:none;color:#744d63}
-#views [aria-pressed=true]{color:var(--p);background:var(--soft)}
 #count{font-weight:600}
 #targets,#ringInfo:empty,.hero small:has(>#targets){display:none}
 #week button[data-done=true]:after{display:none}
@@ -320,7 +317,6 @@ body[data-look] #machine{margin:12px 0;min-width:0;gap:8px}
 body[data-look=A][data-v="4"] #companion{border-radius:28px}
 body[data-look] #companion{background:linear-gradient(145deg,#e4f9ee,#fff6ef 60%,var(--soft))!important}
 body[data-look] #companion.sleep{background:linear-gradient(135deg,#e4e4ff,#fff1f5)!important}
-body[data-look] #views button{min-height:40px}
 #classic #stats em{font-size:11px}
 #classic #stats>div{line-height:1.4}
 body[data-look] #list .habit{overflow-wrap:anywhere}
@@ -589,7 +585,6 @@ function fx(el){
  for(let i=0;i<12;i++){let p=document.createElement('i'),a=i*Math.PI/6;p.style.cssText='top:'+(b.y+b.height/2)+'px;left:'+(b.x+b.width/2)+'px;background:'+shades[i%5]+';--x:'+Math.cos(a)*74+'px;--y:'+(Math.sin(a)*62-24)+'px';$('burst').append(p);setTimeout(()=>p.remove(),780)}
 }
 const front=document.querySelector('article'),hero=front.querySelector('.hero'),waterCard=$('waterline').closest('section'),weekCard=$('week').closest('section'),tiles=Array.from(front.querySelectorAll('.summaryTile')),tasksCard=$('list').closest('section')
-inject(hero,'beforeend','<div id="views"></div>')
 inject(hero,'beforebegin','<div id="care" class="wide"></div><div class="wide" id="machine"><svg viewBox="0 0 100 112"><defs><radialGradient id="glass" cx=".3" cy=".24"><stop stop-color="white"/><stop offset="1" stop-color="#cdeafe"/></radialGradient></defs><path d="M21 62H79L91 101Q90 109 81 109H19Q10 109 9 101Z" fill="#ef6289"/><circle cx="50" cy="41" r="39" fill="url(#glass)" stroke="white" stroke-width="4"/><g id="balls"></g><path d="M25 28Q28 19 39 16" stroke="white" fill="none" stroke-width="6" stroke-linecap="round"/><rect x="32" y="82" width="36" height="22" rx="10" fill="#932d5c"/><g id="prize"></g></svg><div><button id="lucky" disabled aria-live="polite">今天先做哪一项？</button><button id="roll">抽一颗扭蛋</button></div></div>')
 inject($('homeGapParts'),'afterend','<span id="equiv"></span>')
 inject($('meal'),'beforebegin','<div id="mealTags" class="shortcuts"></div><div id="foodsNow" class="shortcuts"></div>')
@@ -618,7 +613,6 @@ $('draw').addEventListener('click',()=>{
 })
 $('lucky').onclick=()=>$('pick').click()
 $('balls').innerHTML=[[29,53],[48,62],[70,52],[48,42],[31,32],[64,28]].map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><circle r="11" fill="'+shades[i%5]+'"/><path d="M-10 -3L10 3" stroke="white" stroke-width="2"/><circle cx="-3" cy="-5" r="3" fill="#fff9"/></g>').join('')
-;[4,0,5,3].forEach((v,i)=>{let b=button(['四环','花园','芽芽','拼布'][i],()=>$('studio').querySelector('[data-mode="'+v+'"]').click());b.dataset.view=v;$('views').append(b)})
 function arrange(){
  front.append($('care'),hero,$('companion'),weekCard,waterCard,...tiles,tasksCard)
  $('bar').before($('machine'))
@@ -671,7 +665,6 @@ function polish(){
  }
  if(same&&d.done.length>prevDone)fx($('bar'))
  prevStamp=today;prevRatio=pct;prevDone=d.done.length
- for(let b of $('views').children)b.setAttribute('aria-pressed',String(variant===+b.dataset.view))
  if(variant===4){$('companion').hidden=false;pet()}
  if(!$('companion').hidden)dress()
  $('lucky').textContent='今天先做哪一项？';$('lucky').disabled=true;$('prize').replaceChildren()
