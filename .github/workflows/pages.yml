@@ -21,6 +21,8 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          mkdir -p _site/assets/duole
+          cp assets/duole/*.gif _site/assets/duole/
           python3 - <<'PY'
           from pathlib import Path
           from math import cos, sin, pi, hypot

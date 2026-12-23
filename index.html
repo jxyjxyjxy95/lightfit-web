@@ -160,8 +160,7 @@ section:has(>#clock){background:linear-gradient(145deg,#d7f7ff,#e7dfff)}
 body[data-v="4"] #scene,body[data-v="4"] #readout{display:none}
 #classic{justify-content:space-evenly}
 #companion{background:linear-gradient(#f0ffef,white 55%);padding:15px}
-#level,#petDays{font-size:12px;color:#346950}
-#level{background:#d2f4dc;border-radius:14px;padding:4px 10px}
+#petDays{font-size:12px;color:#346950}
 #bunnyRow{display:grid;grid-template-columns:43% 1fr;align-items:center;gap:8px;margin:0 0 14px}
 #bunny{background:none;padding:0}
 #bunny svg,#patch svg{display:block;width:100%}
@@ -320,9 +319,23 @@ body[data-look] #companion.sleep{background:linear-gradient(135deg,#e4e4ff,#fff1
 #classic #stats em{font-size:11px}
 #classic #stats>div{line-height:1.4}
 body[data-look] #list .habit{overflow-wrap:anywhere}
+
+
+body[data-look] #companion[data-pose]{background:linear-gradient(135deg,#ffeff6,#f0edff)!important;padding:16px;border-radius:26px}
+body[data-look] #companion #bunnyRow{grid-template-columns:minmax(0,124px) minmax(0,1fr);gap:12px;margin:7px 0 0}
+#companion #bunny{background:none;width:124px;max-width:100%;height:124px;padding:0;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+#companion #duoGif{display:block;width:124px;height:124px;max-width:100%;object-fit:contain;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#duoGif:not([src]){visibility:hidden}
+#companion #duoName{font:600 12px system-ui;color:#7e4564;background:#fff9;padding:5px 12px;border-radius:20px}
+#companion #talk{font-size:14px;line-height:1.5;color:#643e5a}
+#companion #petDays{font-size:11px;color:#765868}
+#companion #follow{display:block;font-size:12px;padding:2px 4px;background:none;color:#774462;min-height:36px}
+#companion #carrot{font-size:13px;min-height:40px;padding:6px 10px;background:#ffffffdf;color:#874360}
+#companion #carrot:disabled{opacity:.78}
+@media(max-width:355px){body[data-look] #companion #bunnyRow{grid-template-columns:42% 1fr;gap:6px}#companion #talk{font-size:13px}}
 </style><body data-v="4" data-look="A"><div id="burst"></div><header><b>✿ 轻燃 <i>Fit</i></b><div class=row><input type=date id=day aria-label=记录日期><button onclick=dateToToday()>今天</button></div><div><button class=go onclick="go(8)">元气海报 ↗</button> <button onclick="$('drawer').showModal()">⚙ 设置</button></div></header>
 <div class=shell><nav id=nav></nav><main><h1 id=title></h1>
-<article><section class=hero><div class=row><h2>今天的活动</h2><small id=count></small></div><div id=scene role=img></div><div id=readout></div><div id=classic class=row><svg class=rings viewBox="0 0 160 160" id=rings></svg><div id=stats></div></div><small><span id=targets></span></small><small id=ringInfo></small></section><section class=wide id=companion hidden><div class=row><h2>小兔芽芽</h2><span id=level></span></div><div id=bunnyRow><button id=bunny aria-label="摸摸芽芽"></button><div><b id=talk aria-live=polite></b><div id=petDays></div><button id=carrot>喂胡萝卜</button></div></div><div class=row><b>七日拼布</b><small>✓ 达标</small></div><div id=patch></div></section><section class="wide summaryTile"><h2>运动 − 饮食</h2><b id=homeGap></b><div id=homeGapParts></div><small>仅含记录，不含静息消耗</small></section><section class="wide summaryTile"><h2>体重趋势</h2><div class=row><b id=homeWeight></b><div id=spark aria-label="近七天体重"></div><span id=homeGoal></span><button onclick="go(5)">查看趋势</button></div></section><section class=wide><div class=row id=week></div></section><section class="wide banner"><div><strong id=greet></strong><div id=summary></div></div><div class=bloom><svg viewBox="0 0 120 104" width="100%" aria-hidden="true"><defs><linearGradient id="bloom" x2="0" y2="1"><stop stop-color="#fffdfd"/><stop offset="1" stop-color="#f5a6be"/></linearGradient><g id="petal5"><path transform="rotate(0)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(72)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(144)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(216)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(288)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><circle r="5" fill="#f6bc77"/></g></defs><use href="#petal5" transform="translate(47 55) rotate(-17)"/><use href="#petal5" transform="translate(92 26) scale(.55) rotate(20)"/><path fill="#f7b5c7" d="M83 82Q83 63 104 65Q101 79 83 82M10 25Q3 10 16 6Q20 20 10 25"/></svg></div><div class=flower>✿</div></section><section class=wide><h2>饮水与站立 · <span id=watergoal></span></h2><div id=waterline></div><div class=row><button onclick="quick('饮水（ml）',250)">饮水 +250 ml · <span id=homeWater></span></button><button onclick="quick('站立',1)">记一次站立 · <span id=homeStand></span></button></div></section><section class=wide><div class=row><b>打卡</b><button id=draw>抽一项 ⚄</button><span id=pts></span></div><button id=pick></button><progress id=bar></progress><div id=list></div><form id=habit><input placeholder="自定义运动或习惯" maxlength=35 required><select required aria-label="打卡任务类型"><option value="">是否为运动？</option><option value="habit">普通习惯</option><option value="exercise">运动</option></select><button>＋ 添加</button></form><small>每项 +10 · 运动同步训练</small></section></article>
+<article><section class=hero><div class=row><h2>今天的活动</h2><small id=count></small></div><div id=scene role=img></div><div id=readout></div><div id=classic class=row><svg class=rings viewBox="0 0 160 160" id=rings></svg><div id=stats></div></div><small><span id=targets></span></small><small id=ringInfo></small></section><section class=wide id=companion hidden><div class=row><h2>萌宝哆乐</h2><strong id="duoName"></strong></div><div id=bunnyRow><button id=bunny aria-label="点击哆乐切换动作"><img id="duoGif" width="124" height="124" alt="哆乐" draggable="false"></button><div><b id=talk aria-live=polite></b><div id=petDays></div><button id=carrot>陪哆乐吃饭</button><button id="follow" type="button">点哆乐换动作</button></div></div><div class=row><b>七日拼布</b><small>✓ 达标</small></div><div id=patch></div></section><section class="wide summaryTile"><h2>运动 − 饮食</h2><b id=homeGap></b><div id=homeGapParts></div><small>仅含记录，不含静息消耗</small></section><section class="wide summaryTile"><h2>体重趋势</h2><div class=row><b id=homeWeight></b><div id=spark aria-label="近七天体重"></div><span id=homeGoal></span><button onclick="go(5)">查看趋势</button></div></section><section class=wide><div class=row id=week></div></section><section class="wide banner"><div><strong id=greet></strong><div id=summary></div></div><div class=bloom><svg viewBox="0 0 120 104" width="100%" aria-hidden="true"><defs><linearGradient id="bloom" x2="0" y2="1"><stop stop-color="#fffdfd"/><stop offset="1" stop-color="#f5a6be"/></linearGradient><g id="petal5"><path transform="rotate(0)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(72)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(144)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(216)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(288)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><circle r="5" fill="#f6bc77"/></g></defs><use href="#petal5" transform="translate(47 55) rotate(-17)"/><use href="#petal5" transform="translate(92 26) scale(.55) rotate(20)"/><path fill="#f7b5c7" d="M83 82Q83 63 104 65Q101 79 83 82M10 25Q3 10 16 6Q20 20 10 25"/></svg></div><div class=flower>✿</div></section><section class=wide><h2>饮水与站立 · <span id=watergoal></span></h2><div id=waterline></div><div class=row><button onclick="quick('饮水（ml）',250)">饮水 +250 ml · <span id=homeWater></span></button><button onclick="quick('站立',1)">记一次站立 · <span id=homeStand></span></button></div></section><section class=wide><div class=row><b>打卡</b><button id=draw>抽一项 ⚄</button><span id=pts></span></div><button id=pick></button><progress id=bar></progress><div id=list></div><form id=habit><input placeholder="自定义运动或习惯" maxlength=35 required><select required aria-label="打卡任务类型"><option value="">是否为运动？</option><option value="habit">普通习惯</option><option value="exercise">运动</option></select><button>＋ 添加</button></form><small>每项 +10 · 运动同步训练</small></section></article>
 <article><section class=wide><h2>我的运动</h2><button onclick="go(2)">打开运动列表与视频收藏</button></section><section><h2>自由训练</h2><div id=clock>00:00:00</div><div class=chips><button id=start class=go>开始</button><button id=reset>重置</button><button id=fillTime>填入时长</button></div><small>保持页面打开 · 暂停后可调整</small></section><section><h2>记录运动</h2><form id=exercise><input list=sports placeholder=运动名称 required maxlength=35><datalist id=sports></datalist><select><option>低强度</option><option>中强度</option><option>高强度</option></select><input type=number placeholder=分钟 min=1 max=1440 required><input type=number placeholder=消耗千卡 min=0 max=9999 required><button class=go>保存并打卡</button></form></section><section class=wide><h2>最近训练</h2><div id=recent></div></section></article>
 <article><section class=wide><h2>选择课程</h2><div class=chips><input id=courseFilter placeholder="搜索或输入新运动名称" maxlength=40><select id=intensity><option>低强度</option><option>中强度</option><option>高强度</option></select></div><div class=chips><button id=addCourse>＋ 添加运动</button><label><input type=checkbox id=onlyFav style="width:20px;vertical-align:middle">仅看收藏</label></div><small>点运动名称打开教学。收藏后直达对应视频。</small><div id=courses></div></section><section class=wide><h2>本日计划</h2><div id=plan></div><form id=planForm><input required maxlength=60 placeholder=添加本日计划><button>添加</button></form><button id=rest>标记休息日</button></section></article>
 <article><section><div class=row><b>饮食日记</b><span id=intake></span></div><form id=meal><select><option>早餐</option><option>午餐</option><option>晚餐</option><option>加餐</option></select><input id=dish list=foods placeholder="搜索或填写菜品" maxlength=35 required><datalist id=foods></datalist><input id=grams type=number min=1 max=9999 value=100 required aria-label=克数>克<input id=cal type=number min=0 max=1000 step=0.1 placeholder=千卡/100克 required><button class=go id=addFood>添加</button></form><small>按 100 克估算</small></section><section><h2>常吃与自定义</h2><div id=faves class=chips></div><button id=copyMeal>复制昨天饮食</button></section><section class=wide><h2>食谱灵感</h2><div id=recipes class=chips></div><form id=recipe><input required placeholder="输入食材或菜名"><button>联网查食谱</button></form></section></article>
@@ -330,8 +343,8 @@ body[data-look] #list .habit{overflow-wrap:anywhere}
 <article><section class=wide><h2>体重趋势</h2><button onclick="go(4)">记录体重</button></section><section class=wide><div class=row><select id=metric></select><select id=period><option>7</option><option>14</option><option>30</option><option>90</option></select>天<select id=compare><option>前一周期</option><option>去年同期</option></select></div><div class=num id=mass></div><canvas id=chart width=960 height=350></canvas><small>━ 本期　┄ 对照　断点为缺失</small></section><section class=wide><h2>周报与月报</h2><div id=reports></div></section></article>
 <article><section class=wide><h2>浏览器</h2><p id=courseNote hidden></p><button onclick="chosen=null;go(2)">返回课程</button><div class=chips><button id=home>主页</button><input id=address placeholder="网址或 B 站关键词"><button class=go id=visit>访问</button><button id=outside>在浏览器新标签打开</button><button id=star>收藏</button></div><div id=links class=chips></div><small>网页拒绝内嵌或要登录时，请点「在浏览器新标签打开」，在官网完成操作。登录由浏览器和网站管理。</small><iframe title=网站预览 id=webView sandbox="allow-forms allow-scripts allow-same-origin allow-presentation" referrerpolicy=no-referrer allowfullscreen></iframe></section></article>
 <article><section><h2>我的成就</h2><div id=awards></div></section><section><h2>个人挑战</h2><div id=challenges></div><form id=challenge><input required placeholder=挑战名称 maxlength=32><input type=number placeholder=目标打卡次数 min=1 max=999 required><button>创建</button></form></section></article>
-<article><section style="text-align:center"><canvas width=1080 height=1440 id=art></canvas></section><section><h2>元气海报</h2><select id=stylePoster><option>樱花奶油</option><option>薄荷日光</option><option>蜜桃晚霞</option><option>薰衣草</option><option>夜间活力</option><option selected>樱花拍立得</option><option>蜜桃杂志</option><option>极光磨砂</option><option>芽芽贴纸</option><option>暗夜霓虹</option></select><div class=chips><input id=motto placeholder=自定义寄语 maxlength=28></div><label><input style="width:auto" type=checkbox id=delta>显示累计体重变化</label><p><button class=go onclick="download($('art').toDataURL(),'轻燃-'+date()+'.png')">保存高清 PNG</button></p></section></article>
-<article><section class=wide><h2>设置</h2><div class=chips><button onclick="$('drawer').showModal()">外观与浏览器设置</button><button onclick="go(6)">浏览器</button><button onclick="go(8)">元气海报</button><button onclick="$('moreMenu').showModal()">其他功能</button></div></section><section><h2>当日明细</h2><div id=logs></div></section><section><h2>本机数据</h2><p id=storage>记录保存在当前浏览器，清理前请导出。步数需手动录入。首页偏好与喂食记录单独保存在本机，不随备份导出。</p><button id=backup>导出 JSON 备份</button><p>支持导入 iPhone 轻燃 journal.json（合并并去重），或网页版 JSON 备份（替换）。</p><input id=restore type=file accept=.json style="width:100%"></section></article></main></div>
+<article><section style="text-align:center"><canvas width=1080 height=1440 id=art></canvas></section><section><h2>元气海报</h2><select id=stylePoster><option>樱花奶油</option><option>薄荷日光</option><option>蜜桃晚霞</option><option>薰衣草</option><option>夜间活力</option><option selected>樱花拍立得</option><option>蜜桃杂志</option><option>极光磨砂</option><option>哆乐贴纸</option><option>暗夜霓虹</option></select><div class=chips><input id=motto placeholder=自定义寄语 maxlength=28></div><label><input style="width:auto" type=checkbox id=delta>显示累计体重变化</label><p><button class=go onclick="download($('art').toDataURL(),'轻燃-'+date()+'.png')">保存高清 PNG</button></p></section></article>
+<article><section class=wide><h2>设置</h2><div class=chips><button onclick="$('drawer').showModal()">外观与浏览器设置</button><button onclick="go(6)">浏览器</button><button onclick="go(8)">元气海报</button><button onclick="$('moreMenu').showModal()">其他功能</button></div></section><section><h2>当日明细</h2><div id=logs></div></section><section><h2>本机数据</h2><p id=storage>记录保存在当前浏览器，清理前请导出。步数需手动录入。首页偏好与陪餐记录单独保存在本机，不随备份导出。</p><button id=backup>导出 JSON 备份</button><p>支持导入 iPhone 轻燃 journal.json（合并并去重），或网页版 JSON 备份（替换）。</p><input id=restore type=file accept=.json style="width:100%"></section></article></main></div>
 <div id=dock></div><dialog id=moreMenu><div class=row><b>更多功能</b><button onclick="$('moreMenu').close()">关闭</button></div><div id=moreLinks></div></dialog><dialog id=checkWorkout><h2>运动打卡</h2><p id=checkWorkoutName></p><form id=checkWorkoutForm style="display:grid"><label>运动时长（分钟） <input name=minutes type=number min=1 max=1440 required inputmode=numeric></label><label>运动消耗（千卡） <input name=energy type=number min=0 max=20000 step=any required inputmode=decimal></label><div class=chips><button type=button onclick="$('checkWorkout').close()">取消</button><button class=go>保存并打卡</button></div></form></dialog><dialog id=videoDialog><h2>收藏到「<span id=videoName></span>」</h2><p>在 B 站视频页点分享 → 复制链接，回到这里粘贴。再次点运动名就能直接打开。</p><form id=videoForm><input style="width:100%" required id=videoInput placeholder="粘贴视频网址或整段分享文案"><p id=badURL role=alert></p><div class=chips><button type=button onclick="$('videoDialog').close()">取消</button><button class=go>保存视频</button></div></form></dialog><dialog id=drawer><div class=row><b>个性设置</b><button onclick="$('drawer').close()">完成 ×</button></div><h2>首页样式</h2><div id=studio></div><h2>主题颜色</h2><div id=themes></div><h2>个人目标</h2><div id=prefs></div><h2>浏览器设置</h2><select id=homepage><option value="https://www.bilibili.com/">哔哩哔哩</option><option value="https://www.xiachufang.com/">下厨房</option><option value="https://www.bing.com/">必应</option><option value="custom">自定义 HTTPS 主页</option></select><p><input id=customHome style="width:100%" placeholder="https://…"></p><label>优先使用外部浏览器<input type=checkbox id=external style="flex:0 0 auto"></label><button id=setHome>保存浏览器设置</button><p><a href="https://passport.bilibili.com/" target=_blank rel=noopener>去 B 站登录 / 找回密码 ↗</a></p><a href="https://account.bilibili.com/" target=_blank rel=noopener>B 站账号中心 · 修改密码 ↗</a><p><small>轻燃不读取或保存第三方密码。需要保持登录时，请在同一浏览器的普通窗口登录官网。</small></p><button onclick="$('drawer').close();go(9)">本机数据与备份</button></dialog><div role=status id=toast></div><script>
 
 const $=id=>document.getElementById(id),date=()=>$('day').value,iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),key='lightfit.win.v1';let db={tasks:['动感单车','跳绳','拉伸放松','23点前早睡'],days:{}},tm,canSave=true;
@@ -345,7 +358,7 @@ function dateToToday(){$('day').max=$('day').value=iso(new Date());render()}
 $('day').onchange=()=>{if(!date()||date()>$('day').max)return dateToToday();render()};$('compare').onchange=()=>render();
 function button(t,fn){let b=document.createElement('button');b.textContent=t;b.onclick=fn;return b}
 function complete(n){if([...db.tasks,...(data().plan||[])].some(t=>sameActivity(t,n))&&!isDone(n))data().done.push(n)}
-function form(id,fn){let f=$(id);f.onsubmit=e=>{e.preventDefault();let a=Array.from(f.querySelectorAll('input,select'),x=>x.value.trim());if(a.includes(''))return;if(fn(...a)===false)return;f.reset();$('addFood').textContent='添加';save('已记录 ✓')}}
+function form(id,fn){let f=$(id);f.onsubmit=e=>{e.preventDefault();let a=Array.from(f.querySelectorAll('input,select'),x=>x.value.trim());if(a.includes(''))return;if(fn(...a)===false)return;if(id==='exercise')eventPose(1);if(id==='meal')eventPose(3);if(id==='bodyForm')eventPose(a[0]==='饮水（ml）'?2:a[0]==='睡眠（小时）'?4:a[0]==='站立'?1:5);f.reset();$('addFood').textContent='添加';save('已记录 ✓')}}
 
 function activityName(name){return name.trim().replace(/\s*·\s*[低中高]强度$/,'').trim()}
 function activityKey(name){return activityName(name).normalize('NFKC').toLowerCase()}
@@ -362,9 +375,9 @@ function checkActivity(name,exercise=isExercise(name),backfill=false){
     if(record&&!confirm('撤销本次打卡及关联的训练记录？'))return;
     data().done=data().done.filter(n=>!sameActivity(n,name));
     if(record)data().items=data().items.filter(i=>i!==record);
-    save('已撤销打卡');return;
+    eventPose(null);save('已撤销打卡');return;
   }
-  if(!exercise){data().done.push(name);save('已打卡');return}
+  if(!exercise){data().done.push(name);eventPose(name==='23点前早睡'?4:null);if(name!=='23点前早睡')eventPose(5);save('已打卡');return}
   const field=$('checkWorkoutForm');field.reset();$('checkWorkoutName').textContent=(backfill?'补录已打卡运动 · ':'')+name;
   const selectedDate=date();
   field.onsubmit=event=>{
@@ -373,7 +386,7 @@ function checkActivity(name,exercise=isExercise(name),backfill=false){
     if(!field.reportValidity()||!Number.isFinite(m)||!Number.isFinite(v)||m<=0||v<0)return;
     markExercise(name);if(!backfill)data().done.push(name);
     data().items.push({k:'运动',title:name,m,v,checkin:activityKey(name)});
-    $('checkWorkout').close();save('训练已记录并打卡');
+    $('checkWorkout').close();eventPose(1);save('训练已记录并打卡');
   };
   $('checkWorkout').showModal();
 }
@@ -384,13 +397,13 @@ function latestWeight(){return Object.keys(db.days).filter(d=>d<=date()).sort().
 function render(){let {done,items}=data(),n=done.length,taskNames=[...new Map([...(data().plan||[]),...db.tasks].map(t=>[activityKey(t),activityName(t)])).values()],checked=taskNames.filter(isDone).length,goals=[8,db.cfg.steps,db.cfg.mins,db.cfg.kcal],values=[sum('站立'),last(date(),'步数')||0,minutes(),sum('运动')],colors=cfg.theme>=6?['#d75784','#398e84','#8770bf','#b74c70']:['#ff9c74','#bef091','#72daf2','#ffc4db'];$('count').textContent=items.filter(i=>i.k==='运动').length+' 次训练';$('stats').innerHTML=values.map((v,i)=>'<div style="color:'+colors[i]+'"><b>'+v+'</b> '+['次站立','步','分钟','运动千卡'][i]+'</div>').join('');$('rings').innerHTML=values.map((v,i)=>'<circle cx="80" cy="80" r="'+(72-i*16)+'" stroke="#ffffff25" stroke-width="12" fill="none"/><circle transform="rotate(-90 80 80)" cx="80" cy="80" r="'+(72-i*16)+'" stroke="'+colors[i]+'" stroke-width="12" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="'+Math.min(100,v/goals[i]*100)+' 100"/>').join('');$('pts').textContent=n+' / '+db.tasks.length+' · '+n*10+' 元气值';$('bar').value=checked/Math.max(1,taskNames.length);$('pts').textContent=checked+' / '+taskNames.length+' · '+n*10+' 元气值';const pending=taskNames.filter(t=>isDone(t)&&isExercise(t)&&!hasTraining(t));
 $('ringInfo').replaceChildren((pending.length?'有 '+pending.length+' 项已打卡运动缺少训练数据 ':''));
 if(pending.length)$('ringInfo').append(button('补录 '+pending[0],()=>checkActivity(pending[0],true,true)));
-$('list').replaceChildren();$('sports').replaceChildren();db.library.filter(c=>!db.tasks.includes(c.n)).forEach(c=>$('sports').append(new Option(c.n,c.n)));taskNames.forEach(t=>{let yes=isDone(t),b=button((yes?'✓　':'○　')+t,()=>checkActivity(t));b.className='habit'+(yes?' on':'');let wrap=document.createElement('div'),del=button('移除',()=>{if(confirm('从常用任务中移除？历史打卡保留。')){db.tasks=db.tasks.filter(x=>x!==t);save('已移除')}});del.className='action';wrap.append(b);if(yes&&isExercise(t)&&!hasTraining(t))wrap.append(button('补录运动',()=>checkActivity(t,true,true)));if(db.tasks.includes(t)){if(!isExercise(t)&&t!=='23点前早睡')wrap.append(button('设为运动',()=>{markExercise(t);save('已设为运动任务')}));wrap.append(del)}$('list').append(wrap);$('sports').append(new Option(t,t))});$('logs').replaceChildren();if(!items.length)$('logs').textContent='暂无记录';items.forEach((it,i)=>{let line=document.createElement('div');line.className='row line';line.textContent=it.title+' · '+it.v+(['运动','饮食'].includes(it.k)?' 千卡':'');line.append(button('删除',()=>{if(confirm(it.checkin?'删除此训练并同步取消同名打卡？':'删除此记录？打卡状态独立保留。')){items.splice(i,1);if(it.checkin)data().done=data().done.filter(n=>activityKey(n)!==it.checkin);save('已删除')}}));$('logs').prepend(line)});$('intake').textContent='';$('homeWeight').textContent=(latestWeight()??'暂无体重记录')+(latestWeight()===undefined?'':' 斤');$('homeGoal').textContent='目标 '+cfg.goal+' 斤';$('homeWater').textContent=sum('饮水（ml）')+' ml';$('homeStand').textContent=sum('站立')+' 次';const ready=items.some(i=>i.k==='运动')&&items.some(i=>i.k==='饮食');$('homeGap').textContent=ready?(sum('运动')-sum('饮食'))+' 千卡':'记录运动和饮食后显示';$('homeGapParts').textContent=ready?'运动 '+sum('运动')+' − 摄入 '+sum('饮食')+' 千卡':'';$('mass').textContent=(last(date(),kg)??'—')+' 斤';extra();if(!$("scene").closest("article").hidden){plot();polish();$("watergoal").textContent=cfg.water+" ml 目标"}if(!$('chart').closest('article').hidden)chart();if(!$('art').closest('article').hidden)poster()}
+$('list').replaceChildren();$('sports').replaceChildren();db.library.filter(c=>!db.tasks.includes(c.n)).forEach(c=>$('sports').append(new Option(c.n,c.n)));taskNames.forEach(t=>{let yes=isDone(t),b=button((yes?'✓　':'○　')+t,()=>checkActivity(t));b.className='habit'+(yes?' on':'');let wrap=document.createElement('div'),del=button('移除',()=>{if(confirm('从常用任务中移除？历史打卡保留。')){db.tasks=db.tasks.filter(x=>x!==t);save('已移除')}});del.className='action';wrap.append(b);if(yes&&isExercise(t)&&!hasTraining(t))wrap.append(button('补录运动',()=>checkActivity(t,true,true)));if(db.tasks.includes(t)){if(!isExercise(t)&&t!=='23点前早睡')wrap.append(button('设为运动',()=>{markExercise(t);save('已设为运动任务')}));wrap.append(del)}$('list').append(wrap);$('sports').append(new Option(t,t))});$('logs').replaceChildren();if(!items.length)$('logs').textContent='暂无记录';items.forEach((it,i)=>{let line=document.createElement('div');line.className='row line';line.textContent=it.title+' · '+it.v+(['运动','饮食'].includes(it.k)?' 千卡':'');line.append(button('删除',()=>{if(confirm(it.checkin?'删除此训练并同步取消同名打卡？':'删除此记录？打卡状态独立保留。')){items.splice(i,1);if(it.checkin)data().done=data().done.filter(n=>activityKey(n)!==it.checkin);eventPose(null);save('已删除')}}));$('logs').prepend(line)});$('intake').textContent='';$('homeWeight').textContent=(latestWeight()??'暂无体重记录')+(latestWeight()===undefined?'':' 斤');$('homeGoal').textContent='目标 '+cfg.goal+' 斤';$('homeWater').textContent=sum('饮水（ml）')+' ml';$('homeStand').textContent=sum('站立')+' 次';const ready=items.some(i=>i.k==='运动')&&items.some(i=>i.k==='饮食');$('homeGap').textContent=ready?(sum('运动')-sum('饮食'))+' 千卡':'记录运动和饮食后显示';$('homeGapParts').textContent=ready?'运动 '+sum('运动')+' − 摄入 '+sum('饮食')+' 千卡':'';$('mass').textContent=(last(date(),kg)??'—')+' 斤';extra();if(!$("scene").closest("article").hidden){plot();polish();$("watergoal").textContent=cfg.water+" ml 目标"}if(!$('chart').closest('article').hidden)chart();if(!$('art').closest('article').hidden)poster()}
 function poster(){if($('stylePoster').selectedIndex>=5)return drawPoster();let c=$('art').getContext('2d'),g=c.createLinearGradient(0,0,900,1440);let ix=$('stylePoster').selectedIndex;g.addColorStop(0,['#ffd6e6','#cbffdf','#ffcbac','#d8cafa','#272540'][ix]);g.addColorStop(1,['#fff8e9','#fff8dc','#fff1ef','#fff4ff','#571f49'][ix]);c.fillStyle=g;c.fillRect(0,0,1080,1440);function txt(t,y,s){c.fillStyle=ix===4?'white':'#482239';c.font='bold '+s+'px Microsoft YaHei, sans-serif';c.fillText(t,82,y,910)}txt('LIGHTFIT    /    '+date(),118,40);txt('今日份元气',300,115);['#ff7097','#fbab67','#ac86ee'].forEach((color,i)=>{c.lineCap='round';c.lineWidth=42;c.strokeStyle=color;c.beginPath();c.arc(540,605,211-i*56,Math.PI*(.2+i*.21),Math.PI*(1.93+i*.21));c.stroke()});txt(minutes()+' 分钟',987,110);txt(sum('运动')+' 千卡   /   '+data().done.length+' 项打卡',1090,54);let v=Object.keys(db.days).filter(d=>d<=date()).sort().map(d=>last(d,kg)).filter(Number.isFinite);if($('delta').checked)txt(v.length>1?'较首次记录变化 '+(v.at(-1)-v[0]).toFixed(1)+' 斤':'需至少两天体重记录',1205,45);txt($('motto').value||'每一次坚持，都值得收藏。 ✦',1350,42)}
 function download(url,name){let a=document.createElement('a');a.download=name;a.href=url;a.click()}
 $('backup').onclick=()=>download('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(db)),'LightFit-'+date()+'.json');
 const pages=['你好，元气少女','运动','我的运动','饮食日记','身体记录','趋势','浏览器','成就挑战','元气海报','我的'],themes=[['樱花粉','#b83569','#ffe2ee','#fff5f9'],['葡萄紫','#7251ac','#ede3ff','#faf6ff'],['海盐蓝','#226794','#d6efff','#f2faff'],['蜜桃橙','#b74825','#ffe2cf','#fff6ee'],['薄荷绿','#127064','#d5f6eb','#f1faf7'],['玫瑰红','#94204a','#ffd9df','#fff1f1'],['淡粉樱花','#a94469','#ffeaf2','#fff9fb'],['莓果奶昔','#ab315d','#ffdce6','#fff6f6'],['芋泥粉紫','#795197','#f0e1fa','#fcf7ff'],['蜜桃奶霜','#a34d42','#ffe2d6','#fff8f2'],['薄荷蔷薇','#216d65','#d6f3ea','#f5fffb']],cfg=db.cfg={kcal:400,steps:6000,mins:30,goal:100,water:2000,theme:6,home:'https://www.bilibili.com/',...db.cfg};db.faves??={};db.links??=[];db.challenges??=[];
 function theme(i){cfg.theme=i;document.body.classList.toggle('sakura',i>=6);document.body.classList.toggle('pastel',i>6);document.querySelector('meta[name=theme-color]').content=themes[i][3];['--p','--soft','--bg'].forEach((k,j)=>document.documentElement.style.setProperty(k,themes[i][j+1]));$('themes').replaceChildren();themes.forEach(([n,p],j)=>{let b=button((i===j?'✓ ':'')+n,()=>{theme(j);save('主题已切换')});b.setAttribute('aria-pressed',String(i===j));b.style.background=themes[j][2];b.style.color=p;$('themes').append(b)})}
-const topPages=[0,3,1,5,9];topPages.forEach((i,j)=>{let b=button('',()=>i===-1?$('moreMenu').showModal():go(i));b.innerHTML='<span>'+['☀','♨','◷','↗','♙'][j]+'</span>'+['今日','饮食','运动','趋势','我的'][j];$('dock').append(b)});pages.forEach((p,i)=>{if(!topPages.includes(i))$('moreLinks').append(button(p,()=>{$('moreMenu').close();go(i)}))});function go(i){if(i===1)pills('sportsNow',[...new Set([...(db.exerciseTasks||[]),'动感单车','跳绳','拉伸放松'])].slice(0,6),s=>$('exercise').elements[0].value=s);Array.from($('dock').children).forEach((b,j)=>b.classList.toggle('active',topPages[j]===i||(j===4&&!topPages.includes(i))));document.querySelectorAll('article').forEach((e,j)=>e.hidden=i!==j);Array.from($('nav').children).forEach((b,j)=>b.classList.toggle('active',j===i));$('title').textContent=pages[i];if(i!==6){chosen=null;$('webView').removeAttribute('src')};if(i===6&&!chosen&&!$('webView').hasAttribute('src'))browse(cfg.home);if(i!==8)$('delta').checked=false;window.scrollTo(0,0);syncClock();render()}
+const topPages=[0,3,1,5,9];topPages.forEach((i,j)=>{let b=button('',()=>i===-1?$('moreMenu').showModal():go(i));b.innerHTML='<span>'+['☀','♨','◷','↗','♙'][j]+'</span>'+['今日','饮食','运动','趋势','我的'][j];$('dock').append(b)});pages.forEach((p,i)=>{if(!topPages.includes(i))$('moreLinks').append(button(p,()=>{$('moreMenu').close();go(i)}))});function go(i){if(i===3)eventPose(3);if(i===1)pills('sportsNow',[...new Set([...(db.exerciseTasks||[]),'动感单车','跳绳','拉伸放松'])].slice(0,6),s=>$('exercise').elements[0].value=s);Array.from($('dock').children).forEach((b,j)=>b.classList.toggle('active',topPages[j]===i||(j===4&&!topPages.includes(i))));document.querySelectorAll('article').forEach((e,j)=>e.hidden=i!==j);Array.from($('nav').children).forEach((b,j)=>b.classList.toggle('active',j===i));$('title').textContent=pages[i];if(i!==6){chosen=null;$('webView').removeAttribute('src')};if(i===6&&!chosen&&!$('webView').hasAttribute('src'))browse(cfg.home);if(i!==8)$('delta').checked=false;window.scrollTo(0,0);syncClock();render();refreshDuo()}
 pages.forEach((t,i)=>{let b=button('',()=>go(i));b.innerHTML='<span>'+['✿','◷','▤','♨','♡','↗','◎','☆','▧','☷'][i]+'</span>'+t;$('nav').append(b)});
 for(let [k,t] of Object.entries({goal:'目标体重（斤）',steps:'步数',mins:'活动分钟',kcal:'运动千卡',water:'饮水毫升'})){let l=document.createElement('label'),x=document.createElement('input');l.textContent=t;x.type='number';x.min=0.1;x.step='any';x.value=cfg[k];x.onchange=()=>{if(+x.value>0&&+x.value<1e6){cfg[k]=+x.value;save('目标已更新')}else x.value=cfg[k]};l.append(x);$('prefs').append(l)}
 function safeURL(s){try{let u=new URL(s);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href}catch{}return ''}
@@ -407,8 +420,8 @@ function syncClock(){
 }
 document.addEventListener('visibilitychange',syncClock);$('start').onclick=()=>{if(started){elapsed+=Date.now()-started;started=0}else started=Date.now();$('start').textContent=started?'暂停':'继续';tick();syncClock()};$('reset').onclick=()=>{started=elapsed=0;tick();syncClock();$('start').textContent='开始'};$('fillTime').onclick=()=>{if(started)$('start').click();$('exercise').querySelector('input[type=number]').value=Math.round(elapsed/60000)};
 function shift(n,d=date()){let q=new Date(d+'T12:00');q.setDate(q.getDate()+n);return iso(q)}
-function quick(k,v){data().items.push({k,title:k,v});save('记录成功');if(k==='饮水（ml）'){let w=$('waterline');w.classList.remove('sip');void w.offsetWidth;w.classList.add('sip');if(sum(k)>=cfg.water&&sum(k)-v<cfg.water)fx(w)}}
-form('planForm',addPlan);$('rest').onclick=()=>{data().rest=!data().rest;save('日程已更新')};$('cycle').onsubmit=e=>{e.preventDefault();data().cycle=$('cycle').elements[0].value+' '+$('cycle').elements[1].value;$('cycle').reset();save('已记入所选日期')};form('challenge',(n,v)=>db.challenges.push({n,v:+v,base:allCount()}));function allCount(){return Object.values(db.days).reduce((a,d)=>a+d.done.length,0)}
+function quick(k,v){eventPose(k==='饮水（ml）'?2:1);data().items.push({k,title:k,v});save('记录成功');if(k==='饮水（ml）'){let w=$('waterline');w.classList.remove('sip');void w.offsetWidth;w.classList.add('sip');if(sum(k)>=cfg.water&&sum(k)-v<cfg.water)fx(w)}}
+form('planForm',addPlan);$('rest').onclick=()=>{data().rest=!data().rest;eventPose(data().rest?4:null);save('日程已更新')};$('cycle').onsubmit=e=>{e.preventDefault();data().cycle=$('cycle').elements[0].value+' '+$('cycle').elements[1].value;$('cycle').reset();save('已记入所选日期')};form('challenge',(n,v)=>db.challenges.push({n,v:+v,base:allCount()}));function allCount(){return Object.values(db.days).reduce((a,d)=>a+d.done.length,0)}
 function line(id,text,...buttons){let div=document.createElement('div'),s=document.createElement('span');s.textContent=text;div.className='row line';div.append(s,...buttons);$(id).append(div)}
 const initialCourses=['动感单车','哑铃划船','跳绳','肩颈拉伸','无跳跃健身操','臀桥','核心训练','瑜伽放松','室内健走','徒手深蹲','有氧搏击'];db.library??=initialCourses.map(n=>({n,url:''}));let chosen=null,editing=null;
 function videoURL(raw){let urls=raw.match(/https:\/\/[^\s，。！】）<>"']+/gi)||[];for(let s of urls){try{let u=new URL(s);if(u.username||u.password||u.port)continue;let h=u.hostname;if(h==='b23.tv'&&/^\/[A-Za-z0-9]+\/?$/.test(u.pathname))return u.origin+u.pathname;if((h==='bilibili.com'||h.endsWith('.bilibili.com'))&&h!=='search.bilibili.com'&&u.pathname.length>1){let p=u.searchParams.get('p');return u.origin+u.pathname+(p&&/^\d+$/.test(p)?'?p='+p:'')}}catch{}}return ''}
@@ -418,7 +431,7 @@ function courseVisit(c,search=false){chosen=c;let u=!search&&c.url?c.url:'https:
 function courses(){let level=$('intensity').value,box=$('courses'),q=$('courseFilter').value.trim().toLowerCase();box.replaceChildren();$('courseNote').hidden=!chosen;$('courseNote').textContent=chosen?'当前运动 · '+chosen.n+'　点击收藏可绑定视频':'';$('star').textContent=chosen?'★ 收藏到运动':'收藏';for(let c of db.library){let n=c.n;if(!n.toLowerCase().includes(q)||($('onlyFav').checked&&!c.url))continue;let r=document.createElement('div');r.className='line chips';let open=button((c.url?'★ ':'▷ ')+n,()=>courseVisit(c));open.className='go';r.append(open,button(isDone(n)?'已打卡 · 撤销':'打卡',()=>checkActivity(n,true)),button('加入计划',()=>{addPlan(n);save('已加入计划与今日打卡')}),button('开始',()=>{go(1);$('exercise').elements[0].value=n;$('exercise').elements[1].value=level}),button('B站搜索',()=>courseVisit(c,true)),button(c.url?'换视频':'☆ 收藏',()=>favorite(c)));if(c.url)r.append(button('取消收藏',()=>{if(confirm('解除与这个视频的绑定？')){c.url='';save('已解除')}}));let del=button('移除',()=>{if(confirm('从课程移除「'+n+'」及其视频？训练记录保留。')){if(chosen===c)chosen=null;db.library=db.library.filter(x=>x!==c);save('课程已移除')}});del.className='action';r.append(del);box.append(r)}if(!box.children.length)box.textContent='没有匹配的课程，试试添加运动或关闭仅看收藏。'}
 $('addCourse').onclick=()=>{let n=$('courseFilter').value.trim();if(!n)return alert('先在搜索框输入新运动名称');if(db.library.some(c=>c.n.toLowerCase()===n.toLowerCase()))return alert('已有同名运动');db.library.unshift({n,url:''});$('courseFilter').value='';$('onlyFav').checked=false;save('已添加 '+n)};$('onlyFav').onchange=courses;
 $('courseFilter').oninput=courses;$('intensity').onchange=courses;
-$('copyMeal').onclick=()=>{let a=db.days[shift(-1)]?.items.filter(i=>i.k==='饮食')||[];if(!a.length)return alert('昨天没有记录');if(confirm('追加昨天的 '+a.length+' 条饮食？')){data().items.push(...a);save('已复制')}};
+$('copyMeal').onclick=()=>{let a=db.days[shift(-1)]?.items.filter(i=>i.k==='饮食')||[];if(!a.length)return alert('昨天没有记录');if(confirm('追加昨天的 '+a.length+' 条饮食？')){data().items.push(...a);eventPose(3);save('已复制')}};
 $('recipe').onsubmit=e=>{e.preventDefault();window.open('https://www.xiachufang.com/search/?keyword='+encodeURIComponent($('recipe').elements[0].value+' 减脂'),'_blank','noopener')};for(let n of ['番茄鸡蛋面','鸡胸西兰花','虾仁豆腐','燕麦酸奶杯','菌菇牛肉饭'])$('recipes').append(button(n,()=>{$('recipe').elements[0].value=n;$('recipe').requestSubmit()}));
 const keys=Array.from($('bodyForm').querySelectorAll('option'),o=>o.textContent);[...keys,'运动','饮食','运动分钟'].forEach(k=>$('metric').append(new Option(k,k)));$('metric').onchange=$('period').onchange=()=>chart();
 function metric(d,k){let arr=db.days[d]?.items.filter(i=>i.k===(k==='运动分钟'?'运动':k));if(!arr?.length)return;if(['运动','饮食','运动分钟','饮水（ml）'].includes(k))return arr.reduce((a,i)=>a+(k==='运动分钟'?i.m:i.v),0);return arr.at(-1).v}
@@ -530,7 +543,7 @@ function switchView(i){
  if(i!==4&&!matchMedia('(prefers-reduced-motion:reduce)').matches)$('scene').animate([{opacity:.4,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:230})
 }
 
-;[[4,'经典四环'],[5,'花园 ＋ 七日拼布 ＋ 小兔芽芽'],[0,'花园'],[1,'山径'],[2,'霓虹'],[3,'拼布'],[6,'⚄ 随机换一款']].forEach(([id,label])=>{
+;[[4,'经典四环'],[5,'花园 ＋ 七日拼布 ＋ 萌宝哆乐'],[0,'花园'],[1,'山径'],[2,'霓虹'],[3,'拼布'],[6,'⚄ 随机换一款']].forEach(([id,label])=>{
  let b=button(label,()=>{let v=id===6?(variant+1+Math.floor(Math.random()*5))%6:id
  try{fitStore().setItem(gardenKey,String(v))}catch{}
  switchView(v)
@@ -539,19 +552,110 @@ function switchView(i){
  b.dataset.mode=String(id);$('studio').append(b)
 })
 const fedDays=new Set();try{for(const d of JSON.parse(fitStore().getItem('lightfit.pet.fed.v1')||'[]'))fedDays.add(d)}catch{}
-function pet(){
- const days=Array.from({length:7},(_,i)=>shift(i-6)).filter(day=>db.days[day]?.done?.length).length
- const fed=fedDays.has(date()),count=data().done.length
- $('level').textContent=['小芽','新叶','花苞','盛开'][Math.min(3,Math.floor(days/2))]
- $('petDays').textContent='近 7 天打卡 '+days+' 天 · 当日 '+count+' 项'
- $('talk').textContent=fed?'好甜，谢谢你！':count?'给我一根胡萝卜吧':'一起点亮第一格吧'
- $('carrot').disabled=fed||!count
- $('carrot').textContent=fed?'已喂食 ✓':count?'喂胡萝卜':'打卡后可喂食'
- $('bunny').innerHTML='<svg viewBox="0 0 150 150" aria-hidden="true"><ellipse cx="73" cy="137" rx="59" ry="8" fill="#bce3c6"/><g stroke="#774456" stroke-width="2.5" fill="#fffdf8"><ellipse cx="51" cy="45" rx="15" ry="37" transform="rotate(-14 51 45)"/><ellipse cx="95" cy="44" rx="15" ry="37" transform="rotate(12 95 44)"/><ellipse cx="73" cy="113" rx="36" ry="27"/><rect x="23" y="45" width="100" height="69" rx="34"/></g><g fill="#ffc1ce"><ellipse cx="48" cy="32" rx="7" ry="16"/><ellipse cx="97" cy="31" rx="7" ry="16"/><ellipse cx="41" cy="89" rx="10" ry="6"/><ellipse cx="106" cy="89" rx="10" ry="6"/></g><path d="M52 74v5M94 74v5" stroke="#573544" stroke-width="6" stroke-linecap="round"/><path d="M66 87q4 7 8 0q4 7 8 0" fill="none" stroke="#573544" stroke-width="2.5"/><path d="M75 49Q51 47 55 33Q72 31 75 49Q79 29 95 35Q94 48 75 49" fill="#56b788"/>'+(days>=4?'<g fill="#ff85ac"><circle cx="103" cy="53" r="8"/><circle cx="114" cy="54" r="8"/><circle cx="108" cy="63" r="8"/></g><circle cx="108" cy="56" r="5" fill="#ffdb62"/>':'')+(fed?'<path d="M58 117Q82 106 93 120L61 137Z" fill="#ff923e"/><path d="M85 117l9 -13m-9 13l16 -4" stroke="#49ac6f" stroke-width="5"/>':'')+'</svg>'
+const poses=[
+ ['01_idle','元气中','哆乐来陪你啦，一起点亮第一格吧！'],
+ ['02_workout','运动中','冲呀冲呀！今天也要元气满满地流汗～'],
+ ['03_water','补水中','吨吨吨！记得多喝水，保持满满活力哦～'],
+ ['04_eat','干饭中','好好吃饭，给身体补充能量才有力气运动！'],
+ ['05_sleep','充电中','练完好好休息，呼呼大睡充个满电吧 Zzz'],
+ ['06_success','棒棒哒','哇！今日打卡达成，哆乐给你颁一颗大星星！']
+]
+const gifURL=i=>'./assets/duole/'+poses[i][0]+'.gif'
+const avatar=$('duoGif'),duoCard=$('companion')
+let activePose=0,manualPose=null,duoEvent=null,lastDay='',inFrame=false,lastGoals=null
+function eventPose(state){
+ manualPose=null
+ duoEvent=state===null?null:{day:date(),state}
 }
-function bounce(){ $('bunny').classList.remove('jump');void $('bunny').offsetWidth;$('bunny').classList.add('jump') }
-$('bunny').onclick=()=>{bounce();$('talk').textContent=['耳朵借你捏一下','今天也要好好休息','陪你散散步吧'][Math.floor(Math.random()*3)]}
-$('carrot').onclick=()=>{if(data().done.length&&!fedDays.has(date())){fedDays.add(date());try{fitStore().setItem('lightfit.pet.fed.v1',JSON.stringify([...fedDays]))}catch{fedDays.delete(date());$('talk').textContent='保存失败，请稍后再试';return}pet();dress();bounce()}}
+function achieved(){
+ const rings=sum('站立')>=8 && (last(date(),'步数')||0)>=cfg.steps && minutes()>=cfg.mins && sum('运动')>=cfg.kcal
+ const tasks=[...db.tasks,...(data().plan||[])]
+ return {rings,all:tasks.length>0&&tasks.every(t=>isDone(activityName(t)))}
+}
+function recordedPose(){
+ if(duoEvent?.day===date())return duoEvent.state
+ const d=data(),goals=achieved()
+ if(goals.rings||goals.all)return 5
+ if(d.rest||isDone('23点前早睡'))return 4
+ const match={'运动':1,'站立':1,'饮水（ml）':2,'饮食':3,'睡眠（小时）':4}
+ for(let i=d.items.length-1;i>=0;i--)if(Object.hasOwn(match,d.items[i].k))return match[d.items[i].k]
+ return d.done.length?5:0
+}
+function refreshDuo(){
+ const visible=inFrame&&!document.hidden&&!front.hidden&&!duoCard.hidden&&!document.querySelector('dialog[open]')
+ if(!visible){avatar.removeAttribute('src');return}
+ const url=gifURL(activePose)
+ if(avatar.getAttribute('src')!==url)avatar.src=url
+}
+function checkVisible(){
+ const r=$('bunny').getBoundingClientRect()
+ inFrame=r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth
+ refreshDuo()
+}
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(([e])=>{inFrame=e.isIntersecting&&e.intersectionRatio>0;refreshDuo()},{threshold:[0,.001]})
+ observer.observe($('bunny'))
+}else{
+ addEventListener('scroll',checkVisible,{passive:true});addEventListener('resize',checkVisible)
+}
+const dialogObserver=new MutationObserver(refreshDuo)
+document.querySelectorAll('dialog').forEach(d=>dialogObserver.observe(d,{attributes:true,attributeFilter:['open']}))
+document.addEventListener('visibilitychange',refreshDuo)
+addEventListener('pagehide',()=>avatar.removeAttribute('src'))
+addEventListener('pageshow',checkVisible)
+function showDuo(id,clicked=false){
+ const changed=activePose!==id
+ activePose=id
+ const [,label,words]=poses[id]
+ duoCard.dataset.pose=id
+ $('duoName').textContent=label
+ $('talk').textContent=words
+ $('bunny').setAttribute('aria-label','哆乐 · '+label+'，点击切换动作')
+ $('follow').textContent=manualPose===null?'点哆乐换动作':'回到记录'
+ checkVisible()
+ if((clicked||changed)&&avatar.hasAttribute('src')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ avatar.animate?.([{transform:'scale(.92)'},{transform:'scale(1.06)',offset:.57},{transform:'scale(1)'}],{duration:220,easing:'ease-out'})
+ }
+}
+function pet(){
+ const d=data(),goals=achieved()
+ if(lastDay!==date()){manualPose=null;lastDay=date();lastGoals=null}
+ if(lastGoals&&((!lastGoals.rings&&goals.rings)||(!lastGoals.all&&goals.all)))eventPose(5)
+ lastGoals=goals
+ const days=Array.from({length:7},(_,i)=>shift(i-6)).filter(day=>db.days[day]?.done?.length).length
+ const fed=fedDays.has(date()),count=d.done.length
+ $('petDays').textContent='近 7 天打卡 '+days+' 天 · 当日 '+count+' 项'
+ $('carrot').disabled=fed||!count
+ $('carrot').textContent=fed?'今天已陪哆乐吃饭 ✓':count?'陪哆乐吃饭':'打卡后可陪哆乐吃饭'
+ showDuo(manualPose??recordedPose())
+}
+$('bunny').onclick=()=>{manualPose=(activePose+1)%6;showDuo(manualPose,true)}
+$('follow').onclick=()=>{if(manualPose===null)return $('bunny').click();manualPose=null;showDuo(recordedPose())}
+$('carrot').onclick=()=>{
+ if(!data().done.length||fedDays.has(date()))return
+ fedDays.add(date())
+ try{fitStore().setItem('lightfit.pet.fed.v1',JSON.stringify([...fedDays]))}
+ catch{fedDays.delete(date());$('talk').textContent='保存失败，请稍后再试';return}
+ eventPose(3);pet()
+}
+let posterFrame=null,posterID=-1
+function drawDuoSticker(c){
+ const id=recordedPose()
+ if(posterID!==id){
+  posterID=id;posterFrame=null
+  const pic=new Image()
+  pic.onload=()=>{
+   if(id!==posterID){pic.removeAttribute('src');return}
+   const frame=document.createElement('canvas');frame.width=frame.height=360
+   frame.getContext('2d').drawImage(pic,0,0,360,360)
+   pic.removeAttribute('src');posterFrame=frame
+   if(!$('art').closest('article').hidden&&$('stylePoster').selectedIndex===8)poster()
+  }
+  pic.src=gifURL(id)
+ }
+ if(posterFrame)c.drawImage(posterFrame,674,653,290,290)
+}
+
 $('draw').onclick=()=>{
  let names=[...new Set([...(data().plan||[]),...db.tasks].map(activityName))].filter(n=>!isDone(n))
  if(names.length>1)names=names.filter(n=>n!==pickedName)
@@ -627,23 +731,6 @@ pills('amount',[50,100,150,200].map(n=>n+' g'),s=>{$('grams').value=parseInt(s);
 pills('mealTags',['早餐','午餐','晚餐','加餐'],(s,i)=>$('meal').elements[0].selectedIndex=i)
 $('meal').addEventListener('input',()=>{Array.from($('mealTags').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===$('meal').elements[0].selectedIndex)));Array.from($('amount').children).forEach(b=>b.setAttribute('aria-pressed',String(parseInt(b.textContent)===+$('grams').value)))})
 pills('foodsNow',['苹果','酸奶','燕麦片','水煮蛋'],s=>{$('dish').value=s;$('dish').dispatchEvent(new Event('input',{bubbles:true}))})
-const phrases=['耳朵借你捏一下','今天也要好好休息','下一步，我们慢慢走','你一来，花就开了','我偷偷攒了一点阳光','今天的风很适合散步','做一点也算数','给你一朵小花','你的节奏刚刚好','打个滚，放松一下','收到一颗星星','我的耳朵在给你鼓掌','要不要一起伸个懒腰','今天有你真好','慢一点也能到达','我在这里陪你','来碰个小拳头','今天也有小小进步','晒晒太阳，发会儿呆','送你一颗草莓','晚风和你都很温柔','小兔充电中']
-$('bunny').onclick=()=>{bounce();let hour=new Date().getHours();$('talk').textContent=(data().rest?'休息日':hour<11?'早安':hour<18?'午安':'晚上好')+' · '+phrases[(Math.floor(Math.random()*phrases.length)+data().done.length)%phrases.length]}
-function dress(){
- let svg=$('bunny').querySelector('svg');if(!svg)return
- const d=data(),sleep=isDone('23点前早睡'),juice=sum('饮水（ml）')>=cfg.water/2,sport=d.items.some(i=>i.k==='运动')
- $('companion').classList.toggle('sleep',sleep||d.rest)
- if(d.rest)$('talk').textContent='今天一起慢慢充电'
- svg.querySelector('ellipse:nth-child(1)')?.classList.add('ear')
- let eye=svg.querySelector('path[d^="M52"]');if(eye)eye.remove()
- let star='<path d="M0 -14L4 -5L15 -4L7 3L9 14L0 8L-9 14L-7 3L-15 -4L-4 -5Z" fill="#ffe27b" stroke="#d79b45" stroke-width="1.5"/>'
- svg.innerHTML+='<g class="eye">'+[52,94].map(x=>'<ellipse cx="'+x+'" cy="78" rx="6" ry="7.5" fill="#55324c"/><circle cx="'+(x-2)+'" cy="75" r="2.4" fill="white"/>').join('')+'</g>'+
- (sport?'<path d="M27 63Q72 49 119 63L115 51Q72 34 31 51Z" fill="#ff779c"/><path d="M33 56Q72 43 113 56" fill="none" stroke="#ffe2ea" stroke-width="3"/>':'')+
- (juice?'<g transform="translate(13 92)"><path d="M17 15L24 -5H30" stroke="#388b7f" stroke-width="3" fill="none"/><path d="M2 9H32L29 42H6Z" fill="#ffc775" stroke="white" stroke-width="3"/><circle cx="11" cy="28" r="3" fill="white"/><circle cx="23" cy="18" r="2" fill="white"/></g>':'')+
- (d.done.length>=3?'<g transform="translate(106 107) scale(.85)">'+jewel(13,'#ef6190').replace('class="jelly"','width="35" height="35"')+'</g>':'')+
- (sleep?'<path d="M33 48Q57 -13 126 18L100 35L112 47Q74 35 33 48" fill="#a192ec"/><g transform="translate(125 19)">'+star+'</g>':'')+
- (sleep||d.rest?'<g transform="translate(79 119) scale(1.3)">'+star+'</g>':'')
-}
 let prevStamp='',prevRatio=[],prevDone=0
 function polish(){
  const d=data(),values=[sum('站立'),last(date(),'步数')||0,minutes(),sum('运动')],goals=[8,cfg.steps,cfg.mins,cfg.kcal],pct=values.map((v,i)=>Math.min(1,v/goals[i]))
@@ -666,7 +753,7 @@ function polish(){
  if(same&&d.done.length>prevDone)fx($('bar'))
  prevStamp=today;prevRatio=pct;prevDone=d.done.length
  if(variant===4){$('companion').hidden=false;pet()}
- if(!$('companion').hidden)dress()
+ 
  $('lucky').textContent='今天先做哪一项？';$('lucky').disabled=true;$('prize').replaceChildren()
  $('equiv').textContent=values[3]?'约 '+(values[3]/300).toFixed(1)+' 份甜点能量¹':''
  $('equiv').title='趣味换算，每份按 300 千卡估算'
@@ -689,13 +776,13 @@ function drawPoster(){
  if(i===0){c.fillStyle='white';c.fillRect(50,994,980,395)}
  if(i===2){circ(250,490,185,'#fff5');circ(810,750,210,'#fff5');c.fillStyle='#ffffff45';c.fillRect(85,150,910,1060)}
  text('LIGHTFIT    /    '+date(),100,145,36)
- text(['今日份元气','MOVE  WITH  ME','轻盈时刻','芽芽的运动日记','AFTER GLOW'][i],96,285,i===1?114:96)
+ text(['今日份元气','MOVE  WITH  ME','轻盈时刻','哆乐的运动日记','AFTER GLOW'][i],96,285,i===1?114:96)
  const vals=[sum('站立'),last(date(),'步数')||0,minutes(),sum('运动')],g=[8,cfg.steps,cfg.mins,cfg.kcal]
  for(let j=0;j<4;j++){
  const arc=(n,col)=>{c.beginPath();c.strokeStyle=col;c.lineWidth=46;c.lineCap='round';c.arc(540,628,258-j*59,-Math.PI/2,2*Math.PI*n-Math.PI/2);c.stroke()}
  arc(1,i===4?'#ffffff20':'#ffffffa8');if(vals[j]){c.shadowBlur=18;c.shadowColor=shades[j];arc(Math.min(1,vals[j]/g[j]),i===4?['#ffc360','#58f6be','#ba91ff','#ff75cb'][j]:shades[j]);c.shadowBlur=0}
  }
- if(i===3){for(let x of [734,809]){c.beginPath();c.ellipse(x,738,26,84,0,0,7);c.fillStyle='white';c.fill()}circ(772,832,100,'white');for(let x of [734,809]){circ(x,826,10,ink);circ(x,852,12,'#ffcada')}text('ᴗ',755,870,34)}
+ if(i===3)drawDuoSticker(c)
  c.save();c.translate(890,357);c.rotate(.2);for(let j=0;j<5;j++)circ(43*Math.cos(j*1.257),43*Math.sin(j*1.257),33,'#ff87aa');circ(0,0,22,'#ffe497');c.restore()
  text(minutes()+' 分钟    '+sum('运动')+' 千卡',100,970,62)
  text('打卡 '+data().done.length+' 项     /     '+(sum('运动')/300).toFixed(1)+' 份甜点能量（约 300 千卡/份）',100,1095,37)
