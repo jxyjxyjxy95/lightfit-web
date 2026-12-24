@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#fff5f9"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="轻燃 Fit"><title>轻燃 Fit · 樱花苏打与哆乐</title><style>*{box-sizing:border-box}body{background:#f3f5f0;color:#153e36;margin:0 auto;padding:3vw;max-width:1130px;font:16px/1.6 'Microsoft YaHei',sans-serif}header,.row,form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}header{margin-bottom:24px}b{font-size:21px}small{color:#647a72}main{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}section{padding:24px;border-radius:26px;background:white;margin-bottom:18px}h2{font-size:19px;margin:0 0 16px}button,input,select{font:inherit;color:inherit;padding:10px 13px;border:0;border-radius:13px;background:#eff4f0;max-width:100%}input{min-width:0;width:118px;flex:auto}button{cursor:pointer;font-weight:bold}button:hover{filter:brightness(.94)}button:active{transform:scale(.94)}.go{background:#135848;color:white}.hero{background:#103e35;color:white}.hero small{color:#cdf5df}.rings{width:165px;max-width:50%}.num{font:bold 36px/1.5 Arial}.habit{width:100%;text-align:left;background:white;border:1px solid #e6eee8;margin:5px 0}.on{background:#d5f9dd;animation:pop .35s}@keyframes pop{50%{transform:scale(1.04)}}progress{width:100%;accent-color:#218968}form{margin-top:14px}.line{border-top:1px solid #edf0eb;padding:10px 0;overflow-wrap:anywhere}canvas{width:100%}dialog{border:none;border-radius:24px;width:min(400px,96%);color:inherit}dialog::backdrop{background:#102c26aa}#toast{position:fixed;bottom:6%;left:50%;transform:translateX(-50%);background:#173d35;color:white;border-radius:40px;padding:12px 25px;pointer-events:none}#toast:empty{display:none}@media(max-width:760px){main{display:block}section{padding:18px}} 
+<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#fff8fb"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="轻燃 Fit"><title>轻燃 Fit · 樱花苏打与哆乐</title><style>*{box-sizing:border-box}body{background:#f3f5f0;color:#153e36;margin:0 auto;padding:3vw;max-width:1130px;font:16px/1.6 'Microsoft YaHei',sans-serif}header,.row,form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}header{margin-bottom:24px}b{font-size:21px}small{color:#647a72}main{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}section{padding:24px;border-radius:26px;background:white;margin-bottom:18px}h2{font-size:19px;margin:0 0 16px}button,input,select{font:inherit;color:inherit;padding:10px 13px;border:0;border-radius:13px;background:#eff4f0;max-width:100%}input{min-width:0;width:118px;flex:auto}button{cursor:pointer;font-weight:bold}button:hover{filter:brightness(.94)}button:active{transform:scale(.94)}.go{background:#135848;color:white}.hero{background:#103e35;color:white}.hero small{color:#cdf5df}.rings{width:165px;max-width:50%}.num{font:bold 36px/1.5 Arial}.habit{width:100%;text-align:left;background:white;border:1px solid #e6eee8;margin:5px 0}.on{background:#d5f9dd;animation:pop .35s}@keyframes pop{50%{transform:scale(1.04)}}progress{width:100%;accent-color:#218968}form{margin-top:14px}.line{border-top:1px solid #edf0eb;padding:10px 0;overflow-wrap:anywhere}canvas{width:100%}dialog{border:none;border-radius:24px;width:min(400px,96%);color:inherit}dialog::backdrop{background:#102c26aa}#toast{position:fixed;bottom:6%;left:50%;transform:translateX(-50%);background:#173d35;color:white;border-radius:40px;padding:12px 25px;pointer-events:none}#toast:empty{display:none}@media(max-width:760px){main{display:block}section{padding:18px}}
 :root{--p:#bc3866;--soft:#ffe1ec;--bg:#fff5f8;--ink:#462737}body{max-width:1320px;background:var(--bg);color:var(--ink);padding:24px;font-size:15px}header{position:sticky;top:0;z-index:3;background:var(--bg);padding:12px 0;margin-bottom:12px}header b{color:var(--p);font-size:26px}small,#storage{color:#806f79}input,select,button{background:var(--soft);padding:11px;border:1px solid transparent}input,select{background:white;border-color:#0002}input:focus{outline:2px solid var(--p)}button.go,.active{background:var(--p);color:white}section{box-shadow:0 6px 30px #53244308;border:1px solid #00000009;margin:0;min-width:0}main{display:block}article{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}article[hidden],[hidden]{display:none!important}.wide{grid-column:1/-1}.shell{display:grid;grid-template-columns:172px minmax(0,1fr);gap:24px}nav{position:sticky;top:110px;align-self:start;display:grid;gap:6px}nav button{text-align:left;background:transparent;white-space:nowrap;padding:13px 19px}nav button span{margin-right:14px}nav button:hover{background:var(--soft);color:var(--p)}.hero{background:linear-gradient(135deg,var(--p),color-mix(in srgb,var(--p),#210526 36%));color:white;overflow:hidden}.hero small{color:white}.on{background:var(--soft);color:var(--p)}progress{accent-color:var(--p)}.habit{flex:1;width:auto;overflow-wrap:anywhere}.num{color:var(--p)}h1{font-size:30px;letter-spacing:-1px;line-height:1.2;margin:8px 0 21px}#drawer{margin:0 0 0 auto;max-height:100dvh;height:100dvh;width:min(440px,100%);border-radius:26px 0 0 26px;padding:24px}#drawer label{display:flex;align-items:center;justify-content:space-between;margin:12px 0;gap:12px}#drawer input{flex:0 1 170px}#drawer h2{margin-top:25px}#themes,.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border-radius:20px;background:var(--soft);padding:5px 12px}#day{width:164px}#art{max-width:340px;border-radius:18px}#clock{font: bold 52px monospace;color:var(--p)}#webView{height:62vh;width:100%;border:0;border-radius:18px}#toast{z-index:8}#week button{flex:1;padding:6px;min-width:30px}.line{border-color:var(--soft)}.banner{background:linear-gradient(120deg,var(--soft),white);display:flex;justify-content:space-between;align-items:center}.banner strong{font-size:24px}.flower{font-size:72px;color:var(--p);line-height:1}#list>div{display:flex;align-items:center;gap:8px}.action{font-size:13px;background:transparent;color:var(--p);padding:6px}.line span{max-width:75%}a{color:var(--p)}@media(max-width:900px){.shell{display:block}nav{position:static;display:flex;overflow:auto;margin-bottom:15px}nav button{padding:10px}nav button span{margin-right:5px}header{position:static}}@media(max-width:720px){article{grid-template-columns:minmax(0,1fr)}body{padding:12px}header b{font-size:21px}.flower{font-size:44px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
 body.sakura{--ink:#543743;background:#fff9fb} .sakura section{border-color:#f7e4eb;box-shadow:0 6px 24px #a13d6408}.sakura .hero{background:linear-gradient(125deg,#fff3f7,#ffe3ed 62%,#ffedf4);color:var(--ink)}.sakura .hero small,.sakura small{color:#775565}.sakura #stats>div{color:#573647!important;line-height:1.9}.sakura #stats>div:before{content:'';display:inline-block;width:9px;height:9px;background:#d75784;border-radius:50%;margin-right:9px}.sakura #stats>div:nth-child(2):before{background:#398e84}.sakura #stats>div:nth-child(3):before{background:#8770bf}.sakura #rings circle:nth-child(odd){stroke:white;stroke-opacity:.92}.sakura button.go,.sakura nav button.active,.sakura #week .go{background:#ffd5e4;color:#78334e}.sakura .on{background:#fff1f6;color:#803450;border-color:#f8d6e2}.sakura .banner{background:linear-gradient(100deg,#fff,#ffebf2)}.bloom{display:none;width:112px;flex-shrink:0}.sakura .bloom{display:block}.sakura .flower{display:none}.sakura #themes button:nth-child(7){background:#ffe2ec!important;color:#813950!important}.sakura #themes button:nth-child(7)[aria-pressed=true]{outline:2px solid #b54e76}.sakura progress{accent-color:#d96a92}#dock{display:none}.line,section,article,main,form,.row{min-width:0}#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#week button{min-height:44px;min-width:0;font-size:14px}#week em{font-style:normal;display:block;font-weight:400;font-size:11px}#week button{position:relative}#week button[data-done=true]:after{content:'';position:absolute;bottom:4px;left:calc(50% - 2px);width:4px;height:4px;background:currentColor;border-radius:50%}.hero>.row{flex-wrap:nowrap}.hero #stats{overflow-wrap:anywhere}.hero{align-self:stretch;display:grid;align-content:center;gap:10px}#moreMenu{padding:18px}#moreLinks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -154,7 +154,7 @@ section:has(>#clock){background:linear-gradient(145deg,#d7f7ff,#e7dfff)}
 #studio{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0;box-shadow:none}
 #studio button{background:#faf4f7;color:#553655;border:1px solid #eadfe7}
 #studio button[aria-pressed=true]{background:var(--soft);border-color:var(--p);color:var(--p)}
-#studio button[aria-pressed=true]:before{content:'✓ '}
+#studio button[aria-pressed=true]:before{content:''}
 #studio button:nth-child(2){grid-column:1/-1;grid-row:1;background:linear-gradient(110deg,#ffe1ee,#d6f6df)}
 #studio button:last-child{font-size:13px}
 body[data-v="4"] #scene,body[data-v="4"] #readout{display:none}
@@ -329,7 +329,6 @@ body[data-look] #companion #bunnyRow{grid-template-columns:minmax(0,124px) minma
 #companion #duoName{font:600 12px system-ui;color:#7e4564;background:#fff9;padding:5px 12px;border-radius:20px}
 #companion #talk{font-size:14px;line-height:1.5;color:#643e5a}
 #companion #petDays{font-size:11px;color:#765868}
-#companion #follow{display:block;font-size:12px;padding:2px 4px;background:none;color:#774462;min-height:36px}
 #companion #carrot{font-size:13px;min-height:40px;padding:6px 10px;background:#ffffffdf;color:#874360}
 #companion #carrot:disabled{opacity:.78}
 @media(max-width:355px){body[data-look] #companion #bunnyRow{grid-template-columns:42% 1fr;gap:6px}#companion #talk{font-size:13px}}
@@ -380,21 +379,169 @@ body[data-look] #soda{display:block;padding:14px;background:linear-gradient(125d
 @media(max-width:355px){body[data-look] #soda,#balancePair .summaryTile{padding:9px}}
 @media(prefers-reduced-motion:reduce){body button,#waterline{transition:none}}
 
-</style><body data-v="4" data-look="A"><div id="burst"></div><header><b>✿ 轻燃 <i>Fit</i></b><div class=row><input type=date id=day aria-label=记录日期><button onclick=dateToToday()>今天</button></div><div><button class=go onclick="go(8)">元气海报 ↗</button> <button onclick="$('drawer').showModal()">⚙ 设置</button></div></header>
+:root{
+ --cream:#fff8fb;--mist:#f7f3ff;--sheet:rgba(255,255,255,.86);--rim:1px solid rgba(255,255,255,.92);
+ --lift:0 10px 26px rgba(145,118,168,.1);--text:#362d3e;--sub:#7e7286;--hint:#a79bb2;--inactive:#9b90a6;
+ --pink:#f086ab;--aquaFit:#5fc2bc;--lav:#a390df;--peachFit:#f49c7e;--track:#f1eef5;
+ --roseWash:rgba(240,134,171,.14);--tea:#246966;--irisInk:#725795;--gold:#875b1b;--sunWash:#fff1c8;--accentInk:#a24068;
+ --fontFit:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;
+ --space:14px;--inset:16px;--rad:22px;--glassFit:blur(14px)
+}
+body[data-palette]:not([data-palette="6"]){--cream:var(--bg);--mist:var(--soft);--pink:var(--p);--roseWash:var(--soft);--accentInk:var(--p)}
+body[data-look]{margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));background:linear-gradient(156deg,var(--cream),var(--mist)) fixed!important;color:var(--text);--shade:var(--lift);--glass:var(--sheet);--edge:var(--rim)}
+body[data-look],body button,body input,body select,body b,body small{font-family:var(--fontFit);font-variant-numeric:tabular-nums}
+body[data-look] main{padding:0 0 calc(116px + env(safe-area-inset-bottom))}
+html{scroll-padding:90px 0 calc(116px + env(safe-area-inset-bottom))}
+body[data-look] article{gap:var(--space);overflow:visible}
+body[data-look] main article section:nth-child(n),body[data-look] main #balancePair section.summaryTile:nth-child(n),body[data-look] main article #soda{
+ background:var(--sheet)!important;border:var(--rim)!important;box-shadow:var(--lift)!important;border-radius:var(--rad)!important;
+ padding:var(--inset);backdrop-filter:var(--glassFit);-webkit-backdrop-filter:var(--glassFit);color:var(--text);min-width:0
+}
+body[data-look] main article h2,body[data-look] #balancePair h2{font-size:15px;line-height:1.4;font-weight:600;color:var(--text);letter-spacing:0}
+body main small,body main p{font-size:12px;color:var(--sub);font-weight:400}
+body button{transition:transform .16s ease,background-color .2s;color:var(--accentInk);touch-action:manipulation}
+body button:enabled:active{transform:scale(.96)!important}
+.outline{width:19px;height:19px;vertical-align:middle;flex:none}
+#fitTop{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:nowrap;margin:0 0 14px;padding:0;position:static;background:none}
+#fitTop b{display:flex;align-items:center;gap:6px;font-size:18px;line-height:1.24;color:var(--text);white-space:nowrap}
+#fitTop b i,#fitTop b svg{color:var(--pink)}
+#fitTop b svg{height:28px;width:28px}
+#fitTop b small{display:block;font:500 10px/1.6 var(--fontFit);color:var(--sub)}
+#fitTop>div{display:flex;gap:3px;align-items:center;flex-wrap:nowrap}
+#fitTop>div:last-child button{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;background:var(--sheet);border:var(--rim);color:var(--sub);box-shadow:var(--lift)}
+#fitTop #day{font-size:12px;color:var(--sub);padding:0 2px;min-width:0;width:109px;height:36px;background:transparent;border:0;appearance:none}
+#fitTop .row button{font-size:12px;background:var(--roseWash);padding:0 7px;white-space:nowrap;min-height:32px}
+#fitTop button[hidden],body [hidden]{display:none!important}
+body[data-look] main article #weekRail{padding:6px;position:sticky;top:calc(5px + env(safe-area-inset-top));z-index:4;align-self:start}
+body[data-look] #weekRail #week{gap:2px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+body[data-look] #weekRail #week button{font:600 16px/1.35 var(--fontFit);color:var(--text);background:transparent;border:1px solid transparent;min-height:60px;padding:4px 0;border-radius:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:none}
+#weekRail #week em{color:var(--sub);font:400 11px/1.4 var(--fontFit)}
+#weekRail #week button:after{display:none}
+#weekRail #week i{width:5px;height:5px;border-radius:50%;background:var(--soft);margin:5px 0}
+#weekRail #week svg{height:15px;width:15px;color:var(--pink);margin:0}
+body[data-look] #weekRail #week button.go{outline:none;border-color:var(--pink);color:var(--accentInk);background:var(--roseWash)}
+body:after{content:"";position:fixed;inset:auto 0 0;height:calc(105px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--mist) 95%);pointer-events:none;z-index:5}
+body #dock{padding:6px;border-radius:28px;border:var(--rim);background:var(--sheet);box-shadow:var(--lift);width:min(528px,calc(100% - 32px));z-index:6}
+body #dock button:nth-child(n){background:transparent;color:var(--inactive);border-radius:22px;display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;height:56px;gap:1px;font-size:11px;min-width:0;padding:0}
+body #dock button.active:nth-child(n){background:var(--roseWash);color:var(--pink)}
+#dock button span{color:inherit!important;line-height:1}
+#dock button .outline{width:24px;height:24px;color:inherit;transform:none}
+body #count,body #drinkGoal,body #duoName{font:500 12px/1.4 var(--fontFit);padding:5px 10px;border-radius:16px;color:var(--accentInk);background:var(--roseWash);white-space:nowrap}
+body #drinkGoal{background:#e7f8f6;color:var(--tea)}
+body #duoName{background:var(--sheet);color:var(--irisInk)}
+#classic #rings{filter:none;width:45%}
+#classic #rings circle:nth-child(even){transition:stroke-dashoffset .6s ease}
+body #classic #stats>div{display:grid;grid-template-columns:21px 1fr;gap:0 6px;margin:3px 0;color:var(--sub)!important}
+#classic #stats svg{grid-row:1/3}
+#classic #stats b{font:700 24px/1.05 var(--fontFit);color:var(--text)}
+#classic #stats em{font:400 11px/1.35 var(--fontFit);grid-column:2}
+body[data-look] main article #companion[data-pose]{background:linear-gradient(127deg,var(--cream),#f0ebff 65%,var(--soft))!important}
+body[data-look] main #companion #bunnyRow{grid-template-columns:124px minmax(0,1fr);gap:11px;align-items:center;margin:9px 0 10px}
+#duoStage{width:124px;text-align:center;background:radial-gradient(ellipse 60px 13px at 50% 114px,#b195e32b,transparent)}
+#duoStage #bunny{display:block;width:124px;height:124px}
+#companion #bunnyRow #talk{display:block;position:relative;background:var(--sheet);border-radius:16px 16px 16px 4px;padding:11px;font-size:14px;line-height:1.55;min-height:88px;color:var(--text);font-weight:500;text-align:left}
+#talk:after{content:"";position:absolute;bottom:6px;left:-7px;border:solid transparent;border-width:7px 7px 0 0;border-right-color:var(--sheet)}
+#companion #petDays{font-size:11px;line-height:1.6;color:var(--sub);margin:6px 0}
+#companion #carrot{background:var(--sheet);color:var(--irisInk);font-size:12px;min-height:36px;padding:6px 9px}
+#soda h2{margin:0}
+#soda .sodaTop{margin:12px 0;grid-template-columns:39% minmax(0,1fr);gap:8px}
+#cup{border-radius:18px;background:linear-gradient(#eefbff,#e0f7f2);padding:6px 0}
+#cup #waterline svg{height:100px}
+#cup #percent{fill:#164f59;font-size:20px;paint-order:stroke;stroke:#ffffff78;stroke-width:2px}
+#cup.extra:after{display:none}
+#cup #bonus{display:block;width:fit-content;margin:4px auto 1px;border-radius:14px;background:var(--sunWash);padding:2px 7px;color:var(--gold);font-size:11px}
+#soda .sipActions>div{display:flex;align-items:center;background:#eff9fb;border-radius:18px;padding-right:4px}
+#soda .sipActions>div+div{background:#f0faf5}
+#soda .sipActions button{background:none;border:none;box-shadow:none;padding:10px 0;font-size:14px;min-width:0;flex:1;color:var(--tea);white-space:nowrap}
+#soda .sipActions button+button{flex:0 0 36px;height:36px;min-height:36px;background:var(--sheet);padding:0}
+#soda .sipActions button:disabled{opacity:.38}
+#soda #stepEntry{padding:7px;gap:7px;grid-template-columns:auto minmax(110px,1fr) 65px;background:var(--cream);margin-top:0}
+#stepLabel:before{content:none}
+#soda #stepEntry button{background:linear-gradient(120deg,var(--pink),var(--p))}
+#soda #stepTotal{background:var(--sheet)}
+#balancePair .summaryTile{gap:8px;overflow-wrap:break-word}
+#balancePair .subtitle{margin:0;font-size:12px;color:var(--sub)}
+#balancePair b:not(.quiet){font-size:24px;color:var(--text)}
+#balancePair #homeGap.quiet{font-size:13px}
+#balancePair #equiv{background:var(--roseWash);color:var(--accentInk);font-size:12px}
+#balancePair #recordWeight{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+#balancePair #recordWeight svg{width:15px}
+#homeGapParts .track{background:var(--track)}
+#homeGapParts .track i{background:linear-gradient(90deg,var(--peachFit),var(--pink))}
+#homeGapParts .track:last-child i{background:linear-gradient(90deg,#abebd7,var(--aquaFit))}
+#clock{width:184px;font:700 28px var(--fontFit);color:var(--text);border:none;background:radial-gradient(circle,white 67%,transparent 68%),conic-gradient(var(--lav) var(--time,0deg),var(--track) 0);box-shadow:none;animation:none}
+#clock.running{animation:none}
+#start{background:var(--pink);color:white}
+body .segment,body #mealTags.segment{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));background:var(--track);padding:4px;border-radius:15px;position:relative;gap:0;width:100%;margin:12px 0}
+.segment:before{position:absolute;content:"";background:white;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--cols));transform:translateX(calc(100% * var(--pos)));transition:transform .22s;border-radius:12px;box-shadow:0 2px 5px #46385912}
+body .segment button,body #mealTags.segment button{position:relative;min-width:0;background:transparent!important;padding:0;border:none;box-shadow:none;color:var(--sub);font-size:13px;height:37px}
+body .segment button[aria-pressed=true],body #mealTags.segment button[aria-pressed=true]{color:var(--accentInk);font-weight:600}
+#mealBar{display:flex;gap:2px;background:var(--track);height:7px;border-radius:9px;overflow:hidden;margin-top:12px}
+#bodyPicker>div,#moreBody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#bodyPicker button{min-width:0;padding:6px 2px;font-size:12px;color:var(--sub);background:var(--mist)}
+#bodyPicker button[aria-pressed=true]{background:var(--soft);color:var(--p)}
+#professional summary{padding:12px 0;color:var(--sub);font-size:13px;cursor:pointer}
+#bodyForm{display:grid;grid-template-columns:minmax(0,1fr) 72px;margin-top:10px}
+.plotWrap{position:relative}
+#plotNote{position:absolute;bottom:36px;left:6%;width:88%;border-radius:14px;background:var(--sheet);box-shadow:var(--lift);color:var(--irisInk);font-size:12px}
+#chart{cursor:crosshair}
+@media(max-width:374px){
+ #fitTop b svg{display:none}#fitTop #day{width:96px;font-size:11px}
+ body[data-look] main #balancePair section.summaryTile:nth-child(n),body[data-look] main article #soda{padding:10px}
+ #soda #stepEntry{grid-template-columns:auto minmax(110px,1fr) 48px;gap:4px;padding:4px}
+ #soda .sipActions button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ body button:enabled:active{transform:none!important}
+}
+body #classic #stats .outline{width:18px;height:18px}
+#classic #stats>div:nth-child(1) svg{color:var(--peachFit)}
+#classic #stats>div:nth-child(2) svg{color:var(--aquaFit)}
+#classic #stats>div:nth-child(3) svg{color:var(--lav)}
+#classic #stats>div:nth-child(4) svg{color:var(--pink)}
+#themes button[aria-pressed=true]{outline:2px solid var(--pink);outline-offset:-2px}
+#libraryIntensity{flex:1 0 100%}
+body[data-look] #fitTop .row{flex-shrink:0}
+#fitTop:has(.row button:not([hidden])) b svg{display:none}
+#companion #talk{box-sizing:border-box}
+#companion #bunnyRow #talk{min-height:90px}
+#weekRail #week i{background:#e0d7e9}
+@media(max-width:390px){#fitTop:has(.row button:not([hidden])) #day{width:102px;font-size:11px}}
+body #meal{display:grid;grid-template-columns:minmax(0,.85fr) auto minmax(0,1.2fr);gap:8px;color:var(--sub);font-size:13px}
+body #meal input,body #exercise input,body #bodyForm input{width:100%;min-width:0;max-width:none;font-size:16px}
+body #exercise{grid-template-columns:repeat(2,minmax(0,1fr))}
+body #exercise input:first-child{grid-column:1/-1}
+body #mealTags.segment button[aria-pressed=true]{outline:0}
+body .shortcuts:not(.segment) button:nth-child(n){color:var(--sub);background:var(--mist)}
+body .shortcuts:not(.segment) button[aria-pressed=true]{color:var(--accentInk);background:var(--roseWash);outline:1px solid var(--pink)}
+body #bodyForm{grid-template-columns:minmax(0,1fr) 80px;gap:8px}
+#bodyForm button{width:100%}
+body #mealBar{gap:0}
+#mealSplit{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:11px;color:var(--sub);margin-top:5px}
+#mealSplit:empty{display:none}
+#mealSplit span:before{content:"";display:inline-block;width:6px;height:6px;background:var(--dot);border-radius:50%;margin-right:4px}
+#fitTop>div:last-child button:focus-visible,#weekRail #week button:focus-visible,body .segment button:focus-visible{outline:2px solid var(--pink)!important}
+body #clock+.chips{display:grid;grid-template-columns:1.1fr .8fr 1.15fr}
+#clock+.chips button{padding-inline:4px;white-space:nowrap}
+body[data-look] #cup.extra .bubble{fill:#fff;opacity:.95}
+@media(prefers-reduced-motion:no-preference){#cup.extra .bubble{animation:sodaFloat 2.6s ease-in-out infinite alternate}#cup.extra .bubble:nth-child(2){animation-delay:-1.1s}}
+@keyframes sodaFloat{to{transform:translateY(-5px);opacity:.48}}
+</style></head><body data-v="4" data-look="A"><div id="burst"></div><header><b>轻燃 <i>Fit</i></b><div class=row><input type=date id=day aria-label=记录日期><button onclick=dateToToday()>今天</button></div><div><button class=go onclick="go(8)">元气海报</button> <button onclick="$('drawer').showModal()">设置</button></div></header>
 <div class=shell><nav id=nav></nav><main><h1 id=title></h1>
-<article><section class=hero><div class=row><h2>今天的活动</h2><small id=count></small></div><div id=scene role=img></div><div id=readout></div><div id=classic class=row><svg class=rings viewBox="0 0 160 160" id=rings></svg><div id=stats></div></div><small><span id=targets></span></small><small id=ringInfo></small></section><section class=wide id=companion hidden><div class=row><h2>萌宝哆乐</h2><strong id="duoName"></strong></div><div id=bunnyRow><button id=bunny aria-label="点击哆乐切换动作"><img id="duoGif" width="124" height="124" alt="哆乐" draggable="false"></button><div><b id=talk aria-live=polite></b><div id=petDays></div><button id=carrot>陪哆乐吃饭</button><button id="follow" type="button">点哆乐换动作</button></div></div><div class=row><b>七日拼布</b><small>✓ 达标</small></div><div id=patch></div></section><section class="wide summaryTile"><h2><span>⚡</span> 运动 − 饮食</h2><b id=homeGap></b><div id=homeGapParts></div><small>仅含记录，不含静息消耗</small></section><section class="wide summaryTile"><h2><span>〽</span> 体重趋势</h2><div class=row><b id=homeWeight></b><div id=spark aria-label="近七天体重"></div><span id=homeGoal></span><button onclick="go(5)">查看趋势</button><button id="recordWeight">＋ 记录今日体重</button></div></section><section class=wide><div class=row id=week></div></section><section class="wide banner"><div><strong id=greet></strong><div id=summary></div></div><div class=bloom><svg viewBox="0 0 120 104" width="100%" aria-hidden="true"><defs><linearGradient id="bloom" x2="0" y2="1"><stop stop-color="#fffdfd"/><stop offset="1" stop-color="#f5a6be"/></linearGradient><g id="petal5"><path transform="rotate(0)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(72)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(144)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(216)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(288)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><circle r="5" fill="#f6bc77"/></g></defs><use href="#petal5" transform="translate(47 55) rotate(-17)"/><use href="#petal5" transform="translate(92 26) scale(.55) rotate(20)"/><path fill="#f7b5c7" d="M83 82Q83 63 104 65Q101 79 83 82M10 25Q3 10 16 6Q20 20 10 25"/></svg></div><div class=flower>✿</div></section><section class=wide id="soda" aria-label="饮水、站立与步数">
-<div class="sodaTop"><div id="cup"><div id=waterline></div><small id=watergoal></small></div>
-<div class="sipActions"><button onclick="quick('饮水（ml）',250)">💧 饮水 +250 ml<small>已喝 <span id=homeWater></span></small></button>
-<button onclick="quick('站立',1)">🧍 记一次站立<small><span id="standDay">今日</span> <span id=homeStand></span></small></button></div></div><form id="stepEntry"><label for="stepTotal" id="stepLabel">今日步数</label><input id="stepTotal" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="7" placeholder="输入步数" autocomplete="off" required><button type="submit">保存</button></form></section><section class=wide><div class=row><b>打卡</b><button id=draw>抽一项 ⚄</button><span id=pts></span></div><button id=pick></button><progress id=bar></progress><div id=list></div><form id=habit><input placeholder="自定义运动或习惯" maxlength=35 required><select required aria-label="打卡任务类型"><option value="">是否为运动？</option><option value="habit">普通习惯</option><option value="exercise">运动</option></select><button>＋ 添加</button></form><small>每项 +10 · 运动同步训练</small></section></article>
+<article><section class=hero><div class=row><h2>今天的活动</h2><small id=count></small></div><div id=scene role=img></div><div id=readout></div><div id=classic class=row><svg class=rings viewBox="0 0 160 160" id=rings></svg><div id=stats></div></div><small><span id=targets></span></small><small id=ringInfo></small></section><section class=wide id=companion hidden><div class=row><h2>萌宝哆乐</h2><strong id="duoName"></strong></div><div id=bunnyRow><button id=bunny aria-label="点击哆乐切换动作"><img id="duoGif" width="124" height="124" alt="哆乐" draggable="false"></button><div><b id=talk aria-live=polite></b><div id=petDays></div><button id=carrot>陪哆乐吃饭</button></div></div><div class=row><b>七日拼布</b><small>已达标</small></div><div id=patch></div></section><section class="wide summaryTile"><h2>能量收支</h2><small class="subtitle">运动 − 饮食</small><b id=homeGap></b><div id=homeGapParts></div><small><span id="conversion">按 300 千卡/份<br></span>仅含记录，不含静息消耗</small></section><section class="wide summaryTile"><h2>体重趋势</h2><div class=row><b id=homeWeight></b><div id=spark aria-label="近七天体重"></div><span id=homeGoal></span><button onclick="go(5)">查看趋势</button><button id="recordWeight">记录今日体重</button></div></section><section class=wide><div class=row id=week></div></section><section class="wide banner"><div><strong id=greet></strong><div id=summary></div></div><div class=bloom><svg viewBox="0 0 120 104" width="100%" aria-hidden="true"><defs><linearGradient id="bloom" x2="0" y2="1"><stop stop-color="#fffdfd"/><stop offset="1" stop-color="#f5a6be"/></linearGradient><g id="petal5"><path transform="rotate(0)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(72)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(144)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(216)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><path transform="rotate(288)" d="M0 0Q-25 -14 -12 -34Q-7 -39 0 -32Q7 -39 12 -34Q25 -14 0 0" fill="url(#bloom)" stroke="#f4b7cb" stroke-width=".8"/><circle r="5" fill="#f6bc77"/></g></defs><use href="#petal5" transform="translate(47 55) rotate(-17)"/><use href="#petal5" transform="translate(92 26) scale(.55) rotate(20)"/><path fill="#f7b5c7" d="M83 82Q83 63 104 65Q101 79 83 82M10 25Q3 10 16 6Q20 20 10 25"/></svg></div><div class=flower>✿</div></section><section class=wide id="soda" aria-label="饮水、站立与步数">
+<div class="row"><h2>饮水与日常</h2><small id="drinkGoal"></small></div><div class="sodaTop"><div id="cup"><div id=waterline></div><small id=watergoal></small><small id="bonus" hidden></small></div>
+<div class="sipActions"><button onclick="quick('饮水（ml）',250)">饮水 +250 ml<small>已喝 <span id=homeWater></span></small></button>
+<button onclick="quick('站立',1)">记一次站立<small><span id="standDay">今日</span> <span id=homeStand></span></small></button></div></div><form id="stepEntry"><label for="stepTotal" id="stepLabel">今日步数</label><input id="stepTotal" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="7" placeholder="输入步数" autocomplete="off" required><button type="submit">保存</button></form></section><section class=wide><div class=row><b>打卡</b><button id=draw>抽一项</button><span id=pts></span></div><button id=pick></button><progress id=bar></progress><div id=list></div><form id=habit><input placeholder="自定义运动或习惯" maxlength=35 required><select required aria-label="打卡任务类型"><option value="">是否为运动？</option><option value="habit">普通习惯</option><option value="exercise">运动</option></select><button>添加</button></form><small>每项 +10 · 运动同步训练</small></section></article>
 <article><section class=wide><h2>我的运动</h2><button onclick="go(2)">打开运动列表与视频收藏</button></section><section><h2>自由训练</h2><div id=clock>00:00:00</div><div class=chips><button id=start class=go>开始</button><button id=reset>重置</button><button id=fillTime>填入时长</button></div><small>保持页面打开 · 暂停后可调整</small></section><section><h2>记录运动</h2><form id=exercise><input list=sports placeholder=运动名称 required maxlength=35><datalist id=sports></datalist><select><option>低强度</option><option>中强度</option><option>高强度</option></select><input type=number placeholder=分钟 min=1 max=1440 required><input type=number placeholder=消耗千卡 min=0 max=9999 required><button class=go>保存并打卡</button></form></section><section class=wide><h2>最近训练</h2><div id=recent></div></section></article>
-<article><section class=wide><h2>选择课程</h2><div class=chips><input id=courseFilter placeholder="搜索或输入新运动名称" maxlength=40><select id=intensity><option>低强度</option><option>中强度</option><option>高强度</option></select></div><div class=chips><button id=addCourse>＋ 添加运动</button><label><input type=checkbox id=onlyFav style="width:20px;vertical-align:middle">仅看收藏</label></div><small>点运动名称打开教学。收藏后直达对应视频。</small><div id=courses></div></section><section class=wide><h2>本日计划</h2><div id=plan></div><form id=planForm><input required maxlength=60 placeholder=添加本日计划><button>添加</button></form><button id=rest>标记休息日</button></section></article>
+<article><section class=wide><h2>选择课程</h2><div class=chips><input id=courseFilter placeholder="搜索或输入新运动名称" maxlength=40><select id=intensity><option>低强度</option><option>中强度</option><option>高强度</option></select></div><div class=chips><button id=addCourse>添加运动</button><label><input type=checkbox id=onlyFav style="width:20px;vertical-align:middle">仅看收藏</label></div><small>点运动名称打开教学。收藏后直达对应视频。</small><div id=courses></div></section><section class=wide><h2>本日计划</h2><div id=plan></div><form id=planForm><input required maxlength=60 placeholder=添加本日计划><button>添加</button></form><button id=rest>标记休息日</button></section></article>
 <article><section><div class=row><b>饮食日记</b><span id=intake></span></div><form id=meal><select><option>早餐</option><option>午餐</option><option>晚餐</option><option>加餐</option></select><input id=dish list=foods placeholder="搜索或填写菜品" maxlength=35 required><datalist id=foods></datalist><input id=grams type=number min=1 max=9999 value=100 required aria-label=克数>克<input id=cal type=number min=0 max=1000 step=0.1 placeholder=千卡/100克 required><button class=go id=addFood>添加</button></form><small>按 100 克估算</small></section><section><h2>常吃与自定义</h2><div id=faves class=chips></div><button id=copyMeal>复制昨天饮食</button></section><section class=wide><h2>食谱灵感</h2><div id=recipes class=chips></div><form id=recipe><input required placeholder="输入食材或菜名"><button>联网查食谱</button></form></section></article>
 <article><section><h2>身体记录</h2><form id=bodyForm><select><option>体重（斤）</option><option>步数</option><option>饮水（ml）</option><option>睡眠（小时）</option><option>腰围（cm）</option><option>体脂（%）</option><option>臀围（cm）</option><option>手臂围（cm）</option><option>大腿围（cm）</option><option>心率（次/分）</option><option>静息心率</option><option>HRV（ms）</option><option>血氧（%）</option><option>收缩压</option><option>舒张压</option><option>血糖（mmol/L）</option><option>压力（自评）</option></select><input type=number step=0.1 min=0.1 max=999999 required placeholder=数值><button>记录</button></form><small>饮水按次累计，其余取当天最后一次记录。</small></section><section><h2>周期与身体感受</h2><form id=cycle><select><option>经期开始</option><option>经期结束</option><option>日常感受</option></select><input maxlength=80 placeholder=备注可选><button>保存</button></form><div id=cycles></div></section><section class=wide><h2>当日指标</h2><div class=chips id=metrics></div></section></article>
 <article><section class=wide><h2>体重趋势</h2><button onclick="go(4)">记录体重</button></section><section class=wide><div class=row><select id=metric></select><select id=period><option>7</option><option>14</option><option>30</option><option>90</option></select>天<select id=compare><option>前一周期</option><option>去年同期</option></select></div><div class=num id=mass></div><canvas id=chart width=960 height=350></canvas><small>━ 本期　┄ 对照　断点为缺失</small></section><section class=wide><h2>周报与月报</h2><div id=reports></div></section></article>
 <article><section class=wide><h2>浏览器</h2><p id=courseNote hidden></p><button onclick="chosen=null;go(2)">返回课程</button><div class=chips><button id=home>主页</button><input id=address placeholder="网址或 B 站关键词"><button class=go id=visit>访问</button><button id=outside>在浏览器新标签打开</button><button id=star>收藏</button></div><div id=links class=chips></div><small>网页拒绝内嵌或要登录时，请点「在浏览器新标签打开」，在官网完成操作。登录由浏览器和网站管理。</small><iframe title=网站预览 id=webView sandbox="allow-forms allow-scripts allow-same-origin allow-presentation" referrerpolicy=no-referrer allowfullscreen></iframe></section></article>
 <article><section><h2>我的成就</h2><div id=awards></div></section><section><h2>个人挑战</h2><div id=challenges></div><form id=challenge><input required placeholder=挑战名称 maxlength=32><input type=number placeholder=目标打卡次数 min=1 max=999 required><button>创建</button></form></section></article>
 <article><section style="text-align:center"><canvas width=1080 height=1440 id=art></canvas></section><section><h2>元气海报</h2><select id=stylePoster><option>樱花奶油</option><option>薄荷日光</option><option>蜜桃晚霞</option><option>薰衣草</option><option>夜间活力</option><option selected>樱花拍立得</option><option>蜜桃杂志</option><option>极光磨砂</option><option>哆乐贴纸</option><option>暗夜霓虹</option></select><div class=chips><input id=motto placeholder=自定义寄语 maxlength=28></div><label><input style="width:auto" type=checkbox id=delta>显示累计体重变化</label><p><button class=go onclick="download($('art').toDataURL(),'轻燃-'+date()+'.png')">保存高清 PNG</button></p></section></article>
-<article><section class=wide><h2>设置</h2><div class=chips><button onclick="$('drawer').showModal()">外观与浏览器设置</button><button onclick="go(6)">浏览器</button><button onclick="go(8)">元气海报</button><button onclick="$('moreMenu').showModal()">其他功能</button></div></section><section><h2>当日明细</h2><div id=logs></div></section><section><h2>本机数据</h2><p id=storage>记录保存在当前浏览器，清理前请导出。步数需手动录入。首页偏好与陪餐记录单独保存在本机，不随备份导出。</p><button id=backup>导出 JSON 备份</button><p>支持导入 iPhone 轻燃 journal.json（合并并去重），或网页版 JSON 备份（替换）。</p><input id=restore type=file accept=.json style="width:100%"></section></article></main></div>
+<article><section class=wide><h2>设置</h2><div class=chips><button onclick="$('drawer').showModal()">外观与浏览器设置</button><button onclick="go(6)">浏览器</button><button onclick="go(8)">元气海报</button><button onclick="$('moreMenu').showModal()">其他功能</button></div></section><section><h2>当日明细</h2><div id=logs></div></section><section><h2>本机数据</h2><p id=storage>记录保存在当前浏览器，清理前请导出。步数需手动录入。JSON 备份包含首页偏好和陪餐记录。</p><button id=backup>导出 JSON 备份</button><p>支持导入 iPhone 轻燃 journal.json（合并并去重），或网页版 JSON 备份（替换）。</p><input id=restore type=file accept=.json style="width:100%"></section></article></main></div>
 <div id=dock></div><dialog id=moreMenu><div class=row><b>更多功能</b><button onclick="$('moreMenu').close()">关闭</button></div><div id=moreLinks></div></dialog><dialog id=checkWorkout><h2>运动打卡</h2><p id=checkWorkoutName></p><form id=checkWorkoutForm style="display:grid"><label>运动时长（分钟） <input name=minutes type=number min=1 max=1440 required inputmode=numeric></label><label>运动消耗（千卡） <input name=energy type=number min=0 max=20000 step=any required inputmode=decimal></label><div class=chips><button type=button onclick="$('checkWorkout').close()">取消</button><button class=go>保存并打卡</button></div></form></dialog><dialog id=videoDialog><h2>收藏到「<span id=videoName></span>」</h2><p>在 B 站视频页点分享 → 复制链接，回到这里粘贴。再次点运动名就能直接打开。</p><form id=videoForm><input style="width:100%" required id=videoInput placeholder="粘贴视频网址或整段分享文案"><p id=badURL role=alert></p><div class=chips><button type=button onclick="$('videoDialog').close()">取消</button><button class=go>保存视频</button></div></form></dialog><dialog id=drawer><div class=row><b>个性设置</b><button onclick="$('drawer').close()">完成 ×</button></div><h2>首页样式</h2><div id=studio></div><h2>主题颜色</h2><div id=themes></div><h2>个人目标</h2><div id=prefs></div><h2>浏览器设置</h2><select id=homepage><option value="https://www.bilibili.com/">哔哩哔哩</option><option value="https://www.xiachufang.com/">下厨房</option><option value="https://www.bing.com/">必应</option><option value="custom">自定义 HTTPS 主页</option></select><p><input id=customHome style="width:100%" placeholder="https://…"></p><label>优先使用外部浏览器<input type=checkbox id=external style="flex:0 0 auto"></label><button id=setHome>保存浏览器设置</button><p><a href="https://passport.bilibili.com/" target=_blank rel=noopener>去 B 站登录 / 找回密码 ↗</a></p><a href="https://account.bilibili.com/" target=_blank rel=noopener>B 站账号中心 · 修改密码 ↗</a><p><small>轻燃不读取或保存第三方密码。需要保持登录时，请在同一浏览器的普通窗口登录官网。</small></p><button onclick="$('drawer').close();go(9)">本机数据与备份</button></dialog><div role=status id=toast></div><script>
 
 const $=id=>document.getElementById(id),date=()=>$('day').value,iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),key='lightfit.win.v1';let db={tasks:['动感单车','跳绳','拉伸放松','23点前早睡'],days:{}},tm,canSave=true;
@@ -452,12 +599,12 @@ if(stepField.dataset.day!==date()||stepField.dataset.saved!==String(total)){
  stepField.dataset.day=date();stepField.dataset.saved=total;stepField.value=total
 }
 $('stepLabel').textContent=date()===iso(new Date())?'今日步数':'当日步数'
-$('homeStand').textContent=sum('站立')+' 次';const ready=items.some(i=>i.k==='运动')&&items.some(i=>i.k==='饮食');$('homeGap').classList.toggle('quiet',!ready);$('homeWeight').classList.toggle('quiet',latestWeight()===undefined);$('homeGap').textContent=ready?(sum('运动')-sum('饮食'))+' 千卡':'记录运动和饮食后显示';$('homeGapParts').textContent=ready?'运动 '+sum('运动')+' − 摄入 '+sum('饮食')+' 千卡':'';$('mass').textContent=(last(date(),kg)??'—')+' 斤';extra();if(!$("scene").closest("article").hidden){plot();polish();$("watergoal").textContent=sum('饮水（ml）')+' / '+cfg.water+' ml'}if(!$('chart').closest('article').hidden)chart();if(!$('art').closest('article').hidden)poster()}
+$('homeStand').textContent=sum('站立')+' 次';const ready=items.some(i=>i.k==='运动')&&items.some(i=>i.k==='饮食');$('homeGap').classList.toggle('quiet',!ready);$('homeWeight').classList.toggle('quiet',latestWeight()===undefined);$('homeGap').textContent=ready?(sum('运动')-sum('饮食'))+' 千卡':'记录运动和饮食后显示';$('homeGapParts').textContent=ready?'运动 '+sum('运动')+' − 摄入 '+sum('饮食')+' 千卡':'';$('mass').textContent=(last(date(),kg)??'—')+' 斤';extra();syncUI();if(!$("scene").closest("article").hidden){plot();polish();$("watergoal").textContent=sum('饮水（ml）')+' / '+cfg.water+' ml'}if(!$('chart').closest('article').hidden)chart();if(!$('art').closest('article').hidden)poster()}
 function poster(){if($('stylePoster').selectedIndex>=5)return drawPoster();let c=$('art').getContext('2d'),g=c.createLinearGradient(0,0,900,1440);let ix=$('stylePoster').selectedIndex;g.addColorStop(0,['#ffd6e6','#cbffdf','#ffcbac','#d8cafa','#272540'][ix]);g.addColorStop(1,['#fff8e9','#fff8dc','#fff1ef','#fff4ff','#571f49'][ix]);c.fillStyle=g;c.fillRect(0,0,1080,1440);function txt(t,y,s){c.fillStyle=ix===4?'white':'#482239';c.font='bold '+s+'px Microsoft YaHei, sans-serif';c.fillText(t,82,y,910)}txt('LIGHTFIT    /    '+date(),118,40);txt('今日份元气',300,115);['#ff7097','#fbab67','#ac86ee'].forEach((color,i)=>{c.lineCap='round';c.lineWidth=42;c.strokeStyle=color;c.beginPath();c.arc(540,605,211-i*56,Math.PI*(.2+i*.21),Math.PI*(1.93+i*.21));c.stroke()});txt(minutes()+' 分钟',987,110);txt(sum('运动')+' 千卡   /   '+data().done.length+' 项打卡',1090,54);let v=Object.keys(db.days).filter(d=>d<=date()).sort().map(d=>last(d,kg)).filter(Number.isFinite);if($('delta').checked)txt(v.length>1?'较首次记录变化 '+(v.at(-1)-v[0]).toFixed(1)+' 斤':'需至少两天体重记录',1205,45);txt($('motto').value||'每一次坚持，都值得收藏。 ✦',1350,42)}
 function download(url,name){let a=document.createElement('a');a.download=name;a.href=url;a.click()}
-$('backup').onclick=()=>download('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(db)),'LightFit-'+date()+'.json');
+$('backup').onclick=()=>download('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(backupBook())),'LightFit-'+date()+'.json');
 const pages=['你好，元气少女','运动','我的运动','饮食日记','身体记录','趋势','浏览器','成就挑战','元气海报','我的'],themes=[['樱花粉','#b83569','#ffe2ee','#fff5f9'],['葡萄紫','#7251ac','#ede3ff','#faf6ff'],['海盐蓝','#226794','#d6efff','#f2faff'],['蜜桃橙','#b74825','#ffe2cf','#fff6ee'],['薄荷绿','#127064','#d5f6eb','#f1faf7'],['玫瑰红','#94204a','#ffd9df','#fff1f1'],['淡粉樱花','#a94469','#ffeaf2','#fff9fb'],['莓果奶昔','#ab315d','#ffdce6','#fff6f6'],['芋泥粉紫','#795197','#f0e1fa','#fcf7ff'],['蜜桃奶霜','#a34d42','#ffe2d6','#fff8f2'],['薄荷蔷薇','#216d65','#d6f3ea','#f5fffb']],cfg=db.cfg={kcal:400,steps:6000,mins:30,goal:100,water:2000,theme:6,home:'https://www.bilibili.com/',...db.cfg};db.faves??={};db.links??=[];db.challenges??=[];
-function theme(i){cfg.theme=i;document.body.classList.toggle('sakura',i>=6);document.body.classList.toggle('pastel',i>6);document.querySelector('meta[name=theme-color]').content=themes[i][3];['--p','--soft','--bg'].forEach((k,j)=>document.documentElement.style.setProperty(k,themes[i][j+1]));$('themes').replaceChildren();themes.forEach(([n,p],j)=>{let b=button((i===j?'✓ ':'')+n,()=>{theme(j);save('主题已切换')});b.setAttribute('aria-pressed',String(i===j));b.style.background=themes[j][2];b.style.color=p;$('themes').append(b)})}
+function theme(i){cfg.theme=i;document.body.dataset.palette=i;document.body.classList.toggle('sakura',i>=6);document.body.classList.toggle('pastel',i>6);document.querySelector('meta[name=theme-color]').content=i===6?'#fff8fb':themes[i][3];['--p','--soft','--bg'].forEach((k,j)=>document.documentElement.style.setProperty(k,themes[i][j+1]));$('themes').replaceChildren();themes.forEach(([n,p],j)=>{let b=button(n,()=>{theme(j);save('主题已切换')});b.setAttribute('aria-pressed',String(i===j));b.style.background=themes[j][2];b.style.color=p;$('themes').append(b)})}
 const topPages=[0,3,1,5,9];topPages.forEach((i,j)=>{let b=button('',()=>i===-1?$('moreMenu').showModal():go(i));b.innerHTML='<span>'+['☀','♨','◷','↗','♙'][j]+'</span>'+['今日','饮食','运动','趋势','我的'][j];$('dock').append(b)});pages.forEach((p,i)=>{if(!topPages.includes(i))$('moreLinks').append(button(p,()=>{$('moreMenu').close();go(i)}))});function go(i){if(i===3)eventPose(3);if(i===1)pills('sportsNow',[...new Set([...(db.exerciseTasks||[]),'动感单车','跳绳','拉伸放松'])].slice(0,6),s=>$('exercise').elements[0].value=s);Array.from($('dock').children).forEach((b,j)=>b.classList.toggle('active',topPages[j]===i||(j===4&&!topPages.includes(i))));document.querySelectorAll('article').forEach((e,j)=>e.hidden=i!==j);Array.from($('nav').children).forEach((b,j)=>b.classList.toggle('active',j===i));$('title').textContent=pages[i];if(i!==6){chosen=null;$('webView').removeAttribute('src')};if(i===6&&!chosen&&!$('webView').hasAttribute('src'))browse(cfg.home);if(i!==8)$('delta').checked=false;window.scrollTo(0,0);syncClock();render();refreshDuo()}
 pages.forEach((t,i)=>{let b=button('',()=>go(i));b.innerHTML='<span>'+['✿','◷','▤','♨','♡','↗','◎','☆','▧','☷'][i]+'</span>'+t;$('nav').append(b)});
 for(let [k,t] of Object.entries({goal:'目标体重（斤）',steps:'步数',mins:'活动分钟',kcal:'运动千卡',water:'饮水毫升'})){let l=document.createElement('label'),x=document.createElement('input');l.textContent=t;x.type='number';x.min=0.1;x.step='any';x.value=cfg[k];x.onchange=()=>{if(+x.value>0&&+x.value<1e6){cfg[k]=+x.value;save('目标已更新')}else x.value=cfg[k]};l.append(x);$('prefs').append(l)}
@@ -484,7 +631,7 @@ $('stepEntry').onsubmit=e=>{
  data().items.push({k:'步数',title:'步数',v})
  save('步数已保存 ✓')
 }
-function quick(k,v){eventPose(k==='饮水（ml）'?2:1);data().items.push({k,title:k,v});save('记录成功');if(k==='饮水（ml）'){let w=$('waterline');w.classList.remove('sip');void w.offsetWidth;w.classList.add('sip');if(sum(k)>=cfg.water&&sum(k)-v<cfg.water)fx(w)}}
+function quick(k,v){eventPose(k==='饮水（ml）'?2:1);const row={k,title:k,v};quickRows.add(row);data().items.push(row);save('记录成功');if(k==='饮水（ml）'){let w=$('waterline');w.classList.remove('sip');void w.offsetWidth;w.classList.add('sip');if(sum(k)>=cfg.water&&sum(k)-v<cfg.water)fx(w)}}
 form('planForm',addPlan);$('rest').onclick=()=>{data().rest=!data().rest;eventPose(data().rest?4:null);save('日程已更新')};$('cycle').onsubmit=e=>{e.preventDefault();data().cycle=$('cycle').elements[0].value+' '+$('cycle').elements[1].value;$('cycle').reset();save('已记入所选日期')};form('challenge',(n,v)=>db.challenges.push({n,v:+v,base:allCount()}));function allCount(){return Object.values(db.days).reduce((a,d)=>a+d.done.length,0)}
 function line(id,text,...buttons){let div=document.createElement('div'),s=document.createElement('span');s.textContent=text;div.className='row line';div.append(s,...buttons);$(id).append(div)}
 const initialCourses=['动感单车','哑铃划船','跳绳','肩颈拉伸','无跳跃健身操','臀桥','核心训练','瑜伽放松','室内健走','徒手深蹲','有氧搏击'];db.library??=initialCourses.map(n=>({n,url:''}));let chosen=null,editing=null;
@@ -499,7 +646,7 @@ $('copyMeal').onclick=()=>{let a=db.days[shift(-1)]?.items.filter(i=>i.k==='饮�
 $('recipe').onsubmit=e=>{e.preventDefault();window.open('https://www.xiachufang.com/search/?keyword='+encodeURIComponent($('recipe').elements[0].value+' 减脂'),'_blank','noopener')};for(let n of ['番茄鸡蛋面','鸡胸西兰花','虾仁豆腐','燕麦酸奶杯','菌菇牛肉饭'])$('recipes').append(button(n,()=>{$('recipe').elements[0].value=n;$('recipe').requestSubmit()}));
 const keys=Array.from($('bodyForm').querySelectorAll('option'),o=>o.textContent);[...keys,'运动','饮食','运动分钟'].forEach(k=>$('metric').append(new Option(k,k)));$('metric').onchange=$('period').onchange=()=>chart();
 function metric(d,k){let arr=db.days[d]?.items.filter(i=>i.k===(k==='运动分钟'?'运动':k));if(!arr?.length)return;if(['运动','饮食','运动分钟','饮水（ml）'].includes(k))return arr.reduce((a,i)=>a+(k==='运动分钟'?i.m:i.v),0);return arr.at(-1).v}
-function chart(){let k=$('metric').value,n=+$('period').value,c=$('chart').getContext('2d'),dates=Array.from({length:n},(_,i)=>shift(i+1-n)),a=dates.map(d=>metric(d,k)),b=dates.map(d=>{if(!$('compare').selectedIndex)return metric(shift(-n,d),k);let dt=new Date(d+'T12:00');dt.setFullYear(dt.getFullYear()-1);return iso(dt).slice(5)===d.slice(5)?metric(iso(dt),k):undefined}),vals=a.concat(b).filter(Number.isFinite);$('mass').textContent=a.at(-1)??'—';let narrow=window.innerWidth<=540;c.canvas.width=narrow?720:960;c.canvas.height=350;if(narrow){c.scale(.75,1);c.font='31px Arial'}else c.font='22px Arial';c.fillStyle='#776977';if(!vals.length)return c.fillText('暂无记录，请先在相应页面录入',260,172);let lo=Math.min(...vals)-1,hi=Math.max(...vals)+1,x=i=>110+800*i/(n-1);for(let j=0;j<=4;j++){c.fillText((hi-j*(hi-lo)/4).toFixed(1),0,32+65*j);c.fillRect(100,24+65*j,840,1);let idx=Math.round(j*(n-1)/4);c.fillText(dates[idx].slice(5),x(idx)-38,330)}[b,a].forEach((s,j)=>{c.strokeStyle=c.fillStyle=j?themes[cfg.theme][1]:'#9a94bd';c.setLineDash(j?[]:[7,6]);c.lineWidth=4;let prev;s.forEach((v,i)=>{if(v==null){prev=null;return}let y=24+260*(hi-v)/(hi-lo);if(prev){let mid=(prev[0]+x(i))/2;c.beginPath();c.moveTo(...prev);c.bezierCurveTo(mid,prev[1],mid,y,x(i),y);c.stroke();if(j){c.save();let shade=c.createLinearGradient(0,20,0,288);shade.addColorStop(0,themes[cfg.theme][1]+'47');shade.addColorStop(1,themes[cfg.theme][1]+'04');c.lineTo(x(i),288);c.lineTo(prev[0],288);c.closePath();c.fillStyle=shade;c.fill();c.restore()}}c.beginPath();c.arc(x(i),y,j?6:4,0,Math.PI*2);c.fill();if(j){c.save();c.fillStyle='#fff';c.beginPath();c.arc(x(i),y,2,0,Math.PI*2);c.fill();c.restore()}prev=[x(i),y]})})}
+function chart(){let k=$('metric').value,n=+$('period').value,c=$('chart').getContext('2d'),dates=Array.from({length:n},(_,i)=>shift(i+1-n)),a=dates.map(d=>metric(d,k)),b=dates.map(d=>{if(!$('compare').selectedIndex)return metric(shift(-n,d),k);let dt=new Date(d+'T12:00');dt.setFullYear(dt.getFullYear()-1);return iso(dt).slice(5)===d.slice(5)?metric(iso(dt),k):undefined}),vals=a.concat(b).filter(Number.isFinite);$('mass').textContent=a.at(-1)??'—';let narrow=window.innerWidth<=540;c.canvas.width=narrow?720:960;c.canvas.height=350;if(narrow){c.scale(.75,1);c.font='31px Arial'}else c.font='22px Arial';c.fillStyle='#776977';setupTip(c.canvas,dates,a,b,k);c.lineCap='round';if(!vals.length){c.textAlign='center';return c.fillText('暂无记录，请先在相应页面录入',480,172)};let lo=Math.min(...vals)-1,hi=Math.max(...vals)+1,x=i=>110+800*i/(n-1);for(let j=0;j<=4;j++){c.fillText((hi-j*(hi-lo)/4).toFixed(1),0,32+65*j);c.save();c.fillStyle="#ded8e6";c.fillRect(100,24+65*j,840,1);c.restore();let idx=Math.round(j*(n-1)/4);c.fillText(dates[idx].slice(5),x(idx)-38,330)}[b,a].forEach((s,j)=>{c.strokeStyle=c.fillStyle=j?themes[cfg.theme][1]:'#9a94bd';c.setLineDash(j?[]:[7,6]);c.lineWidth=4;let prev;s.forEach((v,i)=>{if(v==null){prev=null;return}let y=24+260*(hi-v)/(hi-lo);if(prev){let mid=(prev[0]+x(i))/2;c.beginPath();c.moveTo(...prev);c.bezierCurveTo(mid,prev[1],mid,y,x(i),y);c.stroke();if(j){c.save();let shade=c.createLinearGradient(0,20,0,288);shade.addColorStop(0,themes[cfg.theme][1]+'47');shade.addColorStop(1,themes[cfg.theme][1]+'04');c.lineTo(x(i),288);c.lineTo(prev[0],288);c.closePath();c.fillStyle=shade;c.fill();c.restore()}}c.beginPath();c.arc(x(i),y,j?6:4,0,Math.PI*2);c.fill();if(j){c.save();c.fillStyle='#fff';c.beginPath();c.arc(x(i),y,2,0,Math.PI*2);c.fill();c.restore()}prev=[x(i),y]})})}
 function extra(){for(let id of ['week','recent','plan','links','awards','challenges','cycles','metrics','reports','faves'])$(id).replaceChildren();let ds=Object.keys(db.days).sort().reverse();$('greet').textContent=data().rest?'今天，好好休息':data().done.length?'今天又多了一点坚持':'从一件小事开始吧';$('summary').textContent='目标 '+cfg.goal+' 斤  ·  饮水 '+sum('饮水（ml）')+' / '+cfg.water+' ml';$('targets').textContent='目标 8 次站立 / '+cfg.steps+' 步 / '+cfg.mins+' 分钟 / '+cfg.kcal+' 运动千卡';for(let i=-6;i<=0;i++){let d=shift(i),b=button(d.slice(5)+(db.days[d]?.done.length?' ✓':''),()=>{$('day').value=d;render()});b.dataset.done=!!db.days[d]?.done.length;b.setAttribute('aria-label',d+(b.dataset.done==='true'?' 已打卡':''));b.innerHTML='<em>周'+'日一二三四五六'[new Date(d+'T12:00').getDay()]+'</em>'+d.slice(8);if(!i)b.className='go';$('week').append(b)}
 let workouts=ds.flatMap(d=>db.days[d].items.filter(i=>i.k==='运动').map(i=>d+' · '+i.title+' · '+(i.checkin?i.m+' 分钟 · ':'')+i.v+' 千卡'));workouts.slice(0,12).forEach(t=>line('recent',t));if(!workouts.length)$('recent').textContent='还没有训练记录';courses();$('rest').textContent=data().rest?'取消休息日':'标记休息日';(data().plan||[]).forEach((n,i)=>line('plan',n,button(isDone(n)?'撤销':'打卡',()=>checkActivity(n,true)),button('移除',()=>{data().plan.splice(i,1);save('已移除')})));
 for(let k of keys){let el=button(k+'  '+(metric(date(),k)??'—'),()=>{$('metric').value=k;go(5)});$('metrics').append(el)}ds.filter(d=>db.days[d].cycle).slice(0,12).forEach(d=>line('cycles',d+' '+db.days[d].cycle,button('删除',()=>{delete db.days[d].cycle;save('已移除')})));
@@ -540,7 +687,7 @@ function prepareIOSImport(journal){
   return {next,added};
 }
 
-window.addEventListener('resize',()=>{if(!$('chart').closest('article').hidden)chart()});$('restore').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let o=JSON.parse(await f.text());if(Array.isArray(o.items)&&!o.days){const {next,added}=prepareIOSImport(o);if(!confirm('将合并 '+added+' 条原生记录，并导入任务、目标和可识别的运动视频。继续？'))return;fitStore().setItem(key,JSON.stringify(next));location.reload();return}let strings=a=>Array.isArray(a)&&a.every(v=>typeof v==='string');if(!strings(o.tasks)||!o.days||Array.isArray(o.days)||typeof o.days!=='object'||!Object.entries(o.days).every(([d,r])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&strings(r.done)&&strings(r.plan||[])&&r.items.every(x=>typeof x.title==='string'&&typeof x.k==='string'&&Number.isFinite(x.v)&&(x.m===undefined||Number.isFinite(x.m)))))throw Error();if(!confirm('将替换当前打卡与健康日记，建议先导出备份。确定继续？'))return;let fresh={tasks:o.tasks,days:o.days,habitRevision:o.habitRevision,exerciseTasks:strings(o.exerciseTasks)?o.exerciseTasks:[]};migrateHabits(fresh);if(Array.isArray(o.library))fresh.library=o.library.filter(c=>c&&typeof c.n==='string').map(c=>({n:c.n,url:videoURL(String(c.url||''))}));if(o.cfg&&themes[o.cfg.theme]&&safeURL(o.cfg.home)&&['steps','kcal','water','goal','mins'].every(k=>Number.isFinite(o.cfg[k])&&o.cfg[k]>0))fresh.cfg=o.cfg;if(strings(o.links))fresh.links=o.links.filter(safeURL);if(o.faves&&typeof o.faves==='object')fresh.faves=Object.fromEntries(Object.entries(o.faves).filter(a=>Number.isFinite(a[1])));if(Array.isArray(o.challenges))fresh.challenges=o.challenges.filter(a=>a&&typeof a.n==='string'&&Number.isFinite(a.v)&&Number.isFinite(a.base));fitStore().setItem(key,JSON.stringify(fresh));location.reload()}catch{alert('导入未完成，请检查备份格式和存储权限')}finally{e.target.value=''}};
+window.addEventListener('resize',()=>{if(!$('chart').closest('article').hidden)chart()});$('restore').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let o=JSON.parse(await f.text());if(Array.isArray(o.items)&&!o.days){const {next,added}=prepareIOSImport(o);if(!confirm('将合并 '+added+' 条原生记录，并导入任务、目标和可识别的运动视频。继续？'))return;fitStore().setItem(key,JSON.stringify(next));location.reload();return}let strings=a=>Array.isArray(a)&&a.every(v=>typeof v==='string');if(!strings(o.tasks)||!o.days||Array.isArray(o.days)||typeof o.days!=='object'||!Object.entries(o.days).every(([d,r])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&strings(r.done)&&strings(r.plan||[])&&r.items.every(x=>typeof x.title==='string'&&typeof x.k==='string'&&Number.isFinite(x.v)&&(x.m===undefined||Number.isFinite(x.m)))))throw Error();if(!confirm('将替换当前打卡与健康日记及备份中包含的偏好和陪餐记录，建议先导出备份。确定继续？'))return;let fresh={tasks:o.tasks,days:o.days,habitRevision:o.habitRevision,exerciseTasks:strings(o.exerciseTasks)?o.exerciseTasks:[]};migrateHabits(fresh);if(Array.isArray(o.library))fresh.library=o.library.filter(c=>c&&typeof c.n==='string').map(c=>({n:c.n,url:videoURL(String(c.url||''))}));if(o.cfg&&themes[o.cfg.theme]&&safeURL(o.cfg.home)&&['steps','kcal','water','goal','mins'].every(k=>Number.isFinite(o.cfg[k])&&o.cfg[k]>0))fresh.cfg=o.cfg;if(strings(o.links))fresh.links=o.links.filter(safeURL);if(o.faves&&typeof o.faves==='object')fresh.faves=Object.fromEntries(Object.entries(o.faves).filter(a=>Number.isFinite(a[1])));if(Array.isArray(o.challenges))fresh.challenges=o.challenges.filter(a=>a&&typeof a.n==='string'&&Number.isFinite(a.v)&&Number.isFinite(a.base));restoreBook(fresh,o);location.reload()}catch{alert('导入未完成，请检查备份格式和存储权限')}finally{e.target.value=''}};
 
 const icons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 11H21Q20 21 12 21Q4 21 3 11ZM7 7L9 3M13 7L15 3','M3 9V15M6 6V18M6 12H18M18 6V18M21 9V15','M3 19H21M4 15L10 9L14 13L21 5M16 5H21V10','M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7M4 21Q4 14 12 14Q20 14 20 21']
 Array.from($('dock').children).forEach((b,i)=>b.querySelector('span').innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>')
@@ -607,7 +754,7 @@ function switchView(i){
  if(i!==4&&!matchMedia('(prefers-reduced-motion:reduce)').matches)$('scene').animate([{opacity:.4,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:230})
 }
 
-;[[4,'经典四环'],[5,'花园 ＋ 七日拼布 ＋ 萌宝哆乐'],[0,'花园'],[1,'山径'],[2,'霓虹'],[3,'拼布'],[6,'⚄ 随机换一款']].forEach(([id,label])=>{
+;[[4,'经典四环'],[5,'花园 · 七日拼布 · 萌宝哆乐'],[0,'花园'],[1,'山径'],[2,'霓虹'],[3,'拼布'],[6,'随机换一款']].forEach(([id,label])=>{
  let b=button(label,()=>{let v=id===6?(variant+1+Math.floor(Math.random()*5))%6:id
  try{fitStore().setItem(gardenKey,String(v))}catch{}
  switchView(v)
@@ -675,7 +822,6 @@ function showDuo(id,clicked=false){
  $('duoName').textContent=label
  $('talk').textContent=words
  $('bunny').setAttribute('aria-label','哆乐 · '+label+'，点击切换动作')
- $('follow').textContent=manualPose===null?'点哆乐换动作':'回到记录'
  checkVisible()
  if((clicked||changed)&&avatar.hasAttribute('src')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  avatar.animate?.([{transform:'scale(.92)'},{transform:'scale(1.06)',offset:.57},{transform:'scale(1)'}],{duration:220,easing:'ease-out'})
@@ -690,11 +836,10 @@ function pet(){
  const fed=fedDays.has(date()),count=d.done.length
  $('petDays').textContent='近 7 天打卡 '+days+' 天 · 当日 '+count+' 项'
  $('carrot').disabled=fed||!count
- $('carrot').textContent=fed?'今天已陪哆乐吃饭 ✓':count?'陪哆乐吃饭':'打卡后可陪哆乐吃饭'
+ $('carrot').textContent=fed?'今天已陪哆乐吃饭':count?'陪哆乐吃饭':'打卡后可陪哆乐吃饭'
  showDuo(manualPose??recordedPose())
 }
 $('bunny').onclick=()=>{manualPose=(activePose+1)%6;showDuo(manualPose,true)}
-$('follow').onclick=()=>{if(manualPose===null)return $('bunny').click();manualPose=null;showDuo(recordedPose())}
 $('carrot').onclick=()=>{
  if(!data().done.length||fedDays.has(date()))return
  fedDays.add(date())
@@ -724,7 +869,7 @@ $('draw').onclick=()=>{
  let names=[...new Set([...(data().plan||[]),...db.tasks].map(activityName))].filter(n=>!isDone(n))
  if(names.length>1)names=names.filter(n=>n!==pickedName)
  pickedName=names[Math.floor(Math.random()*names.length)]
- $('pick').textContent=pickedName?'试试 · '+pickedName+' ↗':'全部完成 ✓'
+ $('pick').textContent=pickedName?'试试 · '+pickedName+'':'全部完成'
 }
 $('pick').onclick=()=>{if(pickedName){let b=Array.from($('list').querySelectorAll('.habit')).find(b=>b.textContent.trim()===pickedName);if(b){b.focus();b.scrollIntoView({block:'center'})}}}
 
@@ -747,7 +892,7 @@ function jewel(i,c=shades[i%5]){
 let p=i===13?Array.from({length:5},(_,j)=>'<ellipse transform="rotate('+j*72+' 12 12)" cx="12" cy="6.5" rx="4.3" ry="5.4"/>').join('')+'<circle cx="12" cy="12" r="3" fill="#ffce64" stroke="white"/>':'<path d="'+shapes[i]+'"/>'
 return '<svg aria-hidden="true" class="jelly" viewBox="0 0 24 24" stroke="'+c+'" fill="'+c+'" fill-opacity=".24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+p+'<circle cx="8" cy="8" r="1.35" fill="white" fill-opacity="1" stroke="none"/></svg>'}
 function inject(el,where,html){el.insertAdjacentHTML(where,html)}
-function fx(el){
+function fx(el){if(reduced())return;
  if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return
  let b=el.getBoundingClientRect()
  for(let i=0;i<12;i++){let p=document.createElement('i'),a=i*Math.PI/6;p.style.cssText='top:'+(b.y+b.height/2)+'px;left:'+(b.x+b.width/2)+'px;background:'+shades[i%5]+';--x:'+Math.cos(a)*74+'px;--y:'+(Math.sin(a)*62-24)+'px';$('burst').append(p);setTimeout(()=>p.remove(),780)}
@@ -766,7 +911,7 @@ $('waterline').setAttribute('role','button');$('waterline').tabIndex=0;$('waterl
 $('waterline').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();$('waterline').click()}}
 const ink=['#ef6993','#df8240','#9062d7','#169683','#c35f94']
 Array.from($('dock').children).forEach((b,i)=>b.firstChild.innerHTML=jewel([13,5,2,6,7][i],ink[i]))
-if(!testingFit)document.querySelector('header b').innerHTML=jewel(13,'#f575a0')+'轻燃 <i>Fit</i>'
+
 const topButtons=document.querySelectorAll('header>div:last-child button')
 topButtons[0].innerHTML=jewel(8,'#c65382')+'海报'
 topButtons[1].innerHTML=jewel(9,'#815fae')+'设置'
@@ -776,7 +921,7 @@ $('draw').addEventListener('click',()=>{
  const b=$('balls')
  b.classList.remove('rolled','rolling');void b.getBoundingClientRect();b.classList.add('rolled','rolling')
  $('prize').innerHTML=pickedName?'<circle class="ball" cx="50" cy="93" r="10" fill="'+shades[Math.floor(Math.random()*5)]+'" stroke="white" stroke-width="2"/>':''
- $('lucky').textContent=pickedName?'去看看 · '+pickedName+' ↗':'全部完成啦'
+ $('lucky').textContent=pickedName?'去看看 · '+pickedName:'全部完成啦'
  $('lucky').disabled=!pickedName;fx($('roll'))
 })
 $('lucky').onclick=()=>$('pick').click()
@@ -784,12 +929,12 @@ $('balls').innerHTML=[[29,53],[48,62],[70,52],[48,42],[31,32],[64,28]].map(([x,y
 function arrange(){
  const pair=document.createElement('div')
  pair.id='balancePair';pair.className='wide';pair.append(...tiles)
- front.append($('care'),hero,$('companion'),weekCard,waterCard,pair,tasksCard)
+ front.append(weekCard,$('care'),hero,$('companion'),waterCard,pair,tasksCard)
  $('recordWeight').onclick=()=>{
   const f=$('bodyForm'),field=f.querySelector('input')
   go(Array.from(document.querySelectorAll('article')).indexOf(f.closest('article')))
   if(f.elements[0].value!==kg)field.value=''
-  f.elements[0].value=kg;field.focus();f.scrollIntoView({block:'center'})
+  f.elements[0].value=kg;syncGroups();field.focus();f.scrollIntoView({block:'center'})
  }
  $('bar').before($('machine'))
  $('draw').hidden=true
@@ -816,28 +961,28 @@ function polish(){
  pct.forEach((p,i)=>{
  let el=cs[2*i+1],r=72-i*16,a=p*2*Math.PI
  el.style.stroke='url(#tint'+i+')'
- cs[2*i].style.stroke=shades[i]+'26'
+ cs[2*i].style.stroke='var(--track)';animateRing(el,p,same?prevRatio[i]:0,rs,i,r)
  if(p>0)rs.insertAdjacentHTML('beforeend','<circle style="stroke:none" cx="'+(80+r*Math.sin(a))+'" cy="'+(80-r*Math.cos(a))+'" r="2.5" fill="#fff"/>')
  })
- $('stats').innerHTML=values.map((v,i)=>'<div>'+jewel(i,shades[i])+'<b>'+Number(v)+'</b><em>/ '+Number(goals[i])+' '+['次站立','步','分钟','千卡'][i]+'</em></div>').join('')
+ $('stats').innerHTML=values.map((v,i)=>'<div>'+ico(['stand','step','bolt','drop'][i])+'<b>'+Number(v)+'</b><em>/ '+Number(goals[i])+' '+['次站立','步','分钟','千卡'][i]+'</em></div>').join('')
  if(same&&pct.some((p,i)=>p===1&&prevRatio[i]<1))fx(rs)
  }
  if(same&&d.done.length>prevDone)fx($('bar'))
  prevStamp=today;prevRatio=pct;prevDone=d.done.length
  if(variant===4){$('companion').hidden=false;pet()}
- 
+
  $('lucky').textContent='今天先做哪一项？';$('lucky').disabled=true;$('prize').replaceChildren()
- $('equiv').textContent=values[3]?'约 '+(values[3]/300).toFixed(1)+' 份甜点能量¹':''
+ $('equiv').textContent=values[3]?'≈ '+(values[3]/300).toFixed(1)+' 份甜点':''
  $('equiv').title='趣味换算，每份按 300 千卡估算'
- $('equiv').textContent=$('equiv').textContent.replace('¹','')
+ $('conversion').hidden=!values[3]
  let ratio=sum('饮水（ml）')/cfg.water
- $('liquid').style.transform='translateY('+(112-90*Math.min(1,ratio))+'px)'
- $('cup').classList.toggle('extra',ratio>1)
+ $('liquid').style.transform='translateY('+(112-90*Math.min(.92,ratio))+'px)'
+ $('cup').classList.toggle('extra',ratio>1);$('bonus').hidden=ratio<=1;$('bonus').textContent='超额 '+(Math.floor(ratio*10)/10)+'×'
  $('standDay').textContent=$('stepLabel').textContent.slice(0,2)
- $('recordWeight').textContent='＋ 记录'+$('standDay').textContent+'体重'
+ $('recordWeight').innerHTML=ico('plus')+'记录'+$('standDay').textContent+'体重'
  $('percent').textContent=Math.round(100*ratio)+'%'
  $('lemon').style.display=ratio>=1?'':'none'
- for(let b of $('week').children)inject(b,'beforeend',b.dataset.done==='true'?jewel(13,'#e6528e'):'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16Q0 8 10 3Q20 8 10 16" fill="#f6c8db"/><path d="M10 16L4 12M10 16L16 12" stroke="#6bbda2" stroke-width="2"/></svg>')
+ for(const b of $('week').children)b.insertAdjacentHTML('beforeend',b.dataset.done==='true'?ico('flower'):'<i></i>')
  for(let b of $('list').querySelectorAll('.habit')){let on=b.classList.contains('on');b.textContent=b.textContent.slice(2);inject(b,'afterbegin',on?jewel(11,'#299679'):jewel(13,'#da779a'))}
 }
 function drawPoster(){
@@ -866,8 +1011,128 @@ function drawPoster(){
  text($('motto').value||'每一次坚持，都值得收藏。',100,1312,46,'500')
  c.restore()
 }
-arrange()
+const quickRows=new WeakSet(),groups=[],reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
+const fedKey='lightfit.pet.fed.v1'
+function backupBook(){return {...db,homeView:variant,duoleMeals:Array.from(fedDays)}}
+function restoreBook(fresh,o){
+ const store=fitStore(),updates=[]
+ if(o.homeView!==undefined){
+  if(!Number.isInteger(o.homeView)||o.homeView<0||o.homeView>5)throw Error()
+  updates.push([gardenKey,String(o.homeView)])
+ }
+ if(o.duoleMeals!==undefined){
+  if(!Array.isArray(o.duoleMeals)||!o.duoleMeals.every(d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)))throw Error()
+  updates.push([fedKey,JSON.stringify([...new Set(o.duoleMeals)])])
+ }
+ updates.push([key,JSON.stringify(fresh)])
+ const before=updates.map(([k])=>[k,store.getItem(k)])
+ let count=0
+ try{for(const [k,v] of updates){store.setItem(k,v);count++}}
+ catch(err){for(const [k,v] of before.slice(0,count).reverse())v===null?store.removeItem(k):store.setItem(k,v);throw err}
+}
+const lines={
+ flower:'M12 7C6-1 1 8 7 11C-2 13 5 22 10 16C10 25 21 21 16 14C25 16 24 5 16 9C20 1 10 0 12 7ZM12 10a2 2 0 1 0 .1 0',
+ bowl:'M3 11h18q-1 9-9 9t-9-9M8 7q-2-2 0-4m5 4q-2-2 0-4m3 8 5-7',
+ bolt:'M14 2 4 14h7l-1 8 10-13h-7z',trend:'M3 19h18M4 15l5-6 4 3 7-8m-5 0h5v5',
+ user:'M12 3a4 4 0 1 0 .1 0M4 21v-2a8 6 0 0 1 16 0v2z',
+ poster:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l5-5 4 4 4-5 5 5M9 6a1.5 1.5 0 1 0 .1 0',
+ gear:'M4 7h5m4 0h7M4 17h9m4 0h3M11 5a2 2 0 1 0 .1 0M15 15a2 2 0 1 0 .1 0',
+ plus:'M5 12h14M12 5v14',minus:'M5 12h14',stand:'M12 4h.01M5 7l7 3 7-3M12 10v5l-4 6M12 15l4 6',
+ step:'M5 4q2-2 5 2v7H4Q2 8 5 4ZM5 16h4v3H5ZM16 8q4-3 5 6v3h-6V9ZM16 20h4',
+ drop:'M12 2Q4 12 5 15a7 7 0 0 0 14 0Q20 12 12 2Z',
+ dice:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM8 8h.2M12 12h.2M16 16h.2'
+}
+function ico(name){return '<svg class="outline" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+lines[name]+'"/></svg>'}
+function animateRing(el,p,prev,rs,i,r){
+ el.setAttribute('stroke-dasharray','100 100')
+ el.style.strokeDashoffset=100*(1-p)
+ if(prev!==p&&!reduced())el.animate?.([{strokeDashoffset:String(100*(1-prev))},{strokeDashoffset:String(100*(1-p))}],{duration:620,easing:'ease-out'})
+ const y=80-r
+ rs.insertAdjacentHTML('beforeend','<g transform="translate(80 '+y+')"><circle r="6" fill="'+shades[i]+'" style="stroke:none"/><path transform="translate(-4.5 -4.5) scale(.375)" d="'+lines[['stand','step','bolt','drop'][i]]+'" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></g>')
+}
+function setupTip(canvas,dates,a,b,k){
+ const tip=$('plotNote');tip.hidden=true
+ canvas.onclick=e=>{
+  const rect=canvas.getBoundingClientRect(),idx=Math.round(((e.clientX-rect.left)*960/rect.width-110)*(dates.length-1)/800)
+  const i=Math.max(0,Math.min(dates.length-1,idx))
+  tip.textContent=dates[i]+' · '+k+' '+(a[i]??'—')+'　对照 '+(b[i]??'—')
+  tip.hidden=false
+ }
+ tip.onclick=()=>tip.hidden=true
+}
+function segment(select,host){
+ host.classList.add('segment');select.hidden=true
+ host.replaceChildren()
+ Array.from(select.options).forEach((op,i)=>{
+  const b=button(op.textContent,()=>{select.selectedIndex=i;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));syncGroups()})
+  b.type='button';host.append(b)
+ })
+ groups.push([select,host]);select.addEventListener('change',syncGroups)
+ select.form?.addEventListener('reset',()=>queueMicrotask(syncGroups))
+}
+function syncGroups(){
+ for(const [s,h] of groups){
+  h.style.setProperty('--pos',s.selectedIndex);h.style.setProperty('--cols',s.length)
+  Array.from(h.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===s.selectedIndex))
+ }
+ const sel=$('bodyForm').querySelector('select')
+ document.querySelectorAll('#bodyPicker button').forEach((b,i)=>b.setAttribute('aria-pressed',i===sel.selectedIndex))
+ if(sel.selectedIndex>5)$('professional').open=true;else if(!$('professional').open)$('professional').querySelector('summary').textContent='展开更多专业指标'
+}
+function latestQuick(k){const a=data().items;for(let i=a.length-1;i>=0;i--)if(a[i].k===k&&quickRows.has(a[i]))return i;return -1}
+function configureUI(){
+ const header=document.querySelector('header')
+ header.id='fitTop'
+ header.querySelector('b').innerHTML=ico('flower')+'<span>轻燃 <i>Fit</i><small>'+(testingFit?'隔离测试':'樱花苏打 · 哆乐')+'</small></span>'
+ topButtons.forEach((b,i)=>{b.setAttribute('aria-label',['元气海报','设置'][i]);b.innerHTML=ico(['poster','gear'][i])})
+ Array.from($('dock').children).forEach((b,i)=>b.firstChild.innerHTML=ico(['flower','bowl','bolt','trend','user'][i]))
+ weekCard.id='weekRail'
+ const left=document.createElement('div');left.id='duoStage';$('bunny').before(left);left.append($('bunny'))
+ $('chart').insertAdjacentHTML('beforebegin','<button id="plotNote" hidden></button>')
+ $('chart').parentElement.classList.add('plotWrap')
+ $('exercise').insertAdjacentHTML('beforebegin','<div id="exerciseIntensity"></div>')
+ segment($('exercise').querySelector('select'),$('exerciseIntensity'))
+ $('intensity').insertAdjacentHTML('afterend','<div id="libraryIntensity"></div>')
+ segment($('intensity'),$('libraryIntensity'))
+ segment($('meal').querySelector('select'),$('mealTags'))
+ $('mealTags').insertAdjacentHTML('beforebegin','<div id="mealBar" aria-label="各餐热量占比"></div><div id="mealSplit"></div>')
+ const body=$('bodyForm'),sel=body.querySelector('select')
+ sel.hidden=true
+ body.insertAdjacentHTML('beforebegin','<div id="bodyPicker"><div id="usual"></div><details id="professional"><summary>展开更多专业指标</summary><div id="moreBody"></div></details></div>')
+ Array.from(sel.options).forEach((o,i)=>{
+  const b=button(o.textContent,()=>{sel.selectedIndex=i;syncGroups();body.querySelector('input').focus()})
+  $(i<6?'usual':'moreBody').append(b)
+ })
+ $('professional').ontoggle=()=>{$('professional').querySelector('summary').textContent=$('professional').open?'收起专业指标':(sel.selectedIndex>=6?sel.value+' · ':'')+'展开更多专业指标'}
+ document.querySelectorAll('.sipActions button').forEach((b,i)=>{
+  const k=i?'站立':'饮水（ml）',row=document.createElement('div')
+  b.before(row);row.append(b)
+  const undo=button('',()=>{const index=latestQuick(k);if(index<0)return;data().items.splice(index,1);eventPose(null);save('已撤销一次'+(i?'站立':'饮水'))})
+  undo.id='undo'+i;undo.innerHTML=ico('minus');undo.setAttribute('aria-label','撤销本次打开后的一次'+(i?'站立':'饮水'));row.append(undo)
+ })
+ for(const id of ['addCourse','habit','roll']){
+  const b=$(id).matches('button')?$(id):$(id).querySelector('button')
+  if(b&&id!=='roll')b.insertAdjacentHTML('afterbegin',ico('plus'))
+ }
+ for(const [i,b] of Array.from($('nav').children).entries())b.firstChild.innerHTML=ico(['flower','bolt','dice','bowl','user','trend','poster','flower','poster','gear'][i])
+ const warm=()=>poses.forEach((_,i)=>{const link=document.createElement('link');link.rel='preload';link.as='image';link.href=gifURL(i);document.head.append(link)})
+ if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:1600});else setTimeout(warm,200)
+}
+function syncUI(){
+ $('day').nextElementSibling.hidden=date()===iso(new Date())
+ $('drinkGoal').textContent='目标 '+cfg.water+' ml'
+ $('undo0').disabled=latestQuick('饮水（ml）')<0;$('undo1').disabled=latestQuick('站立')<0
+ syncGroups()
+ const kcal=sum('饮食')
+ $('intake').textContent=kcal+' 千卡'
+ $('mealBar').replaceChildren();$('mealSplit').replaceChildren()
+ const totals=[0,0,0,0,0]
+ for(const r of data().items)if(r.k==='饮食'){let i=['早餐','午餐','晚餐','加餐'].indexOf(r.title.split(' · ')[0]);totals[i<0?4:i]+=r.v}
+ totals.forEach((v,i)=>{if(!v)return;const bar=document.createElement('i');bar.style.flex=v;bar.style.background=['var(--peachFit)','var(--aquaFit)','var(--lav)','var(--pink)','var(--hint)'][i];bar.title=['早餐','午餐','晚餐','加餐','其他'][i]+' '+v+' 千卡';$('mealBar').append(bar);const label=document.createElement('span');label.textContent=bar.title;label.style.setProperty('--dot',bar.style.background);$('mealSplit').append(label)})
+}
 
+
+arrange();configureUI()
 
 
  theme(cfg.theme);$('day').max=$('day').value=iso(new Date());document.body.dataset.v=initial;Array.from($('studio').children).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mode===initial)));go(0);</script></html>
