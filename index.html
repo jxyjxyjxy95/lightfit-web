@@ -1083,7 +1083,7 @@ function latestQuick(k){const a=data().items;for(let i=a.length-1;i>=0;i--)if(a[
 function configureUI(){
  const header=document.querySelector('header')
  header.id='fitTop'
- header.querySelector('b').innerHTML=ico('flower')+'<span>轻燃 <i>Fit</i><small>'+(testingFit?'隔离测试':'樱花苏打 · 哆乐')+'</small></span>'
+ header.querySelector('b').innerHTML=ico('flower')+'<span>轻燃 <i>Fit</i>'+(testingFit?'<small>隔离测试</small>':'')+'</span>'
  topButtons.forEach((b,i)=>{b.setAttribute('aria-label',['元气海报','设置'][i]);b.innerHTML=ico(['poster','gear'][i])})
  Array.from($('dock').children).forEach((b,i)=>b.firstChild.innerHTML=ico(['flower','bowl','bolt','trend','user'][i]))
  weekCard.id='weekRail'
