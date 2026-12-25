@@ -13,7 +13,16 @@
 <link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-title" content="轻燃 Fit">
 <title>轻燃 Fit · 樱花苏打与哆乐</title>
+<link rel="preload" href="./assets/fonts/lightfit-cute.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Cute Simplified Chinese rounded handwriting font (Yozai Medium subset, SIL OFL 1.1 — see assets/fonts/Yozai-OFL.txt) */
+@font-face{
+  font-family:"LightFitCute";
+  src:url("./assets/fonts/lightfit-cute.woff2") format("woff2");
+  font-weight:100 600;
+  font-style:normal;
+  font-display:swap;
+}
 /* ===== LightFit · Sakura Liquid Glass Design System ===== */
 :root{
   --p:#c84f7f;--soft:#ffe2ee;--bg:#fff6fa;
@@ -35,8 +44,13 @@
   --inputBorder:rgba(220,175,198,.48);
   --orb1:#ffcde2;--orb2:#cff7eb;--orb3:#e5d9ff;
   --topLine:rgba(190,130,160,.14);
-  --fontFit:ui-rounded,"SF Pro Rounded","Yuanti SC","STYuan","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
-  --topH:calc(56px + env(safe-area-inset-top));
+  --cycRecBg:rgba(255,95,143,.22);--cycRecBrd:rgba(235,76,126,.48);--cycRecInk:#b82a5b;--cycRecDot:#ee5484;
+  --cycPredBg:rgba(238,116,164,.09);--cycPredBrd:rgba(238,116,164,.68);
+  --cycFertBg:rgba(77,193,183,.19);--cycFertBrd:rgba(48,170,160,.42);--cycFertInk:#19736b;
+  --cycOvBrd:#21a89d;--cycOvDot:#21a89d;
+  --chkDot:#f4997a;
+  --fontFit:"LightFitCute",ui-rounded,"SF Pro Rounded","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --topH:calc(58px + env(safe-area-inset-top));
   --rad:24px;--space:13px;--inset:15px;
   --okBg:rgba(208,248,233,.82);--okInk:#176754;
 }
@@ -62,6 +76,11 @@ body[data-night="true"]{
   --inputBorder:rgba(255,196,224,.22);
   --orb1:#4f2144;--orb2:#1d3e47;--orb3:#312252;
   --topLine:rgba(255,190,220,.12);
+  --cycRecBg:rgba(255,105,152,.28);--cycRecBrd:rgba(255,122,165,.55);--cycRecInk:#ff9ec0;--cycRecDot:#ff7aa5;
+  --cycPredBg:rgba(255,138,184,.12);--cycPredBrd:rgba(255,138,184,.68);
+  --cycFertBg:rgba(77,193,183,.22);--cycFertBrd:rgba(98,218,207,.45);--cycFertInk:#8aeae0;
+  --cycOvBrd:#5ce0d4;--cycOvDot:#5ce0d4;
+  --chkDot:#ffaf8c;
   --okBg:rgba(56,140,120,.28);--okInk:#8cf0d8;
 }
 body[data-night="true"] .hero{background:linear-gradient(135deg,rgba(78,38,70,.72),rgba(48,32,68,.58))!important}
@@ -111,7 +130,7 @@ body{
     radial-gradient(ellipse 84% 40% at 6% 42%,var(--orb2),transparent 72%),
     radial-gradient(ellipse 92% 44% at 80% 88%,var(--orb3),transparent 72%);
   background-attachment:fixed;
-  color:var(--text);font:400 14px/1.55 var(--fontFit);font-variant-numeric:tabular-nums;letter-spacing:.01em;width:100%;overflow-x:hidden;overscroll-behavior:none;touch-action:pan-y;
+  color:var(--text);font:400 16px/1.55 var(--fontFit);font-variant-numeric:tabular-nums;letter-spacing:.015em;width:100%;overflow-x:hidden;overscroll-behavior:none;touch-action:pan-y;
 }
 body:after{
   content:"";position:fixed;inset:auto 0 0;height:calc(96px + env(safe-area-inset-bottom));
@@ -119,10 +138,10 @@ body:after{
   pointer-events:none;z-index:5;
 }
 a{color:var(--accentInk)}
-small,p{color:var(--sub);font-size:12px;margin:0}
-h1{font-size:20px;margin:4px 2px 10px;font-weight:600;color:var(--text);letter-spacing:.02em}
+small,p{color:var(--sub);font-size:13.5px;margin:0}
+h1{font-size:23px;margin:4px 2px 10px;font-weight:600;color:var(--text);letter-spacing:.02em}
 h1:empty,article[hidden],[hidden]{display:none!important}
-h2{font-size:15px;font-weight:600;margin:0;line-height:1.35;color:var(--text);letter-spacing:.015em}
+h2{font-size:17.5px;font-weight:600;margin:0;line-height:1.35;color:var(--text);letter-spacing:.015em}
 b{font-weight:600}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
@@ -142,38 +161,38 @@ input,select{background:var(--inputBg);border:1px solid var(--inputBorder);paddi
 input:focus,select:focus{outline:2px solid var(--pink);outline-offset:-1px}
 form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 progress{width:100%;height:8px;appearance:none;-webkit-appearance:none;border:0;border-radius:99px;background:var(--track);overflow:hidden;margin:6px 0}progress::-webkit-progress-bar{background:var(--track);border-radius:99px}progress::-webkit-progress-value{background:linear-gradient(90deg,var(--aqua),var(--pink));border-radius:99px;transition:width .35s ease}progress::-moz-progress-bar{background:linear-gradient(90deg,var(--aqua),var(--pink));border-radius:99px}
-.line{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--track);padding:9px 0;overflow-wrap:anywhere;font-size:13px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--track);padding:9px 0;overflow-wrap:anywhere;font-size:15px}
 .line:first-child{border-top:0}
-.action{font-size:12px;background:transparent;color:var(--sub);padding:4px 8px;min-height:32px;flex-shrink:0}
+.action{font-size:13.5px;background:transparent;color:var(--sub);padding:4px 8px;min-height:34px;flex-shrink:0}
 
 /* ===== Fixed Opaque Top Bar (iOS 26/27 safe — NO backdrop-filter) ===== */
 #fitTop{
   box-sizing:border-box;position:fixed;top:0;left:0;right:0;z-index:10;min-height:var(--topH);
-  padding:calc(8px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right),calc((100% - 532px)/2)) 8px max(14px,env(safe-area-inset-left),calc((100% - 532px)/2));
+  padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right),calc((100% - 532px)/2)) 8px max(12px,env(safe-area-inset-left),calc((100% - 532px)/2));
   background:var(--cream);background-color:var(--cream);border-bottom:1px solid var(--topLine);
   display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;
 }
-#fitTop b{display:flex;align-items:center;gap:5px;font-size:18px;font-weight:600;color:var(--text);white-space:nowrap;flex-shrink:0;letter-spacing:.02em}
-#fitTop b i{font:600 18px var(--fontFit);font-style:normal;color:var(--pink);letter-spacing:.01em}
-#fitTop b svg{width:25px;height:25px;color:var(--pink)}
-#fitTop b small{display:inline-block;font:500 11px/1 var(--fontFit);color:var(--sub);margin-left:3px;padding:3px 6px;border-radius:99px;background:var(--roseWash)}
+#fitTop b{display:flex;align-items:baseline;gap:4px;font-size:21px;font-weight:700;color:var(--text);white-space:nowrap;flex-shrink:0;letter-spacing:.02em;transform:skewX(-4deg)}
+#fitTop b i{font:italic 800 22px var(--fontFit);color:var(--pink);letter-spacing:.01em;display:inline-block;transform:skewX(-6deg)}
+#fitTop b svg{width:25px;height:25px;color:var(--pink);align-self:center}
+#fitTop b small{display:inline-block;font:500 12px/1 var(--fontFit);color:var(--sub);margin-left:3px;padding:3px 6px;border-radius:99px;background:var(--roseWash);transform:none}
 #dayPill{
-  display:flex;align-items:center;flex:1;max-width:202px;justify-content:space-between;
+  display:flex;align-items:center;flex:1;max-width:196px;justify-content:space-between;
   background:linear-gradient(145deg,rgba(255,255,255,.94),var(--soft));
   border:1.5px solid color-mix(in srgb,var(--pink) 30%,var(--glassBorder));
   box-shadow:var(--glassHighlight),0 4px 12px color-mix(in srgb,var(--pink) 14%,transparent);
-  border-radius:99px;height:40px;padding:0 3px;min-width:0;
+  border-radius:99px;height:40px;padding:0 2px;min-width:0;
 }
 body[data-night="true"] #dayPill{background:linear-gradient(145deg,rgba(68,46,84,.88),rgba(52,34,68,.78))}
 #dayPill button{background:transparent;border:0;min-height:34px;height:34px;padding:0;color:var(--accentInk);display:inline-flex;align-items:center;justify-content:center;border-radius:99px}
-#dayPill #dayPrev,#dayPill #dayNext{width:26px;font-size:19px;font-weight:600;flex-shrink:0}
+#dayPill #dayPrev,#dayPill #dayNext{width:24px;font-size:20px;font-weight:600;flex-shrink:0}
 #dayPill #dayPrev:active,#dayPill #dayNext:active,#dayPill #dayTrigger:active{background:var(--roseWash)}
-#dayTrigger{flex:1;min-width:0;gap:4px;padding:0 2px!important;color:var(--text)!important}
+#dayTrigger{flex:1;min-width:0;gap:3px;padding:0 2px!important;color:var(--text)!important}
 #dayTrigger svg{width:14px;height:14px;color:var(--pink);flex:none}
-#dayLabel{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dayLabel{font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #fitTop .top-actions{display:flex;gap:5px;align-items:center;flex-shrink:0}
 #fitTop .top-actions button{
-  width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;
+  width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:13px;
   background:var(--glassSolid);border:1px solid var(--glassBorder);
   box-shadow:var(--glassHighlight),0 4px 12px rgba(178,108,146,.1);
   color:var(--sub);display:inline-flex;align-items:center;justify-content:center;
@@ -190,44 +209,95 @@ section{
 }
 .wide{grid-column:1/-1}.shell{display:block}#nav{display:none!important}
 
-#weekRail{padding:5px;border-radius:20px;touch-action:pan-y}
-#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+#weekRail{padding:6px 5px;border-radius:20px;touch-action:pan-y}
+#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 #week button{
-  background:transparent;border:1px solid transparent;border-radius:15px;min-height:52px;padding:3px 0;
-  font:600 15px/1.25 var(--fontFit);color:var(--text);
+  position:relative;background:transparent;border:1.5px solid transparent;border-radius:15px;min-height:54px;padding:3px 0;
+  font:600 16.5px/1.2 var(--fontFit);color:var(--text);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
 }
-#week em{font:400 11px/1.3 var(--fontFit);color:var(--sub)}
-#week i{width:5px;height:5px;border-radius:50%;background:rgba(165,130,155,.26);margin-top:2px}
-#week svg{width:13px;height:13px;color:var(--pink);margin-top:1px}
-#week button.go{border-color:var(--pink);color:var(--accentInk);background:var(--roseWash);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
-#care{padding:9px 14px;border-radius:16px;font-size:12px;font-weight:600;background:var(--roseWash);color:var(--accentInk);border:1px solid var(--glassBorder);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#week em{font:400 12.5px/1.25 var(--fontFit);color:var(--sub)}
+#week i.wk-empty{width:5px;height:5px;border-radius:50%;background:rgba(165,130,155,.26);margin-top:2px}
+#week svg.outline{width:13px;height:13px;color:var(--chkDot);margin-top:1px}
+#week button.cyc-period{background:var(--cycRecBg);border-color:var(--cycRecBrd);color:var(--cycRecInk)}
+#week button.cyc-period em{color:var(--cycRecInk)}
+#week button.cyc-pred{background:var(--cycPredBg);border:1.5px dashed var(--cycPredBrd)}
+#week button.cyc-fertile{background:var(--cycFertBg);color:var(--cycFertInk)}
+#week button.cyc-fertile em{color:var(--cycFertInk)}
+#week button.cyc-ovulation{background:var(--cycFertBg);border-color:var(--cycOvBrd);color:var(--cycFertInk)}
+#week button.cyc-ovulation em{color:var(--cycFertInk)}
+#week .wk-pip{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%}
+#week button.cyc-period .wk-pip{background:var(--cycRecDot)}
+#week button.cyc-ovulation .wk-pip{background:var(--cycOvDot);box-shadow:0 0 0 2px color-mix(in srgb,var(--cycOvDot) 28%,transparent)}
+#week button.go{box-shadow:0 0 0 2px var(--pink),inset 0 1px 0 rgba(255,255,255,.6)!important;background:color-mix(in srgb,var(--roseWash) 82%,transparent)}
+#week button.go.cyc-period{background:var(--cycRecBg)}
+#week button.go.cyc-fertile,#week button.go.cyc-ovulation{background:var(--cycFertBg)}
+.week-cyc-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:5px 2px 1px;font-size:11.5px;color:var(--sub)}
+.week-cyc-legend:empty{display:none}
+.cycle-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin:10px 0 6px;font-size:12.5px;color:var(--sub)}
+.cycle-legend span,.week-cyc-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.cyc-sw{display:inline-block;width:11px;height:11px;border-radius:4px;flex:none;box-sizing:border-box}
+.cyc-sw.rec{background:var(--cycRecBg);border:1.5px solid var(--cycRecBrd)}
+.cyc-sw.pred{background:var(--cycPredBg);border:1.5px dashed var(--cycPredBrd)}
+.cyc-sw.fert{background:var(--cycFertBg);border:1px solid var(--cycFertBrd)}
+.cyc-sw.ov{background:var(--cycFertBg);border:1.5px solid var(--cycOvBrd);border-radius:50%;position:relative}
+.cyc-sw.ov:after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:var(--cycOvDot)}
+.cyc-sw.chk{width:7px;height:7px;border-radius:50%;background:var(--chkDot)}
+
+/* Compact Home Cycle Card — always visible, 1-tap log */
+#cycleHomeCard{
+  padding:11px 13px;border-radius:20px;display:grid;gap:8px;
+  background:linear-gradient(135deg,rgba(255,244,249,.86),rgba(244,252,251,.72));
+}
+body[data-night="true"] #cycleHomeCard{background:linear-gradient(135deg,rgba(78,36,68,.66),rgba(30,58,64,.56))}
+#cycleHomeCard.is-period{background:linear-gradient(135deg,rgba(255,226,238,.92),rgba(255,240,246,.82));border-color:var(--cycRecBrd)}
+body[data-night="true"] #cycleHomeCard.is-period{background:linear-gradient(135deg,rgba(110,38,72,.78),rgba(68,32,62,.68))}
+#cycleHomeCard.is-ovulation{background:linear-gradient(135deg,rgba(226,250,247,.88),rgba(245,240,255,.78));border-color:var(--cycFertBrd)}
+.chc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chc-main{display:flex;align-items:center;gap:10px;min-width:0;flex:1;background:transparent;border:0;padding:0;min-height:0;text-align:left}
+.chc-ico{width:38px;height:38px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--cycRecBg);color:var(--cycRecInk)}
+.chc-ico.fert{background:var(--cycFertBg);color:var(--cycFertInk)}
+.chc-ico.none{background:var(--roseWash);color:var(--accentInk)}
+.chc-ico svg{width:20px;height:20px}
+.chc-txt{min-width:0;flex:1}
+.chc-txt b{display:block;font-size:15.5px;color:var(--text);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chc-txt small{display:block;font-size:12.5px;color:var(--sub);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.chc-act{min-height:34px;height:34px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;flex:none}
+.chc-bar{position:relative;height:7px;border-radius:99px;background:var(--track);overflow:visible}
+.chc-seg{position:absolute;top:0;bottom:0;border-radius:99px}
+.chc-seg.rec{background:linear-gradient(90deg,#ff80a8,#ee5484)}
+.chc-seg.fert{background:rgba(77,193,183,.58)}
+.chc-seg.ov{width:7px;margin-left:-3.5px;background:var(--cycOvDot);border-radius:50%}
+.chc-seg.pred{background:repeating-linear-gradient(90deg,var(--cycPredBrd) 0 4px,transparent 4px 7px)}
+.chc-dot{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--pink);transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(120,40,80,.28)}
+.chc-dot.fert{border-color:var(--cycOvDot)}
+#care{padding:9px 14px;border-radius:16px;font-size:14px;font-weight:600;background:var(--roseWash);color:var(--accentInk);border:1px solid var(--glassBorder);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 #care:empty{display:none}
 
 .hero{background:linear-gradient(135deg,rgba(255,244,250,.80),rgba(255,226,238,.60));display:grid;gap:8px;padding:14px 15px}
-#count,#drinkGoal,#duoName{font:600 11px/1.3 var(--fontFit);padding:4px 9px;border-radius:99px;color:var(--accentInk);background:var(--roseWash);white-space:nowrap}
+#count,#drinkGoal,#duoName{font:600 13px/1.25 var(--fontFit);padding:4px 10px;border-radius:99px;color:var(--accentInk);background:var(--roseWash);white-space:nowrap}
 #drinkGoal{background:rgba(105,212,202,.18);color:var(--tea)}
 #duoName{background:var(--glassStrong);color:var(--irisInk)}
 #classic{justify-content:space-evenly;gap:10px;align-items:center}
-#classic #rings{width:43%;max-width:162px;flex-shrink:0;overflow:visible}
+#classic #rings{width:42%;max-width:158px;flex-shrink:0;overflow:visible}
 #classic #rings circle:nth-child(odd){stroke:rgba(255,255,255,.72)}
 #classic #rings circle:nth-child(even){transition:stroke-dashoffset .58s cubic-bezier(.2,.8,.2,1)}
 #classic #stats{flex:1;min-width:0;display:grid;gap:4px}
 #classic #stats>div{display:grid;grid-template-columns:19px 1fr;gap:0 6px;align-items:center;color:var(--sub);line-height:1.25}
-#classic #stats svg{grid-row:1/3;width:17px;height:17px}
+#classic #stats svg{grid-row:1/3;width:18px;height:18px}
 #classic #stats>div:nth-child(1) svg{color:var(--peachFit)}
 #classic #stats>div:nth-child(2) svg{color:var(--aqua)}
 #classic #stats>div:nth-child(3) svg{color:var(--lav)}
 #classic #stats>div:nth-child(4) svg{color:var(--pink)}
-#classic #stats b{font:600 20px/1.1 var(--fontFit);color:var(--text)}
-#classic #stats em{font:400 11px/1.25 var(--fontFit);grid-column:2;color:var(--sub);white-space:nowrap}
+#classic #stats b{font:600 23px/1.1 var(--fontFit);color:var(--text)}
+#classic #stats em{font:400 13px/1.25 var(--fontFit);grid-column:2;color:var(--sub);white-space:nowrap}
 body:not([data-v="4"]) #classic,body:not([data-v="4"]) .hero>small:has(#targets),#ringInfo:empty,#targets,.hero>small:has(>#targets),h1:has(+article:not([hidden])){display:none!important}
 body[data-v="4"] #scene,body[data-v="4"] #readout{display:none}
 #scene svg{width:100%;display:block;max-height:175px}
-#plotLabel{text-align:center;font-size:12px;color:var(--sub);margin-top:4px}
+#plotLabel{text-align:center;font-size:13.5px;color:var(--sub);margin-top:4px}
 #readout{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#readout button{display:flex;align-items:center;justify-content:space-between;padding:8px;font-size:11px;background:var(--glassStrong);color:var(--text)}
-#readout strong{font-size:15px}
+#readout button{display:flex;align-items:center;justify-content:space-between;padding:8px;font-size:13px;background:var(--glassStrong);color:var(--text)}
+#readout strong{font-size:17px}
 #readout .picked{outline:2px solid var(--pink)}
 
 #soda{background:linear-gradient(135deg,rgba(244,254,255,.76),rgba(230,250,247,.58) 60%,rgba(255,240,248,.58));display:grid;gap:10px;padding:13px 14px}
@@ -240,19 +310,19 @@ body[data-v="4"] #scene,body[data-v="4"] #readout{display:none}
 #waterline.sip .bubble{animation:fizz .72s ease-out both}
 @keyframes cupBounce{35%{transform:scale(1.06) rotate(-2deg)}70%{transform:scale(.98) rotate(1.5deg)}}
 @keyframes fizz{from{transform:translateY(14px);opacity:0}40%{opacity:1}to{transform:translateY(-32px);opacity:0}}
-#cup #percent{fill:#164f59;font-size:20px;paint-order:stroke;stroke:#ffffff90;stroke-width:2px}
-#watergoal{display:block;font-size:11px;font-weight:600;color:#3d727e;white-space:nowrap}
-#bonus{display:block;width:fit-content;margin:2px auto 0;border-radius:99px;background:var(--sunWash);padding:1px 7px;color:var(--gold);font-size:10px;font-weight:600}
+#cup #percent{fill:#164f59;font-size:21px;paint-order:stroke;stroke:#ffffff90;stroke-width:2px}
+#watergoal{display:block;font-size:12.5px;font-weight:600;color:#3d727e;white-space:nowrap}
+#bonus{display:block;width:fit-content;margin:2px auto 0;border-radius:99px;background:var(--sunWash);padding:1px 7px;color:var(--gold);font-size:11.5px;font-weight:600}
 #soda .sipActions{display:grid;gap:7px}
 #soda .sipActions>div{display:flex;align-items:center;background:rgba(235,249,252,.82);border:1px solid var(--glassBorder);border-radius:16px;padding-right:4px}
 #soda .sipActions>div+div{background:rgba(238,251,245,.82)}
-#soda .sipActions button{background:none;border:0;flex:1;min-width:0;padding:8px 6px;font-size:13px;font-weight:600;line-height:1.3;color:var(--tea);white-space:nowrap}
-#soda .sipActions button small{display:block;font-size:11px;font-weight:500;opacity:.82;color:inherit;margin-top:1px}
+#soda .sipActions button{background:none;border:0;flex:1;min-width:0;padding:8px 6px;font-size:15px;font-weight:600;line-height:1.25;color:var(--tea);white-space:nowrap}
+#soda .sipActions button small{display:block;font-size:12.5px;font-weight:500;opacity:.85;color:inherit;margin-top:1px}
 #soda .sipActions button+button{flex:0 0 34px;width:34px;height:34px;min-height:34px;border-radius:12px;background:var(--glassStrong);padding:0;display:inline-flex;align-items:center;justify-content:center}
-#stepEntry{display:grid;grid-template-columns:auto minmax(90px,1fr) 62px;align-items:center;gap:7px;background:var(--glassStrong);border:1px solid var(--glassBorder);margin:0;padding:6px 6px 6px 10px;border-radius:16px}
-#stepLabel{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap}
+#stepEntry{display:grid;grid-template-columns:auto minmax(90px,1fr) 64px;align-items:center;gap:7px;background:var(--glassStrong);border:1px solid var(--glassBorder);margin:0;padding:6px 6px 6px 10px;border-radius:16px}
+#stepLabel{font-size:14.5px;font-weight:600;color:var(--text);white-space:nowrap}
 #stepTotal{height:38px;min-height:38px;border-radius:12px;text-align:center;font-size:16px;padding:0 6px}
-#stepEntry button{height:36px;min-height:36px;padding:0;border-radius:12px;font-size:13px;font-weight:600;background:linear-gradient(120deg,var(--pink),var(--p));color:#fff}
+#stepEntry button{height:36px;min-height:36px;padding:0;border-radius:12px;font-size:14.5px;font-weight:600;background:linear-gradient(120deg,var(--pink),var(--p));color:#fff}
 
 #companion{background:linear-gradient(135deg,rgba(255,248,252,.78),rgba(238,230,255,.58) 65%,rgba(255,228,240,.56));padding:14px 15px}
 #bunnyRow{display:grid;grid-template-columns:112px minmax(0,1fr);gap:11px;align-items:center;margin:8px 0 6px}
@@ -260,34 +330,34 @@ body[data-v="4"] #scene,body[data-v="4"] #readout{display:none}
 #duoStage #bunny{background:none;border:0;padding:0;width:112px;height:112px;display:block}
 #duoGif{width:112px;height:112px;display:block;object-fit:contain;user-select:none}
 #duoGif:not([src]){visibility:hidden}
-#talk{display:block;position:relative;background:var(--glassStrong);border:1px solid var(--glassBorder);border-radius:16px 16px 16px 5px;padding:10px 11px;font-size:13px;line-height:1.5;color:var(--text);font-weight:500}
+#talk{display:block;position:relative;background:var(--glassStrong);border:1px solid var(--glassBorder);border-radius:16px 16px 16px 5px;padding:10px 11px;font-size:15px;line-height:1.5;color:var(--text);font-weight:500}
 #talk:after{content:"";position:absolute;bottom:6px;left:-6px;border:solid transparent;border-width:6px 6px 0 0;border-right-color:var(--glassStrong)}
-#petDays{font-size:11px;color:var(--sub);margin:6px 0}
-#carrot{font-size:12px;min-height:34px;padding:5px 11px;border-radius:99px;background:var(--glassStrong);color:var(--irisInk);border:1px solid var(--glassBorder)}
+#petDays{font-size:13px;color:var(--sub);margin:6px 0}
+#carrot{font-size:13.5px;min-height:36px;padding:5px 12px;border-radius:99px;background:var(--glassStrong);color:var(--irisInk);border:1px solid var(--glassBorder)}
 #patch svg{width:100%;display:block;margin-top:6px}
 body[data-v="4"] #patch,body[data-v="4"] #companion .row:has(+ #patch){display:none}
 
 #balancePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-items:stretch}
 #balancePair .summaryTile{display:flex;flex-direction:column;gap:6px;padding:13px;margin:0}
-#balancePair h2{font-size:13px;font-weight:600;color:var(--sub)}
-#balancePair .subtitle{font-size:11px;color:var(--hint)}
+#balancePair h2{font-size:15px;font-weight:600;color:var(--sub)}
+#balancePair .subtitle{font-size:12.5px;color:var(--hint)}
 #balancePair .row{flex-direction:column;align-items:stretch;gap:6px;flex:1}
-#balancePair b:not(.quiet){font-size:21px;color:var(--text);line-height:1.3}
-#balancePair b.quiet{font-size:13px;font-weight:400;color:var(--hint);line-height:1.45}
-#homeGapParts{font-size:11px;color:var(--sub)}
+#balancePair b:not(.quiet){font-size:23px;color:var(--text);line-height:1.25}
+#balancePair b.quiet{font-size:14.5px;font-weight:400;color:var(--hint);line-height:1.45}
+#homeGapParts{font-size:12.5px;color:var(--sub)}
 #homeGapParts .track{height:6px;border-radius:99px;background:var(--track);margin:3px 0 5px;overflow:hidden}
 #homeGapParts .track i{display:block;height:100%;background:linear-gradient(90deg,var(--peachFit),var(--pink))}
 #homeGapParts .track:last-child i{background:linear-gradient(90deg,#90ebd0,var(--aqua))}
-#equiv,#homeGoal{align-self:flex-start;font-size:11px;padding:3px 8px;border-radius:99px;background:var(--roseWash);color:var(--accentInk);font-weight:500}
+#equiv,#homeGoal{align-self:flex-start;font-size:12.5px;padding:3px 8px;border-radius:99px;background:var(--roseWash);color:var(--accentInk);font-weight:500}
 #equiv:empty{display:none}
 #homeGoal{background:rgba(156,133,226,.15);color:var(--irisInk)}
 #spark svg{width:100%;display:block}
-#balancePair button{font-size:12px;min-height:34px;padding:4px 8px;margin-top:auto}
-#balancePair #recordWeight{border:1px solid var(--inputBorder);background:var(--glassStrong);border-radius:99px;margin:0;min-height:38px}
+#balancePair button{font-size:14px;min-height:36px;padding:4px 8px;margin-top:auto}
+#balancePair #recordWeight{border:1px solid var(--inputBorder);background:var(--glassStrong);border-radius:99px;margin:0;min-height:40px}
 
 #list{display:grid;gap:7px;margin-top:10px}
 #list>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.habit{flex:1;min-width:120px;display:flex;align-items:center;gap:8px;text-align:left;background:var(--glassStrong);border:1px solid var(--glassBorder);border-radius:16px;padding:10px 12px;color:var(--text);overflow-wrap:anywhere}
+.habit{flex:1;min-width:120px;display:flex;align-items:center;gap:8px;text-align:left;background:var(--glassStrong);border:1px solid var(--glassBorder);border-radius:16px;padding:10px 12px;color:var(--text);overflow-wrap:anywhere;font-size:16px}
 .habit.on{background:var(--okBg)!important;color:var(--okInk)!important;border-color:color-mix(in srgb,var(--okInk) 22%,transparent);animation:habitPop .3s ease-out}
 @keyframes habitPop{45%{transform:scale(1.03)}}
 #habit{display:grid;grid-template-columns:1fr auto;gap:7px}
@@ -295,10 +365,10 @@ body[data-v="4"] #patch,body[data-v="4"] #companion .row:has(+ #patch){display:n
 
 .segment{display:grid!important;grid-template-columns:repeat(var(--cols),minmax(0,1fr));background:var(--track);padding:3px;border-radius:14px;position:relative;gap:0;width:100%;margin:8px 0}
 .segment:before{position:absolute;content:"";background:var(--glassStrong);top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--cols));transform:translateX(calc(100% * var(--pos)));transition:transform .22s cubic-bezier(.2,.8,.2,1);border-radius:11px;box-shadow:0 2px 6px rgba(60,40,80,.1)}
-.segment button{position:relative;min-width:0;min-height:34px;height:34px;background:transparent!important;border:0;color:var(--sub);font-size:12px;padding:0}
+.segment button{position:relative;min-width:0;min-height:36px;height:36px;background:transparent!important;border:0;color:var(--sub);font-size:14px;padding:0}
 .segment button[aria-pressed=true]{color:var(--accentInk);font-weight:600}
 .shortcuts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.shortcuts button{padding:5px 11px;border-radius:99px;font-size:12px;min-height:34px;background:var(--glassStrong);color:var(--sub);border:1px solid var(--glassBorder)}
+.shortcuts button{padding:5px 11px;border-radius:99px;font-size:14px;min-height:36px;background:var(--glassStrong);color:var(--sub);border:1px solid var(--glassBorder)}
 .shortcuts button[aria-pressed=true]{color:var(--accentInk);background:var(--roseWash);border-color:var(--pink)}
 
 #intakeBudget{margin:8px 0 6px}
@@ -306,7 +376,7 @@ body[data-v="4"] #patch,body[data-v="4"] #companion .row:has(+ #patch){display:n
 #intakeFill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--aqua),var(--pink));transition:width .35s ease}
 #intakeFill.over{background:linear-gradient(90deg,#ff9a6c,#e65078)}
 #mealBar{display:flex;gap:1px;background:var(--track);height:6px;border-radius:99px;overflow:hidden;margin-top:8px}
-#mealSplit{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--sub);margin-top:4px}
+#mealSplit{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--sub);margin-top:4px}
 #mealSplit:empty{display:none}
 #mealSplit span:before{content:"";display:inline-block;width:6px;height:6px;background:var(--dot);border-radius:50%;margin-right:4px}
 #meal{display:grid;grid-template-columns:minmax(0,.9fr) auto minmax(0,1.2fr);gap:8px;align-items:center}
@@ -314,45 +384,65 @@ body[data-v="4"] #patch,body[data-v="4"] #companion .row:has(+ #patch){display:n
 #meal #dish,#meal button,#exercise input:first-child,#exercise button{grid-column:1/-1}
 #exercise{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #bodyPicker>div,#moreBody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#bodyPicker button{padding:6px 3px;font-size:12px;background:var(--glassStrong);color:var(--sub);border:1px solid var(--glassBorder)}
+#bodyPicker button{padding:6px 3px;font-size:14px;background:var(--glassStrong);color:var(--sub);border:1px solid var(--glassBorder)}
 #bodyPicker button[aria-pressed=true]{background:var(--roseWash);color:var(--accentInk);border-color:var(--pink)}
-#professional summary{padding:10px 0 4px;color:var(--sub);font-size:12px;cursor:pointer}
+#professional summary{padding:10px 0 4px;color:var(--sub);font-size:13.5px;cursor:pointer}
 #bodyForm{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:8px;margin-top:8px}
-.combo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
-.combo-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 11px;border-radius:15px;background:var(--glassStrong);border:1px solid var(--glassBorder);text-align:left;min-height:auto}
-.combo-btn b{font-size:13px;color:var(--text)}
-.combo-btn small{font-size:11px;color:var(--sub);font-weight:400}
+.combo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.combo-card{position:relative;display:flex;align-items:stretch;border-radius:16px;background:var(--glassStrong);border:1px solid var(--glassBorder);overflow:hidden}
+.combo-btn{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 36px 10px 11px;border-radius:0;background:transparent;border:0;text-align:left;min-height:auto}
+.combo-btn b{font-size:15px;color:var(--text);width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.combo-btn small{font-size:12.5px;color:var(--sub);font-weight:400;line-height:1.35}
+.combo-edit{position:absolute;top:6px;right:6px;width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;background:var(--roseWash);border:0;color:var(--accentInk);display:inline-flex;align-items:center;justify-content:center}
+.combo-edit svg{width:14px;height:14px}
+button.danger{background:rgba(230,80,120,.14);color:#c2335e;border:1px solid rgba(230,80,120,.24)}
+body[data-night="true"] button.danger{background:rgba(255,110,145,.18);color:#ff9ab6;border-color:rgba(255,130,165,.28)}
 
-#clock{position:relative;display:grid;place-items:center;aspect-ratio:1;width:176px;margin:8px auto;font:600 28px var(--fontFit);color:var(--text);border-radius:50%;background:radial-gradient(circle,var(--cream) 67%,transparent 68%),conic-gradient(var(--lav) var(--time,0deg),var(--track) 0)}
+#clock{position:relative;display:grid;place-items:center;aspect-ratio:1;width:184px;margin:8px auto;font:600 31px var(--fontFit);color:var(--text);border-radius:50%;background:radial-gradient(circle,var(--cream) 67%,transparent 68%),conic-gradient(var(--lav) var(--time,0deg),var(--track) 0)}
 #clock.running{box-shadow:0 0 0 6px var(--roseWash)}
 #clock+.chips{display:grid;grid-template-columns:1.1fr .8fr 1.15fr}
 
-.num{font:600 28px/1.2 var(--fontFit);color:var(--pink);margin:4px 0}
+.num{font:600 30px/1.2 var(--fontFit);color:var(--pink);margin:4px 0}
 canvas{width:100%;display:block}
 #art{max-width:320px;margin:0 auto;border-radius:18px;box-shadow:0 10px 28px rgba(80,30,60,.16)}
 .plotWrap{position:relative}
-#plotNote{position:absolute;bottom:34px;left:6%;width:88%;border-radius:14px;background:var(--glassStrong);box-shadow:var(--glassShadow);color:var(--irisInk);font-size:12px}
+#plotNote{position:absolute;bottom:34px;left:6%;width:88%;border-radius:14px;background:var(--glassStrong);box-shadow:var(--glassShadow);color:var(--irisInk);font-size:13.5px}
 #monthHeatmap{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
-.hm-head{text-align:center;font-size:10px;color:var(--hint);padding-bottom:2px}
-.hm-cell{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--sub);background:var(--track)}
-.hm-cell.empty{background:transparent}
-.hm-cell.l1{background:color-mix(in srgb,var(--pink) 24%,transparent);color:var(--text)}
-.hm-cell.l2{background:color-mix(in srgb,var(--pink) 52%,transparent);color:#fff}
-.hm-cell.l3{background:linear-gradient(135deg,var(--pink),var(--p));color:#fff}
-.hm-cell.today{outline:1.5px solid var(--accentInk);outline-offset:1px}
-#streakStats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.hm-head{text-align:center;font-size:12px;color:var(--hint);padding-bottom:2px}
+.hm-cell{
+  position:relative;aspect-ratio:1;border-radius:12px;padding:0;min-height:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:13.5px;font-weight:600;color:var(--sub);background:var(--track);
+  border:1.5px solid transparent;cursor:pointer;
+}
+.hm-cell.empty{background:transparent;cursor:default;pointer-events:none}
+.hm-cell.l1:not(.cyc-period):not(.cyc-pred):not(.cyc-fertile):not(.cyc-ovulation){background:color-mix(in srgb,var(--chkDot) 18%,transparent);color:var(--text)}
+.hm-cell.l2:not(.cyc-period):not(.cyc-pred):not(.cyc-fertile):not(.cyc-ovulation){background:color-mix(in srgb,var(--chkDot) 34%,transparent);color:var(--text)}
+.hm-cell.l3:not(.cyc-period):not(.cyc-pred):not(.cyc-fertile):not(.cyc-ovulation){background:color-mix(in srgb,var(--chkDot) 52%,transparent);color:var(--text)}
+.hm-cell.cyc-period{background:var(--cycRecBg);border-color:var(--cycRecBrd);color:var(--cycRecInk)}
+.hm-cell.cyc-pred{background:var(--cycPredBg);border:1.5px dashed var(--cycPredBrd);color:var(--accentInk)}
+.hm-cell.cyc-fertile{background:var(--cycFertBg);color:var(--cycFertInk)}
+.hm-cell.cyc-ovulation{background:var(--cycFertBg);border-color:var(--cycOvBrd);color:var(--cycFertInk)}
+.hm-cell.today{box-shadow:0 0 0 2px var(--ink)}
+.hm-ov-dot{position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--cycOvDot)}
+.hm-rec-dot{position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--cycRecDot)}
+.hm-pips{display:flex;gap:2px;height:5px;align-items:center}
+.hm-pips i{width:4px;height:4px;border-radius:50%;background:var(--chkDot)}
+#streakStats,#cycleTrendStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+#cycleTrendStrip{margin-top:8px}
 .streak-box{background:var(--glassStrong);border:1px solid var(--glassBorder);border-radius:14px;padding:8px 6px;text-align:center}
-.streak-box b{display:block;font-size:19px;color:var(--accentInk);line-height:1.15}
-.streak-box small{font-size:10px;color:var(--sub)}
+.streak-box b{display:block;font-size:20px;color:var(--accentInk);line-height:1.15}
+.streak-box.teal b{color:var(--cycFertInk)}
+.streak-box small{font-size:12px;color:var(--sub)}
 
-#backupBanner{background:linear-gradient(125deg,rgba(255,232,240,.85),rgba(255,244,226,.78));border:1px solid var(--pink);border-radius:18px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#7a2e4d}
-#backupBanner button{min-height:32px;padding:4px 10px;font-size:12px;flex-shrink:0}
+#backupBanner{background:linear-gradient(125deg,rgba(255,232,240,.85),rgba(255,244,226,.78));border:1px solid var(--pink);border-radius:18px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:#7a2e4d}
+#backupBanner button{min-height:34px;padding:4px 10px;font-size:13.5px;flex-shrink:0}
 #mineGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:8px}
-.mine-tile{display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;background:var(--glassStrong);border:1px solid var(--glassBorder);color:var(--text);font-weight:600;font-size:13px;text-align:left;min-height:56px}
+.mine-tile{display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;background:var(--glassStrong);border:1px solid var(--glassBorder);color:var(--text);font-weight:600;font-size:15px;text-align:left;min-height:58px}
 .mine-tile svg{width:22px;height:22px;color:var(--pink);flex-shrink:0}
-.mine-tile small{display:block;font-size:10px;font-weight:400;color:var(--sub)}
-#dataStats{padding:9px 11px;border-radius:14px;background:var(--track);font-size:12px;color:var(--text);margin:8px 0;line-height:1.5}
-#offlineStatus{font-size:12px;color:var(--sub);margin:6px 0}
+.mine-tile small{display:block;font-size:12px;font-weight:400;color:var(--sub)}
+#dataStats{padding:9px 11px;border-radius:14px;background:var(--track);font-size:13.5px;color:var(--text);margin:8px 0;line-height:1.55}
+#offlineStatus{font-size:13.5px;color:var(--sub);margin:6px 0}
 #webView{height:60vh;width:100%;border:0;border-radius:16px;background:var(--glassStrong)}
 
 #dock{
@@ -362,7 +452,7 @@ canvas{width:100%;display:block}
   backdrop-filter:var(--dockBlur);-webkit-backdrop-filter:var(--dockBlur);
   box-shadow:var(--glassHighlight),0 14px 36px rgba(162,92,132,.18);
 }
-#dock button{flex:1;min-width:0;height:54px;min-height:54px;padding:0;border-radius:24px;border:0;background:transparent;color:var(--inactive);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#dock button{flex:1;min-width:0;height:56px;min-height:56px;padding:0;border-radius:24px;border:0;background:transparent;color:var(--inactive);font-size:12.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 #dock button svg{width:22px;height:22px;transition:transform .18s ease}
 #dock button.active{background:var(--roseWash);color:var(--pink);animation:dockPop .28s ease-out}
 #dock button.active svg{transform:translateY(-1px)}
@@ -379,11 +469,11 @@ body:has(#drawer[open]){overflow:hidden}#drawer{margin:0 0 0 auto;height:100dvh;
 #drawer[open]{animation:drawerIn .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes drawerIn{from{opacity:.6;transform:translateX(28px)}}
 #drawer>.row:first-child{position:sticky;top:0;z-index:2;background:rgba(255,252,254,.96);margin:0 -18px 10px;padding:calc(14px + env(safe-area-inset-top)) 18px 10px;border-bottom:1px solid var(--track)}
-#drawer>.row:first-child b{display:flex;align-items:baseline;gap:6px;white-space:nowrap;font-size:18px}
-#drawer>.row:first-child small{font-weight:400;font-size:11px;color:var(--sub)}
-#drawer h2{margin:18px 0 8px;font-size:14px;color:var(--text);display:flex;align-items:center;justify-content:space-between}
-#drawer h2 span{font-size:12px;font-weight:500;color:var(--sub)}
-#drawer label{display:flex;align-items:center;justify-content:space-between;margin:9px 0;gap:12px;font-size:14px}
+#drawer>.row:first-child b{display:flex;align-items:baseline;gap:6px;white-space:nowrap;font-size:20px}
+#drawer>.row:first-child small{font-weight:400;font-size:13px;color:var(--sub)}
+#drawer h2{margin:18px 0 8px;font-size:16px;color:var(--text);display:flex;align-items:center;justify-content:space-between}
+#drawer h2 span{font-size:13.5px;font-weight:500;color:var(--sub)}
+#drawer label{display:flex;align-items:center;justify-content:space-between;margin:9px 0;gap:12px;font-size:15.5px}
 #drawer input[type=number]{flex:0 1 130px;height:40px;min-height:40px}
 #drawer input[type=checkbox]{width:22px;height:22px;min-height:22px}
 
@@ -393,20 +483,20 @@ body:has(#drawer[open]){overflow:hidden}#drawer{margin:0 0 0 auto;height:100dvh;
 #themes button[aria-pressed=true]:after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:600;color:currentColor}
 
 #studio{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
-#studio button{background:var(--track);color:var(--text);font-size:13px;min-height:40px;border:1px solid transparent}
+#studio button{background:var(--track);color:var(--text);font-size:15px;min-height:42px;border:1px solid transparent}
 #studio button[aria-pressed=true]{background:var(--roseWash);color:var(--accentInk);border-color:var(--pink)}
 #studio button[data-mode="4"]{grid-column:1/-1;background:linear-gradient(120deg,rgba(255,222,236,.9),rgba(232,226,255,.8))}
 
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));z-index:20;background:rgba(52,36,50,.92);color:#fff;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:99px;padding:9px 16px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);width:max-content;box-shadow:0 10px 26px rgba(40,15,35,.28)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));z-index:20;background:rgba(52,36,50,.92);color:#fff;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:99px;padding:9px 16px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);width:max-content;box-shadow:0 10px 26px rgba(40,15,35,.28)}
 #toast:empty{display:none}
-#toast button{background:rgba(255,155,194,.26);color:#ffd2e4;border:0;min-height:26px;height:26px;padding:0 10px;font-size:12px;border-radius:99px}
+#toast button{background:rgba(255,155,194,.26);color:#ffd2e4;border:0;min-height:28px;height:28px;padding:0 10px;font-size:13.5px;border-radius:99px}
 
 #burst{position:fixed;inset:0;z-index:25;pointer-events:none;overflow:hidden}
 #burst i{position:absolute;width:8px;height:12px;border-radius:65% 30%;animation:fly .72s ease-out both}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(240deg);opacity:0}}
 
 @media(max-width:540px){#drawer{width:100%;left:0;right:0;margin:0;border-radius:0;border:0}#fitTop b svg{display:none}}
-@media(max-width:365px){#fitTop b{font-size:16px}#dayLabel{font-size:11px}#classic #stats b{font-size:18px}#soda{padding:11px}#stepEntry{grid-template-columns:auto minmax(74px,1fr) 52px}}
+@media(max-width:365px){#fitTop b{font-size:18px}#fitTop b i{font-size:19px}#dayLabel{font-size:12.5px}#fitTop .top-actions button{width:36px;height:36px;min-height:36px;font-size:12px}#classic #stats b{font-size:20px}#soda{padding:11px}#stepEntry{grid-template-columns:auto minmax(74px,1fr) 54px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* ===== Custom Form Controls, Toggles, Select Sheet, Calendar & Period Tracker ===== */
@@ -446,19 +536,25 @@ input[type=checkbox]:checked:before{transform:translateX(20px)}
   min-height:42px;padding:8px 12px;border-radius:15px;
   background:var(--inputBg);border:1px solid var(--inputBorder);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.72);
-  color:var(--text);font:500 15px/1.3 var(--fontFit);
+  color:var(--text);font:500 16px/1.3 var(--fontFit);
   text-align:left;max-width:100%;min-width:0;cursor:pointer;
 }
 .lf-select.placeholder{color:var(--hint)}
 .lf-select.invalid{border-color:var(--pink);box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 20%,transparent)}
 .lf-select .lf-chev{width:15px;height:15px;flex:none;color:var(--pink);opacity:.85}
 .lf-select span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chart-filters{display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 8px}
+.chart-filters .lf-select{padding:8px 8px 8px 10px;gap:4px;font-size:14.5px}
+.chart-filters .lf-select:first-of-type{flex:1.55 1 0;min-width:0}
+.chart-filters .lf-select:nth-of-type(2){flex:0 0 58px}
+.chart-filters .lf-select:nth-of-type(3){flex:0 0 98px}
 
 /* Select Bottom Sheet & Custom Calendar Modal */
 #selectDialog,#calendarDialog{
   padding:16px 16px calc(18px + env(safe-area-inset-bottom));
   border-radius:26px;width:min(380px,calc(100% - 24px));
   background:rgba(255,250,253,.94);
+  overflow:hidden;
 }
 body[data-night="true"] #selectDialog,body[data-night="true"] #calendarDialog{
   background:rgba(36,27,48,.96);
@@ -477,62 +573,70 @@ body[data-night="true"] #selectDialog,body[data-night="true"] #calendarDialog{
   display:flex;align-items:center;justify-content:space-between;width:100%;
   min-height:46px;padding:10px 14px;border-radius:15px;
   background:var(--glassSolid);border:1px solid var(--glassBorder);
-  color:var(--text);font-size:15px;font-weight:500;text-align:left;
+  color:var(--text);font-size:16px;font-weight:500;text-align:left;
 }
 #selectOptions button.picked{
   background:var(--roseWash);border-color:var(--pink);color:var(--accentInk);font-weight:600;
 }
 
 .cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.cal-head b{font-size:17px;font-weight:600;color:var(--text)}
+.cal-head b{font-size:19px;font-weight:600;color:var(--text)}
 .cal-nav{
   width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;
-  background:var(--roseWash);color:var(--accentInk);font-size:20px;font-weight:600;
+  background:var(--roseWash);color:var(--accentInk);font-size:21px;font-weight:600;
   display:inline-flex;align-items:center;justify-content:center;
 }
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.cal-wd{text-align:center;font-size:11px;color:var(--hint);padding:4px 0;font-weight:500}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;touch-action:pan-y;will-change:transform,opacity}
+.cal-slide-next{animation:calInNext .22s cubic-bezier(.2,.8,.2,1)}
+.cal-slide-prev{animation:calInPrev .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes calInNext{from{opacity:.3;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes calInPrev{from{opacity:.3;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+.cal-hint{text-align:center;font-size:12px;color:var(--hint);margin:8px 0 -4px}
+.cal-wd{text-align:center;font-size:13px;color:var(--hint);padding:4px 0;font-weight:500}
 .cal-day{
   aspect-ratio:1;min-height:0;padding:0;border-radius:14px;
   background:transparent;border:1.5px solid transparent;color:var(--text);
-  font-size:14px;font-weight:500;position:relative;
+  font-size:16px;font-weight:500;position:relative;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
 }
 .cal-day.empty{pointer-events:none}
 .cal-day.future{opacity:.3;cursor:default}
-.cal-day.period{background:color-mix(in srgb,var(--pink) 20%,transparent);color:var(--accentInk)}
-.cal-day.pred-period{border-style:dashed;border-color:color-mix(in srgb,var(--pink) 58%,transparent);background:color-mix(in srgb,var(--pink) 7%,transparent)}
-.cal-day.today{border-color:var(--pink);font-weight:600}
+.cal-day.period{background:var(--cycRecBg);border-color:var(--cycRecBrd);color:var(--cycRecInk)}
+.cal-day.pred-period{border-style:dashed;border-color:var(--cycPredBrd);background:var(--cycPredBg);color:var(--accentInk)}
+.cal-day.fertile{background:var(--cycFertBg);color:var(--cycFertInk)}
+.cal-day.ovulation{background:var(--cycFertBg);border-color:var(--cycOvBrd);color:var(--cycFertInk);font-weight:600}
+.cal-day.today{box-shadow:0 0 0 1.5px var(--ink)}
 .cal-day.selected{background:linear-gradient(135deg,var(--pink),var(--p))!important;color:#fff!important;border-color:transparent!important;box-shadow:0 4px 12px color-mix(in srgb,var(--pink) 36%,transparent)}
 .cal-dots{position:absolute;bottom:4px;display:flex;gap:3px}
-.cal-dot{width:4px;height:4px;border-radius:50%;background:var(--aqua)}
-.cal-dot.ov{background:var(--lav)}
+.cal-dot{width:5px;height:5px;border-radius:50%;background:var(--chkDot)}
+.cal-dot.ov{background:var(--cycOvDot)}
+.cal-dot.rec{background:var(--cycRecDot)}
 .cal-day.selected .cal-dot{background:#fff}
-.cal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:12px 0 10px;font-size:11px;color:var(--sub)}
+.cal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:10px 0 10px;font-size:12.5px;color:var(--sub)}
 .cal-legend i{display:inline-block;width:10px;height:10px;border-radius:4px;vertical-align:-1px;margin-right:4px}
 
 /* Period Tracker & Prediction Card */
 #periodCard{background:linear-gradient(140deg,rgba(255,240,247,.84),rgba(246,232,255,.68));display:grid;gap:10px}
 body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36,68,.68),rgba(48,30,68,.58))}
 .period-hero{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:18px;background:var(--glassSolid);border:1px solid var(--glassBorder)}
-.period-hero b{font-size:16px;color:var(--accentInk);display:block;font-weight:600}
-.period-hero small{color:var(--sub);font-size:12px;display:block;margin-top:2px}
+.period-hero b{font-size:18px;color:var(--accentInk);display:block;font-weight:600}
+.period-hero small{color:var(--sub);font-size:13.5px;display:block;margin-top:2px}
 .period-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .period-stat{padding:8px 6px;border-radius:14px;background:var(--glassSolid);border:1px solid var(--glassBorder);text-align:center}
-.period-stat b{display:block;font-size:14px;color:var(--text);font-weight:600}
-.period-stat small{font-size:11px;color:var(--sub)}
+.period-stat b{display:block;font-size:16px;color:var(--text);font-weight:600}
+.period-stat small{font-size:12.5px;color:var(--sub)}
 .symptom-chips{display:flex;flex-wrap:wrap;gap:6px}
-.symptom-chips button{min-height:34px;padding:4px 11px;border-radius:99px;font-size:12px;background:var(--glassStrong);color:var(--sub);border:1px solid var(--glassBorder)}
+.symptom-chips button{min-height:36px;padding:4px 12px;border-radius:99px;font-size:13.5px;background:var(--glassStrong);color:var(--sub);border:1px solid var(--glassBorder)}
 .symptom-chips button[aria-pressed=true]{background:var(--roseWash);color:var(--accentInk);border-color:var(--pink);font-weight:600}
-.stepper-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.stepper-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px}
 .stepper{display:inline-flex;align-items:center;gap:6px;background:var(--glassSolid);border:1px solid var(--glassBorder);border-radius:99px;padding:3px}
-.stepper button{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;font-size:16px;font-weight:600;background:var(--roseWash);color:var(--accentInk)}
-.stepper span{min-width:46px;text-align:center;font-weight:600;color:var(--text);font-size:13px}
-.cycle-badge{display:inline-block;padding:2px 7px;border-radius:99px;font-size:11px;margin-left:6px;background:var(--roseWash);color:var(--accentInk);font-weight:500}
+.stepper button{width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;font-size:17px;font-weight:600;background:var(--roseWash);color:var(--accentInk)}
+.stepper span{min-width:50px;text-align:center;font-weight:600;color:var(--text);font-size:14.5px}
+.cycle-badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12.5px;margin-left:6px;background:var(--roseWash);color:var(--accentInk);font-weight:500}
 #care{cursor:pointer}
 #periodCard .chips{margin:0}
 #habit>.lf-select{grid-column:1/-1;width:100%}
-#cycle>.lf-select{flex:0 0 auto;min-width:112px}
+#cycle>.lf-select{flex:0 0 auto;min-width:118px}
 #restoreBtn{background:var(--glassStrong);border:1.5px dashed color-mix(in srgb,var(--pink) 50%,var(--glassBorder));color:var(--accentInk);font-weight:600}
 
 </style>
@@ -560,7 +664,20 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
 
 <!-- 0: 今日 -->
 <article>
-  <section class="wide" id="weekRail"><div id="week"></div></section>
+  <section class="wide" id="weekRail"><div id="week"></div><div id="weekCycLegend" class="week-cyc-legend"></div></section>
+  <section class="wide" id="cycleHomeCard" aria-label="经期状态与快捷记录">
+    <div class="chc-top">
+      <button type="button" class="chc-main" id="chcOpen">
+        <span class="chc-ico none" id="chcIco" aria-hidden="true"></span>
+        <span class="chc-txt">
+          <b id="chcTitle">经期记录与预测</b>
+          <small id="chcSub">点右侧按钮记一次开始即可智能预测</small>
+        </span>
+      </button>
+      <button type="button" class="chc-act go" id="chcQuick">记开始</button>
+    </div>
+    <div class="chc-bar" id="chcBar" hidden></div>
+  </section>
   <div id="care" class="wide"></div>
   <section class="hero wide">
     <div class="row"><h2>今天的活动</h2><small id="count"></small></div>
@@ -653,7 +770,7 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
   <section class="wide">
     <div class="row"><h2>选择课程</h2><button class="action" onclick="go(1)">← 返回运动</button></div>
     <div class="chips"><input id="courseFilter" placeholder="搜索或输入新运动名称" maxlength="40" style="flex:1"><select id="intensity"><option>低强度</option><option>中强度</option><option>高强度</option></select></div>
-    <div class="chips"><button id="addCourse" class="go">添加运动</button><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="onlyFav" style="width:18px;height:18px;min-height:18px">仅看收藏</label></div>
+    <div class="chips"><button id="addCourse" class="go">添加运动</button><label style="display:inline-flex;align-items:center;gap:6px;font-size:15px"><input type="checkbox" id="onlyFav" style="width:18px;height:18px;min-height:18px">仅看收藏</label></div>
     <small>点运动名称打开教学，收藏后直达对应视频。</small>
     <div id="courses"></div>
   </section>
@@ -683,8 +800,9 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
     <small>按 100 克估算</small>
   </section>
   <section>
-    <div class="row"><h2>一键常吃套餐</h2><button type="button" class="action" id="saveCombo">+ 存今日餐</button></div>
+    <div class="row"><h2>一键常吃套餐</h2><div style="display:flex;gap:4px;align-items:center"><button type="button" class="action" id="restoreCombos" hidden>恢复默认</button><button type="button" class="action" id="saveCombo">+ 存今日餐</button></div></div>
     <div id="mealCombos" class="combo-grid"></div>
+    <small>点卡片一键添加 · 点右上角 ✎ 改名或删除</small>
   </section>
   <section>
     <div class="row"><h2>常吃与自定义</h2><button id="copyMeal" class="action">复制昨天饮食</button></div>
@@ -712,7 +830,7 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
     <div class="row"><h2>经期管理与智能预测</h2><button type="button" class="action" id="openCalFromPeriod">查看月历</button></div>
     <div class="period-hero">
       <div><b id="periodHeadline">尚未记录经期</b><small id="periodSub">点下方按钮记录一次经期开始，即可开启智能预测提醒</small></div>
-      <span id="periodBadge" style="padding:5px 10px;border-radius:99px;background:var(--roseWash);color:var(--accentInk);font-size:12px;font-weight:600;white-space:nowrap">待开启</span>
+      <span id="periodBadge" style="padding:5px 10px;border-radius:99px;background:var(--roseWash);color:var(--accentInk);font-size:13.5px;font-weight:600;white-space:nowrap">待开启</span>
     </div>
     <div class="chips">
       <button type="button" class="go" id="btnPeriodStart" style="flex:1">记为经期开始</button>
@@ -724,7 +842,7 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
       <div class="symptom-chips" id="symptomChips"></div>
     </div>
     <details>
-      <summary style="font-size:12px;color:var(--sub);cursor:pointer;padding:4px 0">调整默认周期天数（记录 ≥2 次后算法自动校准）</summary>
+      <summary style="font-size:13.5px;color:var(--sub);cursor:pointer;padding:4px 0">调整默认周期天数（记录 ≥2 次后算法自动校准）</summary>
       <div style="display:grid;gap:8px;margin-top:8px">
         <div class="stepper-row"><span>默认周期长度</span><div class="stepper"><button type="button" id="cycMinus">−</button><span id="cycLenVal">28 天</span><button type="button" id="cycPlus">＋</button></div></div>
         <div class="stepper-row"><span>默认经期时长</span><div class="stepper"><button type="button" id="perMinus">−</button><span id="perLenVal">5 天</span><button type="button" id="perPlus">＋</button></div></div>
@@ -747,13 +865,21 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
 <!-- 5: 趋势 -->
 <article>
   <section class="wide">
-    <div class="row"><h2 id="heatmapTitle">本月打卡日历</h2><button onclick="go(4)">记录身体</button></div>
+    <div class="row"><h2 id="heatmapTitle">打卡与经期月历</h2><button type="button" class="action" id="trendOpenPeriod">管理经期 →</button></div>
     <div id="monthHeatmap"></div>
+    <div class="cycle-legend">
+      <span><i class="cyc-sw rec"></i>经期</span>
+      <span><i class="cyc-sw pred"></i>预测经期</span>
+      <span><i class="cyc-sw fert"></i>易孕期</span>
+      <span><i class="cyc-sw ov"></i>排卵日</span>
+      <span><i class="cyc-sw chk"></i>打卡</span>
+    </div>
     <div id="streakStats"></div>
+    <div id="cycleTrendStrip"></div>
   </section>
   <section class="wide">
-    <div class="chips" style="margin-top:0">
-      <select id="metric" style="flex:1"></select>
+    <div class="chart-filters">
+      <select id="metric"></select>
       <select id="period"><option>7</option><option>14</option><option>30</option><option>90</option></select>
       <select id="compare"><option>前一周期</option><option>去年同期</option></select>
     </div>
@@ -798,7 +924,7 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
       <select id="stylePoster" style="flex:1"><option>樱花奶油</option><option>薄荷日光</option><option>蜜桃晚霞</option><option>薰衣草</option><option>夜间活力</option><option selected>樱花拍立得</option><option>蜜桃杂志</option><option>极光磨砂</option><option>哆乐贴纸</option><option>暗夜霓虹</option></select>
     </div>
     <div class="chips"><input id="motto" placeholder="自定义寄语" maxlength="28" style="flex:1"></div>
-    <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;margin:4px 0 10px"><input style="width:18px;height:18px;min-height:18px" type="checkbox" id="delta">显示累计体重变化</label>
+    <label style="display:inline-flex;align-items:center;gap:6px;font-size:15px;margin:4px 0 10px"><input style="width:18px;height:18px;min-height:18px" type="checkbox" id="delta">显示累计体重变化</label>
     <div class="chips">
       <button class="go" style="flex:1" onclick="download($('art').toDataURL('image/png'),'轻燃-'+date()+'.png')">保存高清 PNG</button>
       <button id="sharePoster" style="flex:1" hidden>分享海报</button>
@@ -855,7 +981,7 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
 </dialog>
 <dialog id="confirmDialog">
   <h2 id="confirmTitle">确认操作</h2>
-  <p id="confirmBody" style="margin:10px 0 16px;font-size:14px;line-height:1.55;color:var(--text)"></p>
+  <p id="confirmBody" style="margin:10px 0 16px;font-size:15.5px;line-height:1.55;color:var(--text)"></p>
   <div class="chips"><button type="button" id="confirmCancel" style="flex:1">取消</button><button type="button" id="confirmOk" class="go" style="flex:1">确定</button></div>
 </dialog>
 <dialog id="drawer">
@@ -886,11 +1012,13 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
     <button type="button" class="cal-nav" id="calNext" aria-label="下个月">›</button>
   </div>
   <div class="cal-grid" id="calGrid"></div>
-  <div class="cal-legend">
-    <span><i style="background:var(--aqua)"></i>已打卡</span>
-    <span><i style="background:color-mix(in srgb,var(--pink) 30%,transparent)"></i>经期</span>
-    <span><i style="border:1.5px dashed var(--pink);background:transparent"></i>预测经期</span>
-    <span><i style="background:var(--lav);border-radius:50%"></i>预计排卵</span>
+  <div class="cal-hint">左右滑动切换月份</div>
+  <div class="cycle-legend" style="margin:10px 0 12px">
+    <span><i class="cyc-sw rec"></i>经期</span>
+    <span><i class="cyc-sw pred"></i>预测经期</span>
+    <span><i class="cyc-sw fert"></i>易孕期</span>
+    <span><i class="cyc-sw ov"></i>排卵日</span>
+    <span><i class="cyc-sw chk"></i>打卡</span>
   </div>
   <div class="chips" style="margin:0">
     <button type="button" class="go" id="calToday" style="flex:1">回到今天</button>
@@ -899,13 +1027,25 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
 </dialog>
 <dialog id="selectDialog">
   <div class="sheet-grip"></div>
-  <div class="row"><b id="selectTitle" style="font-size:16px">请选择</b><button type="button" class="action" onclick="$('selectDialog').close()">关闭</button></div>
+  <div class="row"><b id="selectTitle" style="font-size:18px">请选择</b><button type="button" class="action" onclick="$('selectDialog').close()">关闭</button></div>
   <div id="selectOptions"></div>
+</dialog>
+<dialog id="comboDialog">
+  <h2 id="comboDialogTitle">编辑套餐</h2>
+  <p id="comboDialogMeta" style="margin:6px 0 10px"></p>
+  <form id="comboForm" style="display:grid;gap:10px;margin-top:4px">
+    <input id="comboNameInput" maxlength="20" placeholder="输入套餐名称" required style="width:100%">
+    <div class="chips" style="margin:0">
+      <button type="button" onclick="$('comboDialog').close()" style="flex:1">取消</button>
+      <button type="submit" class="go" style="flex:1" id="comboSaveBtn">保存名称</button>
+    </div>
+    <button type="button" class="danger" id="comboDeleteBtn" style="width:100%">删除这个套餐</button>
+  </form>
 </dialog>
 <div role="status" id="toast"></div>
 
 <script>
-const APP_VERSION='v4',key='lightfit.win.v1',gardenKey='lightfit.garden.view.v1',fedKey='lightfit.pet.fed.v1';
+const APP_VERSION='v5',key='lightfit.win.v1',gardenKey='lightfit.garden.view.v1',fedKey='lightfit.pet.fed.v1';
 const $=id=>document.getElementById(id),date=()=>$('day').value,iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const testingFit=new URLSearchParams(location.search).get('sandbox')==='rings',fitStore=()=>testingFit?sessionStorage:localStorage;
 let db={tasks:['动感单车','跳绳','拉伸放松','23点前早睡'],days:{}},tm,canSave=true,currentPage=0,bannerDismissed=false;
@@ -1029,32 +1169,109 @@ const defaultCombos=[
   {name:'轻食午餐',meal:'午餐',desc:'鸡胸肉+熟米饭+西兰花',items:[['熟鸡胸肉',150,165],['熟米饭',150,116],['西兰花',150,34]]},
   {name:'减脂晚餐',meal:'晚餐',desc:'水煮虾+豆腐+黄瓜',items:[['水煮虾',120,99],['豆腐',150,81],['黄瓜',150,15]]}
 ];
+function cloneDefaultCombos(){return defaultCombos.map(c=>({...c,items:c.items.map(x=>[...x])}))}
+function ensureCombos(){
+  if(!db.combosInit){
+    const custom=Array.isArray(db.combos)?db.combos:[];
+    db.combos=[...cloneDefaultCombos(),...custom];
+    db.combosInit=true;
+  }
+  if(!Array.isArray(db.combos))db.combos=[];
+  return db.combos;
+}
+let editingComboIdx=-1,pendingNewCombo=null;
+function openComboEditor(idx,newCombo=null){
+  editingComboIdx=idx;pendingNewCombo=newCombo;
+  const co=newCombo||ensureCombos()[idx];
+  if(!co)return;
+  const total=co.items.reduce((a,it)=>a+Math.round(it[1]*it[2]/100),0);
+  $('comboDialogTitle').textContent=newCombo?'保存为常吃套餐':'编辑套餐';
+  $('comboDialogMeta').textContent=co.desc+' · '+total+' 千卡';
+  $('comboNameInput').value=co.name;
+  $('comboSaveBtn').textContent=newCombo?'保存套餐':'保存名称';
+  $('comboDeleteBtn').hidden=!!newCombo;
+  $('comboDialog').showModal();
+  setTimeout(()=>{const inp=$('comboNameInput');inp.focus();inp.select()},60);
+}
+$('comboForm').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('comboNameInput').value.trim();
+  if(!name)return notify('请输入套餐名称');
+  const list=ensureCombos();
+  if(pendingNewCombo){
+    pendingNewCombo.name=name;
+    list.push(pendingNewCombo);
+    const total=pendingNewCombo.items.reduce((a,it)=>a+Math.round(it[1]*it[2]/100),0);
+    pendingNewCombo=null;editingComboIdx=-1;
+    $('comboDialog').close();buzz(10);
+    save('已存为「'+name+'」（'+total+' 千卡）');
+  }else if(editingComboIdx>=0&&list[editingComboIdx]){
+    list[editingComboIdx].name=name;
+    editingComboIdx=-1;
+    $('comboDialog').close();buzz(10);
+    save('已改名为「'+name+'」');
+  }
+};
+$('comboDeleteBtn').onclick=async()=>{
+  const list=ensureCombos(),idx=editingComboIdx,co=list[idx];
+  if(!co)return;
+  $('comboDialog').close();
+  if(await askConfirm({title:'删除套餐',body:'确定删除「'+co.name+'」吗？',okText:'删除'})){
+    const removed=list.splice(idx,1)[0];
+    editingComboIdx=-1;buzz(10);
+    save('已删除「'+removed.name+'」',()=>{
+      ensureCombos().splice(Math.min(idx,db.combos.length),0,removed);
+      save('已恢复「'+removed.name+'」');
+    });
+  }
+};
+$('comboDialog').addEventListener('click',e=>{if(e.target===$('comboDialog'))$('comboDialog').close()});
+$('restoreCombos').onclick=()=>{
+  db.combos=cloneDefaultCombos();db.combosInit=true;
+  buzz(10);save('已恢复 3 个默认套餐');
+};
 function renderMealCombos(){
   const host=$('mealCombos');host.replaceChildren();
-  const list=[...defaultCombos,...(db.combos||[])];
+  const list=ensureCombos();
+  $('restoreCombos').hidden=list.length>0;
+  if(!list.length){
+    const empty=document.createElement('small');
+    empty.style.cssText='grid-column:1/-1;padding:8px 2px';
+    empty.textContent='还没有常吃套餐，点右上角「+ 存今日餐」或「恢复默认」。';
+    host.append(empty);return;
+  }
+  const pencil='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
   list.forEach((co,i)=>{
     const total=co.items.reduce((a,it)=>a+Math.round(it[1]*it[2]/100),0);
+    const card=document.createElement('div');card.className='combo-card';
     const b=button('',()=>{
       const added=co.items.map(([n,g,c])=>{const r={k:'饮食',title:co.meal+' · '+n+' '+g+'克',v:Math.round(g*c/100)};data().items.push(r);return r});
       eventPose(3);buzz(12);
       save('已添加「'+co.name+'」'+total+' 千卡',()=>{data().items=data().items.filter(x=>!added.includes(x));save('已撤销套餐')});
     });
-    b.className='combo-btn';
-    b.innerHTML='<b>'+co.name+'</b><small>'+co.desc+' · '+total+' 千卡</small>';
-    if(i>=defaultCombos.length){
-      b.oncontextmenu=async e=>{e.preventDefault();if(await askConfirm({title:'移除自定义套餐',body:'确定移除「'+co.name+'」？',okText:'移除'})){db.combos.splice(i-defaultCombos.length,1);save('套餐已移除')}};
-    }
-    host.append(b);
+    b.type='button';b.className='combo-btn';
+    const t=document.createElement('b');t.textContent=co.name;
+    const sm=document.createElement('small');sm.textContent=co.desc+' · '+total+' 千卡';
+    b.append(t,sm);
+    b.oncontextmenu=e=>{e.preventDefault();openComboEditor(i)};
+    const ed=document.createElement('button');
+    ed.type='button';ed.className='combo-edit';ed.setAttribute('aria-label','编辑或删除 '+co.name);
+    ed.innerHTML=pencil;
+    ed.onclick=e=>{e.stopPropagation();openComboEditor(i)};
+    card.append(b,ed);host.append(card);
   });
 }
 $('saveCombo').onclick=()=>{
   const cur=data().items.filter(i=>i.k==='饮食');
   if(!cur.length)return notify('今天还没有饮食记录可保存');
-  const total=cur.reduce((a,i)=>a+i.v,0);
-  db.combos??=[];
-  const name='我的搭配 '+(db.combos.length+1);
-  db.combos.push({name,meal:'加餐',desc:cur.slice(0,2).map(i=>i.title.split(' · ')[1]||i.title).join(' + '),items:cur.map(i=>[i.title.replace(/^.+ · /,''),100,i.v])});
-  buzz(10);save('已存为「'+name+'」（'+total+' 千卡）');
+  const list=ensureCombos();
+  const combo={
+    name:'我的搭配 '+(list.length+1),
+    meal:'加餐',
+    desc:cur.slice(0,2).map(i=>i.title.split(' · ')[1]||i.title).join(' + '),
+    items:cur.map(i=>[i.title.replace(/^.+ · /,''),100,i.v])
+  };
+  openComboEditor(-1,combo);
 };
 
 /* ===== Pages, Themes, Night Mode ===== */
@@ -1212,7 +1429,7 @@ function metric(d,k){let arr=db.days[d]?.items.filter(i=>i.k===(k==='运动分�
 function chart(){
   let k=$('metric').value,n=+$('period').value,c=$('chart').getContext('2d'),dates=Array.from({length:n},(_,i)=>shift(i+1-n)),a=dates.map(d=>metric(d,k)),b=dates.map(d=>{if(!$('compare').selectedIndex)return metric(shift(-n,d),k);let dt=new Date(d+'T12:00');dt.setFullYear(dt.getFullYear()-1);return iso(dt).slice(5)===d.slice(5)?metric(iso(dt),k):undefined}),vals=a.concat(b).filter(Number.isFinite);
   $('mass').textContent=a.at(-1)??'—';
-  let narrow=window.innerWidth<=540;c.canvas.width=narrow?720:960;c.canvas.height=350;c.scale(narrow?.75:1,1);c.font=(narrow?'31':'22')+'px ui-rounded,"SF Pro Rounded","Yuanti SC","PingFang SC",sans-serif';
+  let narrow=window.innerWidth<=540;c.canvas.width=narrow?720:960;c.canvas.height=350;c.scale(narrow?.75:1,1);c.font=(narrow?'32':'23')+'px "LightFitCute",ui-rounded,"SF Pro Rounded","PingFang SC",sans-serif';
   c.fillStyle=isNight()?'#c6b0c3':'#776977';setupTip(c.canvas,dates,a,b,k);c.lineCap='round';
   if(!vals.length){c.textAlign='center';return c.fillText('暂无记录，请先在相应页面录入',480,172)}
   let lo=Math.min(...vals)-1,hi=Math.max(...vals)+1,x=i=>110+800*i/(n-1);
@@ -1222,25 +1439,54 @@ function chart(){
 function renderMonthHeatmap(){
   const host=$('monthHeatmap');host.replaceChildren();
   const base=new Date(date()+'T12:00'),yr=base.getFullYear(),mo=base.getMonth();
-  $('heatmapTitle').textContent=yr+'年'+(mo+1)+'月 · 打卡日历';
+  $('heatmapTitle').textContent=yr+'年'+(mo+1)+'月 · 打卡与经期';
   ['日','一','二','三','四','五','六'].forEach(w=>{const h=document.createElement('div');h.className='hm-head';h.textContent=w;host.append(h)});
   const first=new Date(yr,mo,1).getDay(),totalDays=new Date(yr,mo+1,0).getDate(),today=iso(new Date());
+  const info=computeCycleInfo();
   for(let i=0;i<first;i++){const e=document.createElement('div');e.className='hm-cell empty';host.append(e)}
   let monthActive=0,monthMins=0;
   for(let day=1;day<=totalDays;day++){
     const keyD=yr+'-'+String(mo+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
     const rec=db.days[keyD],cnt=rec?.done?.length||0,m=rec?.items?.reduce((a,i)=>a+(i.m||0),0)||0;
     if(cnt)monthActive++;monthMins+=m;
-    const cell=document.createElement('div');cell.textContent=day;
+    const ck=cycleDayKind(keyD,info),cLabel=cycleKindLabel(ck);
+    const cell=document.createElement('button');cell.type='button';
     const lvl=cnt===0?'':cnt===1?'l1':cnt<=3?'l2':'l3';
-    cell.className='hm-cell '+lvl+(keyD===today?' today':'');
-    cell.title=keyD+' · 打卡 '+cnt+' 项';
+    cell.className='hm-cell '+lvl+(ck?' cyc-'+(ck==='pred'?'pred':ck==='ovulation'?'ovulation':ck==='fertile'?'fertile':'period'):'')+(keyD===today?' today':'');
+    const num=document.createElement('span');num.textContent=day;cell.append(num);
+    if(ck==='ovulation'){const od=document.createElement('i');od.className='hm-ov-dot';cell.append(od)}
+    else if(ck==='period'){const rd=document.createElement('i');rd.className='hm-rec-dot';cell.append(rd)}
+    if(cnt>0){
+      const pips=document.createElement('div');pips.className='hm-pips';
+      const dots=Math.min(3,cnt);
+      for(let p=0;p<dots;p++)pips.append(document.createElement('i'));
+      cell.append(pips);
+    }
+    const tip=fmtMD(keyD)+(cLabel?' · '+cLabel:'')+(cnt?' · 打卡 '+cnt+' 项':'');
+    cell.title=tip;cell.setAttribute('aria-label',tip);
+    cell.onclick=()=>{
+      if(keyD<=today){$('day').value=keyD;render();toast(tip+(m?' · 运动 '+m+' 分':'')+'（已切换日期）')}
+      else toast(tip);
+      buzz(6);
+    };
     host.append(cell);
   }
   $('streakStats').innerHTML=
     '<div class="streak-box"><b>'+streakCount()+'</b><small>连续打卡(天)</small></div>'+
     '<div class="streak-box"><b>'+monthActive+'</b><small>本月达标(天)</small></div>'+
     '<div class="streak-box"><b>'+monthMins+'</b><small>本月运动(分)</small></div>';
+  const strip=$('cycleTrendStrip');
+  if(info.phase==='none'){
+    strip.innerHTML=
+      '<div class="streak-box"><b>—</b><small>平均周期</small></div>'+
+      '<div class="streak-box"><b>—</b><small>平均经期</small></div>'+
+      '<div class="streak-box teal"><b>未开启</b><small>下次经期</small></div>';
+  }else{
+    strip.innerHTML=
+      '<div class="streak-box"><b>'+info.cycleLen+'天</b><small>'+(info.calibrated?'智能周期':'默认周期')+'</small></div>'+
+      '<div class="streak-box"><b>'+info.periodLen+'天</b><small>平均经期</small></div>'+
+      '<div class="streak-box teal"><b>'+(info.nextStart?info.nextStart.slice(5).replace('-','/'):'—')+'</b><small>预计下次经期</small></div>';
+  }
 }
 
 /* ===== Main Render ===== */
@@ -1308,7 +1554,7 @@ function extra(){
   $('targets').textContent='目标 8 次站立 / '+cfg.steps+' 步 / '+cfg.mins+' 分钟 / '+cfg.kcal+' 千卡';
   for(let i=-6;i<=0;i++){
     let d=shift(i),b=button('',()=>{$('day').value=d;render();buzz(6)});
-    b.dataset.done=!!db.days[d]?.done?.length;b.setAttribute('aria-label',d+(b.dataset.done==='true'?' 已打卡':''));
+    b.dataset.day=d;b.dataset.done=!!db.days[d]?.done?.length;b.setAttribute('aria-label',d+(b.dataset.done==='true'?' 已打卡':''));
     b.innerHTML='<em>周'+'日一二三四五六'[new Date(d+'T12:00').getDay()]+'</em>'+d.slice(8);
     if(d===date())b.className='go';
     $('week').append(b);
@@ -1406,7 +1652,7 @@ $('restore').onchange=async e=>{
     let strings=a=>Array.isArray(a)&&a.every(v=>typeof v==='string');
     if(!strings(o.tasks)||!o.days||Array.isArray(o.days)||typeof o.days!=='object'||!Object.entries(o.days).every(([d,r])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&strings(r.done)&&strings(r.plan||[])&&r.items.every(x=>typeof x.title==='string'&&typeof x.k==='string'&&Number.isFinite(x.v)&&(x.m===undefined||Number.isFinite(x.m)))))throw Error();
     if(!await askConfirm({title:'替换当前记录',body:'将用这份备份替换当前的打卡、健康日记、偏好、套餐与陪餐记录，建议先导出备份。确定继续？',okText:'确认替换'}))return;
-    let fresh={tasks:o.tasks,days:o.days,habitRevision:o.habitRevision,exerciseTasks:strings(o.exerciseTasks)?o.exerciseTasks:[],lastBackup:o.lastBackup,combos:Array.isArray(o.combos)?o.combos:[]};
+    let fresh={tasks:o.tasks,days:o.days,habitRevision:o.habitRevision,exerciseTasks:strings(o.exerciseTasks)?o.exerciseTasks:[],lastBackup:o.lastBackup,combos:Array.isArray(o.combos)?o.combos:[],combosInit:!!o.combosInit};
     migrateHabits(fresh);
     if(Array.isArray(o.library))fresh.library=o.library.filter(c=>c&&typeof c.n==='string').map(c=>({n:c.n,url:videoURL(String(c.url||''))}));
     if(o.cfg&&themes[o.cfg.theme]&&safeURL(o.cfg.home)&&['steps','kcal','water','goal','mins'].every(k=>Number.isFinite(o.cfg[k])&&o.cfg[k]>0))fresh.cfg={intakeGoal:1500,mode:'light',...o.cfg};
@@ -1423,7 +1669,7 @@ function poster(){
   let c=$('art').getContext('2d'),g=c.createLinearGradient(0,0,900,1440),ix=$('stylePoster').selectedIndex;
   g.addColorStop(0,['#ffd6e6','#cbffdf','#ffcbac','#d8cafa','#272540'][ix]);g.addColorStop(1,['#fff8e9','#fff8dc','#fff1ef','#fff4ff','#571f49'][ix]);
   c.fillStyle=g;c.fillRect(0,0,1080,1440);
-  function txt(t,y,s){c.fillStyle=ix===4?'white':'#482239';c.font='bold '+s+'px ui-rounded,"SF Pro Rounded","Yuanti SC","PingFang SC",sans-serif';c.fillText(t,82,y,910)}
+  function txt(t,y,s){c.fillStyle=ix===4?'white':'#482239';c.font='bold '+s+'px "LightFitCute",ui-rounded,"SF Pro Rounded","PingFang SC",sans-serif';c.fillText(t,82,y,910)}
   txt('LIGHTFIT    /    '+date(),118,40);txt('今日份元气',300,115);
   ['#ff7097','#fbab67','#ac86ee'].forEach((color,i)=>{c.lineCap='round';c.lineWidth=42;c.strokeStyle=color;c.beginPath();c.arc(540,605,211-i*56,Math.PI*(.2+i*.21),Math.PI*(1.93+i*.21));c.stroke()});
   txt(minutes()+' 分钟',987,110);txt(sum('运动')+' 千卡   /   '+data().done.length+' 项打卡 · 连续 '+streakCount()+' 天',1090,46);
@@ -1436,7 +1682,7 @@ function drawPoster(){
   const bg=[['#ffcada','#fff2e9'],['#ffb490','#fff2cf'],['#a0eddc','#d3cfff'],['#efdcff','#fff2f5'],['#241943','#412b60']][i],ink=i===4?'#fff':'#472e45';
   const gradient=c.createLinearGradient(0,0,900,1350);gradient.addColorStop(0,bg[0]);gradient.addColorStop(1,bg[1]);
   c.save();c.fillStyle=gradient;c.fillRect(0,0,1080,1440);
-  function text(t,x,y,s,style='700',max=880){c.fillStyle=ink;c.font=style+' '+s+'px ui-rounded,"SF Pro Rounded","Yuanti SC","PingFang SC",sans-serif';c.fillText(t,x,y,max)}
+  function text(t,x,y,s,style='700',max=880){c.fillStyle=ink;c.font=style+' '+s+'px "LightFitCute",ui-rounded,"SF Pro Rounded","PingFang SC",sans-serif';c.fillText(t,x,y,max)}
   function circ(x,y,r,col){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()}
   c.strokeStyle=i===4?'#ff70cc':'#fffc';c.lineWidth=i===0?50:6;c.strokeRect(51,51,978,1338);
   if(i===0){c.fillStyle='white';c.fillRect(50,994,980,395)}
@@ -1642,7 +1888,10 @@ function polish(){
   const d=data(),values=[sum('站立'),last(date(),'步数')||0,minutes(),sum('运动')],goals=[8,cfg.steps,cfg.mins,cfg.kcal],pct=values.map((v,i)=>Math.min(1,v/goals[i]));
   const today=date(),same=prevStamp===today;
   const cycle=Array.from({length:7},(_,i)=>db.days[shift(-i)]?.cycle).find(x=>/^经期(开始|结束)/.test(x));
-  const ci=computeCycleInfo();let careMsg=d.rest?'休息日 · 今天慢慢充电':'';if(!careMsg){if(ci.phase==='period')careMsg='🌸 经期第 '+ci.periodDay+' 天 · 注意保暖多喝温水';else if(ci.phase==='soon')careMsg='💗 预计 '+(ci.daysUntil===0?'今天':ci.daysUntil+' 天后')+'经期来临，记得备好用品';else if(ci.phase==='late')careMsg='🌷 经期预计已推迟 '+Math.abs(ci.daysUntil)+' 天，放松心情按自己节奏来';else if(ci.phase==='ovulation')careMsg='🌼 预计排卵期 · 保持好心情和充足饮水'}$('care').textContent=careMsg;$('care').onclick=()=>go(4);
+  const ci=computeCycleInfo();
+  $('care').textContent=d.rest?'休息日 · 今天慢慢充电':'';
+  $('care').onclick=()=>go(4);
+  renderHomeCycleCard(ci);
   if(variant===4){
     const rs=$('rings'),cs=rs.querySelectorAll('circle');
     rs.insertAdjacentHTML('beforeend','<defs>'+shades.slice(0,4).map((c,i)=>'<linearGradient id="tint'+i+'" x2=".9" y2=".3"><stop stop-color="'+['#ffc96a','#6de8cd','#c6acff','#ffacc6'][i]+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>').join('')+'</defs>');
@@ -1661,7 +1910,20 @@ function polish(){
   $('recordWeight').innerHTML=ico('plus')+' 记录'+$('standDay').textContent+'体重';
   $('percent').textContent=Math.round(100*ratio)+'%';
   $('lemon').style.display=ratio>=1?'':'none';
-  for(const b of $('week').children)b.insertAdjacentHTML('beforeend',b.dataset.done==='true'?ico('flower'):'<i></i>');
+  for(const b of $('week').children){
+    const wd=b.dataset.day||'',ck=cycleDayKind(wd,ci);
+    if(ck){
+      b.classList.add('cyc-'+ck);
+      if(ck==='period'||ck==='ovulation')b.insertAdjacentHTML('beforeend','<i class="wk-pip" aria-hidden="true"></i>');
+    }
+    b.insertAdjacentHTML('beforeend',b.dataset.done==='true'?ico('flower'):'<i class="wk-empty"></i>');
+  }
+  const wkLeg=$('weekCycLegend');
+  wkLeg.innerHTML=ci.phase==='none'?'':
+    '<span><i class="cyc-sw rec"></i>经期</span>'+
+    '<span><i class="cyc-sw pred"></i>预测</span>'+
+    '<span><i class="cyc-sw fert"></i>易孕</span>'+
+    '<span><i class="cyc-sw ov"></i>排卵</span>';
   for(let b of $('list').querySelectorAll('.habit')){let on=b.classList.contains('on');b.textContent=b.textContent.slice(2);inject(b,'afterbegin',on?jewel(11,'#299679'):jewel(13,'#da779a'))}
 }
 
@@ -1800,19 +2062,26 @@ function computeCycleInfo(){
   const validDurs=cycles.map(c=>c.dur).filter(d=>d!==null&&d>=1&&d<=12);
   const periodLen=validDurs.length?Math.max(2,Math.min(10,Math.round(validDurs.reduce((a,b)=>a+b,0)/validDurs.length))):cfgC.periodLen;
 
-  const recordedSet=new Set();
+  const recordedSet=new Set(),fertileSet=new Set(),ovulationSet=new Set();
   for(const cy of cycles){
     const endDay=cy.end||shift(periodLen-1,cy.start);
     const maxLen=Math.min(10,dayDiff(cy.start,endDay)+1);
     for(let k=0;k<maxLen;k++){const dd=shift(k,cy.start);if(dd<=today||cy.end)recordedSet.add(dd)}
   }
-  let nextStart=null,nextEnd=null,ovulation=null,fertileStart=null,fertileEnd=null,daysUntil=null,phase='none',periodDay=0,cycleDay=0;
+  const markOvulation=refNextStart=>{
+    const ov=shift(-14,refNextStart);
+    ovulationSet.add(ov);
+    for(let k=-5;k<=1;k++)fertileSet.add(shift(k,ov));
+  };
+  let nextStart=null,nextEnd=null,ovulation=null,fertileStart=null,fertileEnd=null,daysUntil=null,phase='none',periodDay=0,cycleDay=0,lastStart=null;
   const predSet=new Set();
   if(starts.length){
-    const lastStart=starts.at(-1),lastCy=cycles.at(-1);
+    lastStart=starts.at(-1);const lastCy=cycles.at(-1);
     cycleDay=dayDiff(lastStart,today)+1;
     if(lastCy.end&&today>=lastStart&&today<=lastCy.end){phase='period';periodDay=dayDiff(lastStart,today)+1}
     else if(!lastCy.end&&cycleDay>=1&&cycleDay<=periodLen+1){phase='period';periodDay=cycleDay}
+    // Historical fertile windows between recorded starts
+    for(let i=1;i<starts.length;i++)markOvulation(starts[i]);
     nextStart=shift(cycleLen,lastStart);
     while(dayDiff(today,nextStart)<-7)nextStart=shift(cycleLen,nextStart);
     nextEnd=shift(periodLen-1,nextStart);
@@ -1820,8 +2089,13 @@ function computeCycleInfo(){
     fertileStart=shift(-5,ovulation);fertileEnd=shift(1,ovulation);
     daysUntil=dayDiff(today,nextStart);
     for(let k=0;k<periodLen;k++)predSet.add(shift(k,nextStart));
+    markOvulation(nextStart);
     const next2=shift(cycleLen,nextStart);
     for(let k=0;k<periodLen;k++)predSet.add(shift(k,next2));
+    markOvulation(next2);
+    const next3=shift(cycleLen,next2);
+    for(let k=0;k<periodLen;k++)predSet.add(shift(k,next3));
+    markOvulation(next3);
     if(phase!=='period'){
       if(daysUntil>=0&&daysUntil<=3)phase='soon';
       else if(daysUntil<0&&daysUntil>=-7)phase='late';
@@ -1829,8 +2103,78 @@ function computeCycleInfo(){
       else if(cycleDay>0)phase='normal';
     }
   }
-  return {cycles,cycleLen,periodLen,calibrated,validCount:validGaps.length,recordedSet,predSet,nextStart,nextEnd,ovulation,fertileStart,fertileEnd,daysUntil,phase,periodDay,cycleDay};
+  return {cycles,cycleLen,periodLen,calibrated,validCount:validGaps.length,recordedSet,predSet,fertileSet,ovulationSet,nextStart,nextEnd,ovulation,fertileStart,fertileEnd,daysUntil,phase,periodDay,cycleDay,lastStart};
 }
+function cycleDayKind(d,info){
+  if(!d||!info)return '';
+  if(info.recordedSet.has(d))return 'period';
+  if(info.predSet.has(d))return 'pred';
+  if(info.ovulationSet?.has(d))return 'ovulation';
+  if(info.fertileSet?.has(d))return 'fertile';
+  return '';
+}
+function cycleKindLabel(k){return ({period:'已记录经期',pred:'预测经期',ovulation:'预计排卵日',fertile:'易孕期'})[k]||''}
+function openPeriodPage(){
+  go(4);
+  setTimeout(()=>$('periodCard')?.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'}),80);
+}
+function renderHomeCycleCard(info){
+  const card=$('cycleHomeCard'),icoEl=$('chcIco'),title=$('chcTitle'),sub=$('chcSub'),btn=$('chcQuick'),bar=$('chcBar');
+  if(!card)return;
+  card.className='wide'+(info.phase==='period'?' is-period':info.phase==='ovulation'?' is-ovulation':'');
+  const dropSvg='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3Z"/></svg>';
+  const ovSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
+  const calSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+  const inPeriod=info.phase==='period';
+  if(info.phase==='none'){
+    icoEl.className='chc-ico none';icoEl.innerHTML=calSvg;
+    title.textContent='经期记录与预测';sub.textContent='记一次开始，首页与趋势同步显示经期和排卵期';
+    btn.textContent='记开始';bar.hidden=true;
+  }else if(inPeriod){
+    icoEl.className='chc-ico';icoEl.innerHTML=dropSvg;
+    title.textContent='经期第 '+info.periodDay+' 天';sub.textContent='注意保暖多喝温水 · 下次预计 '+fmtMD(info.nextStart);
+    btn.textContent='记结束';bar.hidden=false;
+  }else if(info.phase==='soon'){
+    icoEl.className='chc-ico';icoEl.innerHTML=dropSvg;
+    title.textContent=info.daysUntil===0?'预计今天经期来临':'预计 '+info.daysUntil+' 天后经期来临';
+    sub.textContent='预计 '+fmtMD(info.nextStart)+' · 记得备好用品';
+    btn.textContent='记开始';bar.hidden=false;
+  }else if(info.phase==='late'){
+    icoEl.className='chc-ico none';icoEl.innerHTML=dropSvg;
+    title.textContent='预计已推迟 '+Math.abs(info.daysUntil)+' 天';
+    sub.textContent='原预计 '+fmtMD(info.nextStart)+' · 放松按自己节奏来';
+    btn.textContent='记开始';bar.hidden=false;
+  }else if(info.phase==='ovulation'){
+    icoEl.className='chc-ico fert';icoEl.innerHTML=ovSvg;
+    title.textContent='预计排卵期 · 排卵日 '+fmtMD(info.ovulation);
+    sub.textContent='周期第 '+info.cycleDay+' 天 · 距下次经期 '+info.daysUntil+' 天';
+    btn.textContent='记开始';bar.hidden=false;
+  }else{
+    icoEl.className='chc-ico none';icoEl.innerHTML=dropSvg;
+    title.textContent='周期第 '+info.cycleDay+' 天 · 距经期 '+info.daysUntil+' 天';
+    sub.textContent='预计下次 '+fmtMD(info.nextStart)+' · 排卵约 '+fmtMD(info.ovulation);
+    btn.textContent='记开始';bar.hidden=false;
+  }
+  btn.className='chc-act'+(inPeriod?'':' go');
+  btn.onclick=()=>{(inPeriod?$('btnPeriodEnd'):$('btnPeriodStart')).click()};
+  if(!bar.hidden){
+    const len=Math.max(21,info.cycleLen);
+    const pEnd=Math.min(100,info.periodLen/len*100);
+    const ovIdx=Math.max(info.periodLen+1,len-14);
+    const fStart=Math.max(pEnd+2,(ovIdx-5)/len*100);
+    const fEnd=Math.min(92,(ovIdx+1)/len*100);
+    const ovPct=Math.max(fStart,Math.min(fEnd,ovIdx/len*100));
+    const curPct=Math.max(2,Math.min(98,(Math.max(1,info.cycleDay)-0.5)/len*100));
+    bar.innerHTML=
+      '<i class="chc-seg rec" style="left:0;width:'+pEnd.toFixed(1)+'%"></i>'+
+      '<i class="chc-seg fert" style="left:'+fStart.toFixed(1)+'%;width:'+Math.max(6,fEnd-fStart).toFixed(1)+'%"></i>'+
+      '<i class="chc-seg ov" style="left:'+ovPct.toFixed(1)+'%"></i>'+
+      '<i class="chc-seg pred" style="left:90%;width:10%"></i>'+
+      '<i class="chc-dot'+(info.phase==='ovulation'?' fert':'')+'" style="left:'+curPct.toFixed(1)+'%"></i>';
+  }
+}
+$('chcOpen').onclick=openPeriodPage;
+$('trendOpenPeriod').onclick=openPeriodPage;
 function fmtMD(d){if(!d)return '—';const q=new Date(d+'T12:00');return (q.getMonth()+1)+'月'+q.getDate()+'日'}
 function renderPeriod(){
   const info=computeCycleInfo(),cfgC=getCycleCfg();
@@ -1891,36 +2235,89 @@ $('perMinus').onclick=()=>{const c=getCycleCfg();c.periodLen=Math.max(2,c.period
 $('perPlus').onclick=()=>{const c=getCycleCfg();c.periodLen=Math.min(10,c.periodLen+1);save('默认经期设为 '+c.periodLen+' 天')};
 
 /* ===== Custom Liquid Glass Calendar Modal ===== */
-let calYear=2026,calMonth=11;
-function openCalendar(){const q=new Date(date()+'T12:00');calYear=q.getFullYear();calMonth=q.getMonth();renderCalendar();$('calendarDialog').showModal()}
-function renderCalendar(){
+let calYear=2026,calMonth=11,calSwipedAt=0;
+function isCalNextDisabled(){const t=new Date();return (calYear>t.getFullYear())||(calYear===t.getFullYear()&&calMonth>=t.getMonth()+2)}
+function openCalendar(){const q=new Date(date()+'T12:00');calYear=q.getFullYear();calMonth=q.getMonth();renderCalendar(0);$('calendarDialog').showModal()}
+function stepCalMonth(delta){
+  if(delta>0&&isCalNextDisabled())return false;
+  calMonth+=delta;
+  if(calMonth<0){calMonth=11;calYear--}
+  else if(calMonth>11){calMonth=0;calYear++}
+  renderCalendar(delta);buzz(6);return true;
+}
+function renderCalendar(animDir=0){
   $('calTitle').textContent=calYear+'年'+(calMonth+1)+'月';
-  const grid=$('calGrid');grid.replaceChildren();
+  const grid=$('calGrid');
+  grid.style.transition='';grid.style.transform='';grid.style.opacity='';
+  grid.classList.remove('cal-slide-next','cal-slide-prev');
+  grid.replaceChildren();
   ['日','一','二','三','四','五','六'].forEach(w=>{const h=document.createElement('div');h.className='cal-wd';h.textContent=w;grid.append(h)});
   const first=new Date(calYear,calMonth,1).getDay(),total=new Date(calYear,calMonth+1,0).getDate();
   const today=iso(new Date()),sel=date(),info=computeCycleInfo();
   for(let i=0;i<first;i++){const e=document.createElement('div');e.className='cal-day empty';grid.append(e)}
   for(let d=1;d<=total;d++){
     const keyD=calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-    const isFuture=keyD>today,isRec=info.recordedSet.has(keyD),isPred=!isRec&&info.predSet.has(keyD);
-    const hasDone=!!db.days[keyD]?.done?.length,isOv=info.ovulation===keyD;
-    const b=button(String(d),()=>{if(isFuture)return;$('day').value=keyD;$('calendarDialog').close();render();buzz(8)});
+    const isFuture=keyD>today,ck=cycleDayKind(keyD,info),hasDone=!!db.days[keyD]?.done?.length;
+    const b=button(String(d),()=>{if(isFuture||Date.now()-calSwipedAt<260)return;$('day').value=keyD;$('calendarDialog').close();render();buzz(8)});
     b.type='button';b.disabled=isFuture;
-    b.className='cal-day'+(isFuture?' future':'')+(isRec?' period':'')+(isPred?' pred-period':'')+(keyD===today?' today':'')+(keyD===sel?' selected':'');
-    if(hasDone||isOv){
+    const ckCls=ck==='period'?' period':ck==='pred'?' pred-period':ck==='ovulation'?' ovulation':ck==='fertile'?' fertile':'';
+    b.className='cal-day'+(isFuture?' future':'')+ckCls+(keyD===today?' today':'')+(keyD===sel?' selected':'');
+    if(hasDone||ck==='ovulation'||ck==='period'){
       const dots=document.createElement('div');dots.className='cal-dots';
       if(hasDone){const dt=document.createElement('i');dt.className='cal-dot';dots.append(dt)}
-      if(isOv){const dt=document.createElement('i');dt.className='cal-dot ov';dots.append(dt)}
+      if(ck==='ovulation'){const dt=document.createElement('i');dt.className='cal-dot ov';dots.append(dt)}
+      else if(ck==='period'){const dt=document.createElement('i');dt.className='cal-dot rec';dots.append(dt)}
       b.append(dots);
     }
     grid.append(b);
   }
-  const t=new Date();$('calNext').disabled=(calYear>t.getFullYear())||(calYear===t.getFullYear()&&calMonth>=t.getMonth()+2);
+  $('calNext').disabled=isCalNextDisabled();
+  if(animDir&&!reduced()){void grid.offsetWidth;grid.classList.add(animDir>0?'cal-slide-next':'cal-slide-prev')}
+}
+function setupCalendarSwipe(){
+  const dlg=$('calendarDialog'),grid=$('calGrid');
+  let sx=0,sy=0,dx=0,mode=0;
+  const resetDrag=()=>{
+    grid.style.transition=reduced()?'':'transform .18s ease-out,opacity .18s ease-out';
+    grid.style.transform='translateX(0)';grid.style.opacity='1';
+    setTimeout(()=>{if(mode===0){grid.style.transition='';grid.style.transform='';grid.style.opacity=''}},200);
+  };
+  dlg.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1||e.target.closest?.('.cal-nav,.sheet-grip,.chips')){mode=0;return}
+    sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0;mode=1;
+    grid.classList.remove('cal-slide-next','cal-slide-prev');grid.style.transition='';
+  },{passive:true});
+  dlg.addEventListener('touchmove',e=>{
+    if(!mode)return;
+    if(e.touches.length>1){mode=0;resetDrag();return}
+    const rawDx=e.touches[0].clientX-sx,rawDy=e.touches[0].clientY-sy;
+    if(mode===1){
+      if(Math.abs(rawDy)>12&&Math.abs(rawDy)>Math.abs(rawDx)){mode=0;return}
+      if(Math.abs(rawDx)>10&&Math.abs(rawDx)>Math.abs(rawDy)*1.2)mode=2;
+    }
+    if(mode===2){
+      e.preventDefault();
+      dx=rawDx;
+      const blocked=dx<0&&isCalNextDisabled();
+      const shiftX=blocked?dx*0.24:dx*0.65;
+      grid.style.transform='translateX('+shiftX.toFixed(1)+'px)';
+      grid.style.opacity=String(Math.max(0.5,1-Math.abs(dx)/(blocked?360:220)));
+    }
+  },{passive:false});
+  const end=()=>{
+    if(mode!==2){mode=0;return}
+    mode=0;calSwipedAt=Date.now();
+    if(dx<=-46&&!isCalNextDisabled())stepCalMonth(1);
+    else if(dx>=46)stepCalMonth(-1);
+    else resetDrag();
+  };
+  dlg.addEventListener('touchend',end,{passive:true});
+  dlg.addEventListener('touchcancel',()=>{if(mode===2){mode=0;resetDrag()}else mode=0},{passive:true});
 }
 $('dayTrigger').onclick=openCalendar;
 $('openCalFromPeriod').onclick=openCalendar;
-$('calPrev').onclick=()=>{calMonth--;if(calMonth<0){calMonth=11;calYear--}renderCalendar()};
-$('calNext').onclick=()=>{calMonth++;if(calMonth>11){calMonth=0;calYear++}renderCalendar()};
+$('calPrev').onclick=()=>stepCalMonth(-1);
+$('calNext').onclick=()=>stepCalMonth(1);
 $('calToday').onclick=()=>{dateToToday();$('calendarDialog').close();buzz(8)};
 $('calendarDialog').addEventListener('click',e=>{if(e.target===$('calendarDialog'))$('calendarDialog').close()});
 
@@ -1972,10 +2369,11 @@ function enhanceSelects(){
 $('selectDialog').addEventListener('click',e=>{if(e.target===$('selectDialog'))$('selectDialog').close()});
 $('restoreBtn').onclick=()=>$('restore').click();
 
-configureUI();setupDrawerSwipe();setupExtraGestures();setupAppFeel();setupOffline();enhanceSelects();
+configureUI();setupDrawerSwipe();setupExtraGestures();setupCalendarSwipe();setupAppFeel();setupOffline();enhanceSelects();
 theme(cfg.theme);$('day').max=$('day').value=iso(new Date());document.body.dataset.v=initial;
 Array.from($('studio').children).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mode===initial)));
 syncCustomSelects();go(0);
+document.fonts?.ready?.then(()=>{if(currentPage===5)chart();if(currentPage===8)poster()});
 </script>
 </body>
 </html>

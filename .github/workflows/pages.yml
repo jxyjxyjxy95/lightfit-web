@@ -21,8 +21,9 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html sw.js manifest.webmanifest apple-touch-icon.png icon-192.png icon-512.png _site/
-          mkdir -p _site/assets/duole
+          mkdir -p _site/assets/duole _site/assets/fonts
           cp assets/duole/*.gif _site/assets/duole/
+          cp assets/fonts/* _site/assets/fonts/
           python3 - <<'PY'
           from pathlib import Path
           from math import cos, sin, pi, hypot
