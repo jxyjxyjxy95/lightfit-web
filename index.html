@@ -111,8 +111,8 @@ body[data-night="true"] dialog{background:rgba(38,28,52,.94);color:var(--text);b
 body[data-night="true"] #toast{background:rgba(250,235,244,.94);color:#2b1a29}
 body[data-night="true"] #classic #rings circle:nth-child(odd){stroke:rgba(255,230,242,.12)!important}
 body[data-night="true"] .segment:before{background:rgba(255,220,240,.16)}
-body[data-night="true"] #dock button{color:#a893a6}
-body[data-night="true"] #dock button.active{color:#ff9bc2;background:rgba(255,138,184,.2)}
+body[data-night="true"] #dock button{color:rgba(232,208,228,.72)}
+body[data-night="true"] #dock button.active{color:#ff9ec5;background:transparent}
 body[data-night="true"] #weekRail #week i{background:rgba(255,220,240,.16)}
 body[data-night="true"] .mine-tile{background:rgba(56,42,74,.56)}
 body[data-night="true"] .summaryTile b,body[data-night="true"] #balancePair b:not(.quiet){color:var(--text)}
@@ -147,8 +147,8 @@ body{
   color:var(--text);font:400 16px/1.55 var(--fontFit);font-variant-numeric:tabular-nums;letter-spacing:.015em;width:100%;overflow-x:hidden;overscroll-behavior:none;touch-action:pan-y;
 }
 body:after{
-  content:"";position:fixed;inset:auto 0 0;height:calc(96px + env(safe-area-inset-bottom));
-  background:linear-gradient(transparent,color-mix(in srgb,var(--cream) 88%,transparent) 88%);
+  content:"";position:fixed;inset:auto 0 0;height:calc(52px + env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,color-mix(in srgb,var(--cream) 42%,transparent) 92%);
   pointer-events:none;z-index:5;
 }
 a{color:var(--accentInk)}
@@ -555,18 +555,104 @@ body[data-night="true"] #mineHero{background:linear-gradient(135deg,rgba(82,38,7
 #offlineStatus{font-size:13.5px;color:var(--sub);margin:6px 0}
 #webView{height:60vh;width:100%;border:0;border-radius:16px;background:var(--glassStrong)}
 
+/* ===== Apple Liquid Glass Floating Navigation Bar ===== */
 #dock{
   display:flex!important;position:fixed;left:50%;transform:translateX(-50%);
   bottom:calc(10px + env(safe-area-inset-bottom));width:min(524px,calc(100% - 28px));z-index:6;
-  padding:5px;border-radius:30px;gap:2px;background:var(--dockBg);border:1px solid var(--glassBorder);
-  backdrop-filter:var(--dockBlur);-webkit-backdrop-filter:var(--dockBlur);
-  box-shadow:var(--glassHighlight),0 14px 36px rgba(162,92,132,.18);
+  padding:5px;border-radius:34px;gap:2px;isolation:isolate;overflow:hidden;
+  touch-action:none;
+  background:linear-gradient(168deg,rgba(255,255,255,.52) 0%,rgba(255,244,250,.26) 46%,rgba(255,255,255,.42) 100%);
+  border:1px solid rgba(255,255,255,.78);
+  backdrop-filter:blur(22px) saturate(210%) brightness(1.06);
+  -webkit-backdrop-filter:blur(22px) saturate(210%) brightness(1.06);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.95),
+    inset 0 -1.5px 2px rgba(245,190,218,.44),
+    inset 1px 0 1px rgba(255,255,255,.58),
+    inset -1px 0 1px rgba(255,255,255,.48),
+    0 16px 38px rgba(175,92,138,.20),
+    0 4px 12px rgba(175,92,138,.10),
+    0 0 0 .5px rgba(235,165,200,.36);
 }
-#dock button{flex:1;min-width:0;height:56px;min-height:56px;padding:0;border-radius:24px;border:0;background:transparent;color:var(--inactive);font-size:12.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-#dock button svg{width:22px;height:22px;transition:transform .18s ease}
-#dock button.active{background:var(--roseWash);color:var(--pink);animation:dockPop .28s ease-out}
-#dock button.active svg{transform:translateY(-1px)}
-@keyframes dockPop{40%{transform:scale(1.06)}}
+#dock::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  background:linear-gradient(180deg,rgba(255,255,255,.52) 0%,rgba(255,255,255,.10) 34%,transparent 58%,rgba(255,220,238,.16) 100%);
+}
+#dock::after{
+  content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;z-index:3;
+  border:.5px solid rgba(255,255,255,.42);
+  mask-image:linear-gradient(180deg,#000 0%,transparent 48%,rgba(0,0,0,.6) 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 48%,rgba(0,0,0,.6) 100%);
+}
+body[data-night="true"] #dock{
+  background:linear-gradient(168deg,rgba(78,56,96,.48) 0%,rgba(34,22,48,.34) 48%,rgba(66,46,84,.42) 100%);
+  border-color:rgba(255,224,242,.28);
+  backdrop-filter:blur(24px) saturate(215%) brightness(1.08);
+  -webkit-backdrop-filter:blur(24px) saturate(215%) brightness(1.08);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,235,248,.38),
+    inset 0 -1.5px 2px rgba(255,130,185,.18),
+    inset 1px 0 1px rgba(255,230,245,.18),
+    inset -1px 0 1px rgba(255,230,245,.16),
+    0 18px 42px rgba(0,0,0,.46),
+    0 4px 12px rgba(0,0,0,.22),
+    0 0 0 .5px rgba(255,190,225,.20);
+}
+body[data-night="true"] #dock::before{
+  background:linear-gradient(180deg,rgba(255,228,244,.22) 0%,rgba(255,220,240,.04) 36%,transparent 60%,rgba(255,140,195,.09) 100%);
+}
+body[data-night="true"] #dock::after{border-color:rgba(255,225,245,.20)}
+
+#dockLens{
+  position:absolute;left:0;top:0;z-index:1;pointer-events:none;
+  border-radius:28px;will-change:transform,width,height;
+  background:linear-gradient(162deg,rgba(255,255,255,.88) 0%,rgba(255,224,239,.62) 56%,rgba(255,246,251,.78) 100%);
+  border:1px solid rgba(255,255,255,.92);
+  backdrop-filter:blur(10px) saturate(160%);
+  -webkit-backdrop-filter:blur(10px) saturate(160%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,1),
+    inset 0 -1.5px 2.5px rgba(240,111,163,.24),
+    0 5px 14px rgba(210,85,140,.20),
+    0 1px 3px rgba(0,0,0,.05);
+  transition:
+    transform .42s cubic-bezier(.28,1.28,.42,1),
+    width .32s cubic-bezier(.22,1,.36,1),
+    height .32s cubic-bezier(.22,1,.36,1),
+    box-shadow .22s ease,
+    scale .2s cubic-bezier(.28,1.35,.42,1);
+}
+#dock.scrubbing #dockLens{
+  transition:width .16s ease,height .16s ease,box-shadow .16s ease,scale .16s ease;
+  scale:1.055;
+  box-shadow:
+    inset 0 2px 1.5px rgba(255,255,255,1),
+    inset 0 -2px 3px rgba(240,111,163,.28),
+    0 8px 20px rgba(210,85,140,.28),
+    0 2px 6px rgba(0,0,0,.08);
+}
+body[data-night="true"] #dockLens{
+  background:linear-gradient(162deg,rgba(255,168,208,.34) 0%,rgba(228,88,150,.20) 58%,rgba(255,190,222,.28) 100%);
+  border-color:rgba(255,222,238,.44);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,240,248,.48),
+    inset 0 -1.5px 2.5px rgba(255,100,165,.28),
+    0 6px 18px rgba(0,0,0,.34),
+    0 0 14px rgba(255,115,175,.16);
+}
+
+#dock button{
+  position:relative;z-index:2;flex:1;min-width:0;height:56px;min-height:56px;padding:0;
+  border-radius:28px;border:0;background:transparent;color:var(--inactive);
+  font-size:12.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  transition:color .22s ease,transform .22s cubic-bezier(.28,1.28,.42,1);
+}
+#dock button svg{width:22px;height:22px;transition:transform .26s cubic-bezier(.28,1.35,.42,1),filter .22s ease}
+#dock button.active{color:var(--accentInk);background:transparent}
+#dock button.active svg{transform:translateY(-1.5px) scale(1.08);filter:drop-shadow(0 2px 5px color-mix(in srgb,var(--pink) 30%,transparent))}
+#dock button:active{transform:scale(.94)}
+#dock.scrubbing button.active svg{transform:translateY(-2px) scale(1.13)}
+
 
 dialog{
   border:1px solid var(--glassBorder);border-radius:24px;width:min(400px,calc(100% - 28px));padding:20px;
@@ -895,6 +981,7 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
   #dock{border-radius:22px;padding:5px 4px;gap:2px}
   #dock button{min-height:38px;border-radius:16px;font-size:10.5px;gap:1px}
   #dock button svg{width:19px;height:19px}
+  #dockLens{border-radius:16px}
   #weekRail{padding:6px 5px}
   #week button{min-height:46px;font-size:15px}
   #classic #rings{width:38%;max-width:132px}
@@ -1376,7 +1463,7 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
 <div role="status" id="toast"></div>
 
 <script>
-const APP_VERSION='v9',key='lightfit.win.v1',gardenKey='lightfit.garden.view.v1',fedKey='lightfit.pet.fed.v1';
+const APP_VERSION='v10',key='lightfit.win.v1',gardenKey='lightfit.garden.view.v1',fedKey='lightfit.pet.fed.v1';
 const $=id=>document.getElementById(id),date=()=>$('day').value,iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const testingFit=new URLSearchParams(location.search).get('sandbox')==='rings',fitStore=()=>testingFit?sessionStorage:localStorage;
 let db={tasks:['动感单车','跳绳','拉伸放松','23点前早睡'],days:{}},tm,canSave=true,currentPage=0,bannerDismissed=false;
@@ -1746,13 +1833,84 @@ function theme(i){
 }
 
 const topPages=[0,3,1,5,9];
-topPages.forEach((i,j)=>{let b=button('',()=>go(i));b.innerHTML='<span></span>'+['今日','饮食','运动','趋势','我的'][j];$('dock').append(b)});
+const dockLensEl=document.createElement('i');dockLensEl.id='dockLens';dockLensEl.setAttribute('aria-hidden','true');$('dock').append(dockLensEl);
+const dockBtns=()=>Array.from($('dock').querySelectorAll('button'));
+let _dockSkipClick=0;
+topPages.forEach((i,j)=>{let b=button('',()=>{if(Date.now()<_dockSkipClick)return;go(i)});b.innerHTML='<span></span>'+['今日','饮食','运动','趋势','我的'][j];$('dock').append(b)});
+function moveDockLens(instant=false,idxOverride=null){
+  const btns=dockBtns();if(!btns.length)return;
+  const activeIdx=idxOverride!==null?idxOverride:btns.findIndex(b=>b.classList.contains('active'));
+  const target=btns[activeIdx>=0?activeIdx:0];if(!target)return;
+  if(instant)dockLensEl.style.transition='none';
+  dockLensEl.style.width=target.offsetWidth+'px';
+  dockLensEl.style.height=target.offsetHeight+'px';
+  dockLensEl.style.transform='translate3d('+target.offsetLeft+'px,'+target.offsetTop+'px,0)';
+  if(instant){dockLensEl.offsetWidth;dockLensEl.style.transition=''}
+}
+(function setupDockScrub(){
+  const dock=$('dock');
+  let active=false,scrubbing=false,pid=null,sx=0,sy=0,isVert=false,hoverIdx=0;
+  dock.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    active=true;scrubbing=false;pid=e.pointerId;sx=e.clientX;sy=e.clientY;
+    isVert=dock.offsetHeight>dock.offsetWidth;
+    const btns=dockBtns();
+    hoverIdx=Math.max(0,btns.findIndex(b=>b.classList.contains('active')));
+  });
+  dock.addEventListener('pointermove',e=>{
+    if(!active||e.pointerId!==pid)return;
+    const d=isVert?e.clientY-sy:e.clientX-sx;
+    if(!scrubbing){
+      if(Math.abs(d)<8)return;
+      scrubbing=true;dock.classList.add('scrubbing');
+      dock.setPointerCapture?.(pid);
+    }
+    const btns=dockBtns();if(!btns.length)return;
+    const first=btns[0],last=btns[btns.length-1];
+    const r=dock.getBoundingClientRect();
+    const bw=first.offsetWidth,bh=first.offsetHeight;
+    if(isVert){
+      const minY=first.offsetTop,maxY=last.offsetTop;
+      const y=Math.max(minY,Math.min(maxY,e.clientY-r.top-bh/2));
+      dockLensEl.style.width=bw+'px';dockLensEl.style.height=bh+'px';
+      dockLensEl.style.transform='translate3d('+first.offsetLeft+'px,'+y+'px,0)';
+      const cy=y+bh/2;
+      let best=0,bd=1e9;
+      btns.forEach((b,idx)=>{const dist=Math.abs(b.offsetTop+b.offsetHeight/2-cy);if(dist<bd){bd=dist;best=idx}});
+      if(best!==hoverIdx){hoverIdx=best;btns.forEach((b,idx)=>b.classList.toggle('active',idx===best));buzz(4)}
+    }else{
+      const minX=first.offsetLeft,maxX=last.offsetLeft;
+      const x=Math.max(minX,Math.min(maxX,e.clientX-r.left-bw/2));
+      dockLensEl.style.width=bw+'px';dockLensEl.style.height=bh+'px';
+      dockLensEl.style.transform='translate3d('+x+'px,'+first.offsetTop+'px,0)';
+      const cx=x+bw/2;
+      let best=0,bd=1e9;
+      btns.forEach((b,idx)=>{const dist=Math.abs(b.offsetLeft+b.offsetWidth/2-cx);if(dist<bd){bd=dist;best=idx}});
+      if(best!==hoverIdx){hoverIdx=best;btns.forEach((b,idx)=>b.classList.toggle('active',idx===best));buzz(4)}
+    }
+  });
+  const end=e=>{
+    if(!active||(e&&pid!==null&&e.pointerId!==pid))return;
+    const wasScrub=scrubbing;
+    active=false;scrubbing=false;pid=null;
+    dock.classList.remove('scrubbing');
+    if(wasScrub){
+      _dockSkipClick=Date.now()+260;
+      go(topPages[hoverIdx]);
+    }else{
+      moveDockLens();
+    }
+  };
+  dock.addEventListener('pointerup',end);
+  dock.addEventListener('pointercancel',end);
+})();
 pages.forEach((p,i)=>{if(!topPages.includes(i)&&i>0)$('moreLinks').append(button(p,()=>{$('moreMenu').close();go(i)}))});
 function go(i){
   currentPage=i;
   if(i===3)eventPose(3);
   if(i===1)pills('sportsNow',[...new Set([...(db.exerciseTasks||[]),'动感单车','跳绳','拉伸放松'])].slice(0,6),s=>$('exercise').elements[0].value=s);
-  Array.from($('dock').children).forEach((b,j)=>b.classList.toggle('active',topPages[j]===i||(j===4&&!topPages.includes(i))));
+  dockBtns().forEach((b,j)=>b.classList.toggle('active',topPages[j]===i||(j===4&&!topPages.includes(i))));
+  moveDockLens();
   document.querySelectorAll('article').forEach((e,j)=>e.hidden=i!==j);
   $('title').textContent=i===0?'':pages[i];
   if(i!==6){chosen=null;$('webView').removeAttribute('src')}
@@ -2442,7 +2600,9 @@ function polish(){
 function configureUI(){
   $('brandHome').onclick=()=>{dateToToday();go(0);buzz(8)};
   topButtons.forEach((b,i)=>{b.innerHTML=ico(['poster','gear'][i])});
-  Array.from($('dock').children).forEach((b,i)=>b.firstChild.innerHTML=ico(['flower','bowl','bolt','trend','user'][i]));
+  dockBtns().forEach((b,i)=>b.firstChild.innerHTML=ico(['flower','bowl','bolt','trend','user'][i]));
+  requestAnimationFrame(()=>moveDockLens(true));
+  document.fonts?.ready?.then(()=>moveDockLens(true));
   [['tileBody','heart'],['tileAward','award'],['tileCourse','bolt']].forEach(([id,ic])=>$(id)?.insertAdjacentHTML('afterbegin',ico(ic)));
   inject($('homeGapParts'),'afterend','<span id="equiv"></span>');
   inject($('meal'),'beforebegin','<div id="mealBar" aria-label="各餐热量占比"></div><div id="mealSplit"></div><div id="mealTags"></div><div id="foodsNow" class="shortcuts"></div>');
@@ -2726,6 +2886,7 @@ function onViewportChange(){
   _rotTimer=setTimeout(()=>{
     if(!$('chart').closest('article').hidden)chart();
     if(!$('art').closest('article').hidden)poster();
+    moveDockLens(true);
     checkVisible();
   },120);
 }
