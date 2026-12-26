@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'lightfit-offline-';
-const CACHE_NAME = CACHE_PREFIX + 'v6';
+const CACHE_NAME = CACHE_PREFIX + 'v7';
 
 const PRECACHE_URLS = [
   './',
@@ -9,6 +9,8 @@ const PRECACHE_URLS = [
   './icon-192.png',
   './icon-512.png',
   './assets/fonts/lightfit-cute.woff2',
+  './assets/fonts/lightfit-marker.woff2',
+  './assets/fonts/lightfit-kuaile.woff2',
   './assets/duole/01_idle.gif',
   './assets/duole/02_workout.gif',
   './assets/duole/03_water.gif',

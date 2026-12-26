@@ -15,10 +15,24 @@
 <title>轻燃 Fit · 樱花苏打与哆乐</title>
 <link rel="preload" href="./assets/fonts/lightfit-cute.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Cute Simplified Chinese rounded handwriting font (Yozai Medium subset, SIL OFL 1.1 — see assets/fonts/Yozai-OFL.txt) */
+/* Self-hosted cute Simplified Chinese fonts (SIL OFL 1.1 — see assets/fonts/*-OFL.txt) */
 @font-face{
   font-family:"LightFitCute";
   src:url("./assets/fonts/lightfit-cute.woff2") format("woff2");
+  font-weight:100 600;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"LightFitMarker";
+  src:url("./assets/fonts/lightfit-marker.woff2") format("woff2");
+  font-weight:100 600;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"LightFitKuaiLe";
+  src:url("./assets/fonts/lightfit-kuaile.woff2") format("woff2");
   font-weight:100 600;
   font-style:normal;
   font-display:swap;
@@ -172,38 +186,40 @@ progress{width:100%;height:8px;appearance:none;-webkit-appearance:none;border:0;
   background:var(--cream);background-color:var(--cream);border-bottom:1px solid var(--topLine);
   display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;
 }
-#fitTop .brand-btn{background:transparent;border:0;padding:2px 4px 2px 2px;min-height:40px;display:inline-flex;align-items:center;gap:0;flex-shrink:0;cursor:pointer;border-radius:14px;transition:transform .16s ease}
+#fitTop .brand-btn{background:transparent;border:0;padding:2px 4px 2px 0;min-height:42px;display:inline-flex;align-items:center;gap:0;flex-shrink:0;cursor:pointer;border-radius:14px;transition:transform .16s ease}
 #fitTop .brand-btn:active{transform:scale(.94) rotate(-2deg)}
-#fitTop .lf-logo{position:relative;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0;padding-right:2px}
+#fitTop .lf-logo{position:relative;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0}
+#fitTop .lf-emblem{width:24px;height:24px;flex:none;filter:drop-shadow(0 2px 5px rgba(232,78,136,.28))}
+#fitTop .lf-word-wrap{position:relative;display:inline-flex;align-items:baseline;gap:2px;padding-bottom:3px}
 #fitTop .lf-word{
-  position:relative;display:inline-block;font:800 22px/1.1 var(--fontFit);font-style:italic;
-  letter-spacing:.03em;transform:skewX(-12deg);
-  background:linear-gradient(128deg,#d43b79 0%,#f06fa3 65%,#ff9ac0 100%);
+  display:inline-flex;align-items:baseline;font:800 20px/1.05 var(--fontFit);font-style:italic;
+  letter-spacing:.01em;transform:skewX(-12deg);
+  background:linear-gradient(128deg,#c92f6e 0%,#ee609a 58%,#ff98c0 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 1px 0 rgba(255,255,255,.78));
-  padding-right:2px;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.82));
 }
+#fitTop .lf-word .ch1{display:inline-block;transform:translateY(-1.5px)}
+#fitTop .lf-word .ch2{display:inline-block;transform:translateY(.5px)}
 body[data-night="true"] #fitTop .lf-word{
-  background:linear-gradient(128deg,#ffe0ee 0%,#ff98c3 65%,#ff6fa8 100%);
+  background:linear-gradient(128deg,#ffe4f0 0%,#ff96c2 60%,#ff6ca8 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 1px 6px rgba(255,120,175,.32));
+  filter:drop-shadow(0 1px 6px rgba(255,115,175,.34));
 }
-#fitTop .lf-spark{
-  position:absolute;top:-5px;left:38px;width:11px;height:11px;pointer-events:none;
-  color:#ff85b5;transform:rotate(12deg);filter:drop-shadow(0 1px 2px rgba(240,100,155,.35));
-}
+#fitTop .lf-swoosh{position:absolute;left:-2px;right:-2px;bottom:-2px;height:6px;width:calc(100% + 4px);pointer-events:none;color:var(--pink);opacity:.82}
 #fitTop .lf-fit{
   display:inline-flex;align-items:center;justify-content:center;
-  font:italic 800 12.5px/1 var(--fontFit);letter-spacing:.04em;color:#fff;
-  background:linear-gradient(135deg,#ff80b2 0%,#e94987 100%);
-  padding:4px 7px 3.5px 6px;border-radius:99px 99px 99px 4px;
-  transform:rotate(-5deg) skewX(-10deg) translateY(-1px);
-  box-shadow:0 3px 9px rgba(235,76,138,.32),inset 0 1px 0 rgba(255,255,255,.6);
-  text-shadow:0 1px 1px rgba(160,30,80,.24);
+  font:italic 800 11px/1 var(--fontFit);letter-spacing:.05em;color:var(--accentInk);
+  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,228,240,.92));
+  border:1.5px solid color-mix(in srgb,var(--pink) 58%,transparent);
+  padding:2.5px 5.5px 2px;border-radius:7px 7px 7px 2px;
+  transform:rotate(-5deg) skewX(-10deg) translateY(-4px);
+  box-shadow:0 2px 6px rgba(235,88,148,.2),inset 0 1px 0 rgba(255,255,255,.9);
+  margin-left:1px;
 }
 body[data-night="true"] #fitTop .lf-fit{
-  background:linear-gradient(135deg,#ff8ec0 0%,#df4684 100%);
-  box-shadow:0 3px 10px rgba(255,95,155,.38),inset 0 1px 0 rgba(255,255,255,.42);
+  background:linear-gradient(135deg,rgba(255,130,185,.28),rgba(220,70,130,.22));
+  color:#ffd2e6;border-color:rgba(255,150,198,.55);
+  box-shadow:0 2px 8px rgba(255,95,155,.25);
 }
 #fitTop b small{display:inline-block;font:500 11px/1 var(--fontFit);font-style:normal;color:var(--sub);margin-left:3px;padding:3px 6px;border-radius:99px;background:var(--roseWash)}
 #dayPill{
@@ -243,14 +259,11 @@ section{
 .wk-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 5px 5px;min-height:24px}
 .wk-head span{font-size:12.5px;font-weight:600;color:var(--sub);white-space:nowrap}
 .wk-back{background:var(--roseWash);color:var(--accentInk);border:0;border-radius:99px;min-height:24px;height:24px;padding:0 9px;font-size:12px;font-weight:600}
-#weekViewport{overflow:hidden;touch-action:pan-y;border-radius:16px}
-#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;will-change:transform}
-#week.wk-slide-next{animation:wkInNext .2s cubic-bezier(.2,.8,.2,1)}
-#week.wk-slide-prev{animation:wkInPrev .2s cubic-bezier(.2,.8,.2,1)}
-@keyframes wkInNext{from{opacity:.55;transform:translateX(26px)}to{opacity:1;transform:translateX(0)}}
-@keyframes wkInPrev{from{opacity:.55;transform:translateX(-26px)}to{opacity:1;transform:translateX(0)}}
+#weekViewport{overflow:hidden;touch-action:pan-y;border-radius:16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+#week{display:flex;align-items:stretch;gap:0;will-change:transform}
+#week .wk-slot{flex:0 0 calc(100% / 7);padding:0 1.5px;box-sizing:border-box;display:flex}
 #week button{
-  position:relative;background:transparent;border:1.5px solid transparent;border-radius:15px;min-height:56px;padding:3px 0;
+  width:100%;position:relative;background:transparent;border:1.5px solid transparent;border-radius:15px;min-height:56px;padding:3px 0;
   font:600 16.5px/1.2 var(--fontFit);color:var(--text);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
 }
@@ -594,7 +607,7 @@ body:has(#drawer[open]){overflow:hidden}#drawer{margin:0 0 0 auto;height:100dvh;
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(240deg);opacity:0}}
 
 @media(max-width:540px){#drawer{width:100%;left:0;right:0;margin:0;border-radius:0;border:0}}
-@media(max-width:365px){#fitTop .lf-word{font-size:19px}#fitTop .lf-spark{left:32px;width:9px;height:9px}#fitTop .lf-fit{font-size:11.5px;padding:3px 6px}#dayLabel{font-size:12.5px}#fitTop .top-actions button{width:36px;height:36px;min-height:36px;font-size:12px}#classic #stats b{font-size:20px}#soda{padding:11px}#stepEntry{grid-template-columns:auto minmax(74px,1fr) 54px}}
+@media(max-width:365px){#fitTop .lf-emblem{width:20px;height:20px}#fitTop .lf-word{font-size:17.5px}#fitTop .lf-fit{font-size:10px;padding:2px 4.5px}#dayLabel{font-size:12.5px}#fitTop .top-actions button{width:36px;height:36px;min-height:36px;font-size:12px}#classic #stats b{font-size:20px}#soda{padding:11px}#stepEntry{grid-template-columns:auto minmax(74px,1fr) 54px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* ===== Custom Form Controls, Toggles, Select Sheet, Calendar & Period Tracker ===== */
@@ -684,12 +697,36 @@ body[data-night="true"] #selectDialog,body[data-night="true"] #calendarDialog{
   background:var(--roseWash);color:var(--accentInk);font-size:21px;font-weight:600;
   display:inline-flex;align-items:center;justify-content:center;
 }
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;touch-action:pan-y;will-change:transform,opacity}
-.cal-slide-next{animation:calInNext .22s cubic-bezier(.2,.8,.2,1)}
-.cal-slide-prev{animation:calInPrev .22s cubic-bezier(.2,.8,.2,1)}
-@keyframes calInNext{from{opacity:.3;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
-@keyframes calInPrev{from{opacity:.3;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
-.cal-hint{text-align:center;font-size:12px;color:var(--hint);margin:8px 0 -4px}
+.cal-viewport{overflow:hidden;touch-action:pan-y;border-radius:16px}
+.cal-track{display:flex;align-items:flex-start;will-change:transform}
+.cal-pane{flex:0 0 100%;min-width:100%;padding:2px 1px;box-sizing:border-box}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;touch-action:pan-y}
+.trend-cal-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.trend-cal-nav{display:flex;align-items:center;gap:4px}
+.trend-cal-nav button{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;background:var(--roseWash);color:var(--accentInk);font-size:18px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+#fontPicker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 6px}
+.font-card{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  padding:10px 12px;border-radius:16px;min-height:62px;
+  background:var(--track);border:1.5px solid transparent;color:var(--text);text-align:left;
+}
+.font-card b{font-size:18px;line-height:1.25;color:var(--accentInk)}
+.font-card small{font-size:12px;color:var(--sub);font-family:var(--fontFit);white-space:nowrap}
+.font-card[aria-pressed=true]{background:var(--roseWash);border-color:var(--pink);box-shadow:0 3px 10px color-mix(in srgb,var(--pink) 20%,transparent)}
+#comboDialog{width:min(420px,calc(100% - 20px));max-height:88dvh;overflow-y:auto;padding:18px}
+.combo-meal-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:4px 0}
+.combo-meal-seg button{min-height:34px;height:34px;padding:0;border-radius:99px;font-size:13.5px;background:var(--track);color:var(--sub);border:1px solid transparent}
+.combo-meal-seg button[aria-pressed=true]{background:var(--roseWash);color:var(--accentInk);border-color:var(--pink);font-weight:600}
+#comboItemsList{display:grid;gap:7px;max-height:36dvh;overflow-y:auto;padding:2px 0}
+.combo-item-row{
+  display:grid;grid-template-columns:minmax(0,1.4fr) 64px 72px 30px;gap:5px;align-items:center;
+  background:var(--glassSolid);border:1px solid var(--glassBorder);border-radius:14px;padding:6px;
+}
+.combo-item-row input{min-height:36px;height:36px;padding:4px 6px;border-radius:10px;font-size:16px}
+.combo-item-row .ci-sub{grid-column:1/-1;font-size:11.5px;color:var(--sub);padding:0 3px}
+.combo-del-item{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;background:rgba(230,80,120,.14);color:#c2335e;font-size:16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+#comboAddItem{background:var(--glassStrong);border:1.5px dashed color-mix(in srgb,var(--pink) 50%,var(--glassBorder));color:var(--accentInk);min-height:38px;font-size:14px}
+small:empty{display:none}
 .cal-wd{text-align:center;font-size:13px;color:var(--hint);padding:4px 0;font-weight:500}
 .cal-day{
   aspect-ratio:1;min-height:0;padding:0;border-radius:14px;
@@ -742,7 +779,27 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
 <body data-v="4" data-palette="6" data-night="false">
 <div id="burst"></div>
 <header id="fitTop">
-  <button type="button" class="brand-btn" id="brandHome" aria-label="轻燃 Fit · 回到今日"><b class="lf-logo"><span class="lf-word">轻燃</span><svg class="lf-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.7 5.2 4.8 9.3 10 10-5.2.7-9.3 4.8-10 10-.7-5.2-4.8-9.3-10-10 5.2-.7 9.3-4.8 10-10Z"/></svg><span class="lf-fit">Fit</span></b></button>
+  <button type="button" class="brand-btn" id="brandHome" aria-label="轻燃 Fit · 回到今日">
+    <b class="lf-logo">
+      <svg class="lf-emblem" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="lfPetalG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff9bc4"/>
+            <stop offset="55%" stop-color="#f05a96"/>
+            <stop offset="100%" stop-color="#c92e6d"/>
+          </linearGradient>
+        </defs>
+        <path d="M16 2.5C21.8 7.5 27 12.6 26.2 19.6C25.5 25.4 21 29.2 16 29.5C11 29.2 6.5 25.4 5.8 19.6C5 12.6 10.2 7.5 16 2.5Z" fill="url(#lfPetalG)"/>
+        <path d="M16 9.5C19.2 13.1 21.3 16.4 20.8 20.3C20.4 23.4 18.4 25.4 16 25.6C13.6 25.4 11.6 23.4 11.2 20.3C10.7 16.4 12.8 13.1 16 9.5Z" fill="#fff6fa" fill-opacity=".92"/>
+        <circle cx="16" cy="20.2" r="2.6" fill="#ff9cc2"/>
+      </svg>
+      <span class="lf-word-wrap">
+        <span class="lf-word"><span class="ch1">轻</span><span class="ch2">燃</span></span>
+        <svg class="lf-swoosh" viewBox="0 0 60 8" fill="none" aria-hidden="true"><path d="M2 5.5C16 2 38 1.5 58 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="lf-fit">Fit</span>
+    </b>
+  </button>
   <div id="dayPill">
     <button type="button" id="dayPrev" aria-label="前一天">‹</button>
     <button type="button" id="dayTrigger" aria-label="打开日历选择日期">
@@ -763,7 +820,7 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
 <!-- 0: 今日 -->
 <article>
   <section class="wide" id="weekRail">
-    <div class="wk-head"><span id="wkMonthLabel">12月 · 左右滑查看前后日期</span><button type="button" class="wk-back" id="wkBackToday" hidden>回今天</button></div>
+    <div class="wk-head"><span id="wkMonthLabel">12月</span><button type="button" class="wk-back" id="wkBackToday" hidden>回今天</button></div>
     <div id="weekViewport"><div id="week"></div></div>
     <div id="weekCycLegend" class="week-cyc-legend"></div>
   </section>
@@ -773,7 +830,7 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
         <span class="chc-ico none" id="chcIco" aria-hidden="true"></span>
         <span class="chc-txt">
           <b id="chcTitle">经期记录与预测</b>
-          <small id="chcSub">记一次开始即可开启预测</small>
+          <small id="chcSub"></small>
         </span>
       </button>
       <button type="button" class="chc-act go" id="chcQuick">记开始</button>
@@ -816,10 +873,9 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
   <div id="balancePair" class="wide">
     <section class="summaryTile">
       <h2>能量收支</h2>
-      <small class="subtitle">运动 − 饮食</small>
       <b id="homeGap"></b>
       <div id="homeGapParts"></div>
-      <small><span id="conversion">按 300 千卡/份<br></span>仅含记录，不含静息消耗</small>
+      <small id="conversion" hidden></small>
     </section>
     <section class="summaryTile">
       <h2>体重趋势</h2>
@@ -841,7 +897,6 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
       <select required aria-label="打卡任务类型"><option value="">是否为运动？</option><option value="habit">普通习惯</option><option value="exercise">运动</option></select>
       <button class="go">添加</button>
     </form>
-    <small>每项 +10 元气值 · 运动同步训练</small>
   </section>
 </article>
 
@@ -852,7 +907,6 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
     <h2>自由训练</h2>
     <div id="clock">00:00:00</div>
     <div class="chips"><button id="start" class="go">开始</button><button id="reset">重置</button><button id="fillTime">填入时长</button></div>
-    <small>保持页面打开 · 暂停后可调整</small>
   </section>
   <section>
     <h2>记录运动</h2>
@@ -873,7 +927,6 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
     <div class="row"><h2>选择课程</h2><button class="action" onclick="go(1)">← 返回运动</button></div>
     <div class="chips"><input id="courseFilter" placeholder="搜索或输入新运动名称" maxlength="40" style="flex:1"><select id="intensity"><option>低强度</option><option>中强度</option><option>高强度</option></select></div>
     <div class="chips"><button id="addCourse" class="go">添加运动</button><label style="display:inline-flex;align-items:center;gap:6px;font-size:15px"><input type="checkbox" id="onlyFav" style="width:18px;height:18px;min-height:18px">仅看收藏</label></div>
-    <small>点运动名称打开教学，收藏后直达对应视频。</small>
     <div id="courses"></div>
   </section>
   <section class="wide">
@@ -899,12 +952,10 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
       <input id="cal" type="number" min="0" max="1000" step="0.1" placeholder="千卡/100克" required>
       <button class="go" id="addFood">添加</button>
     </form>
-    <small>按 100 克估算</small>
   </section>
   <section>
     <div class="row"><h2>一键常吃套餐</h2><div style="display:flex;gap:4px;align-items:center"><button type="button" class="action" id="restoreCombos" hidden>恢复默认</button><button type="button" class="action" id="saveCombo">+ 存今日餐</button></div></div>
     <div id="mealCombos" class="combo-grid"></div>
-    <small>点卡片一键添加 · 点右上角 ✎ 改名或删除</small>
   </section>
   <section>
     <div class="row"><h2>常吃与自定义</h2><button id="copyMeal" class="action">复制昨天饮食</button></div>
@@ -926,12 +977,11 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
       <input type="number" step="0.1" min="0.1" max="999999" required placeholder="数值">
       <button class="go">记录</button>
     </form>
-    <small>饮水按次累计，其余取当天最后一次记录。</small>
   </section>
   <section id="periodCard" class="wide">
     <div class="row"><h2>经期管理与智能预测</h2><button type="button" class="action" id="openCalFromPeriod">查看月历</button></div>
     <div class="period-hero">
-      <div><b id="periodHeadline">尚未记录经期</b><small id="periodSub">点下方按钮记录一次经期开始，即可开启智能预测提醒</small></div>
+      <div><b id="periodHeadline">尚未记录经期</b><small id="periodSub"></small></div>
       <span id="periodBadge" style="padding:5px 10px;border-radius:99px;background:var(--roseWash);color:var(--accentInk);font-size:13.5px;font-weight:600;white-space:nowrap">待开启</span>
     </div>
     <div class="chips">
@@ -940,11 +990,11 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
     </div>
     <div class="period-meta" id="periodMeta"></div>
     <div>
-      <small style="display:block;margin-bottom:6px">当日状态标签（点击即保存）</small>
+      <small style="display:block;margin-bottom:6px">当日状态</small>
       <div class="symptom-chips" id="symptomChips"></div>
     </div>
     <details>
-      <summary style="font-size:13.5px;color:var(--sub);cursor:pointer;padding:4px 0">周期与提醒设置（记录 ≥2 次后算法自动校准）</summary>
+      <summary style="font-size:13.5px;color:var(--sub);cursor:pointer;padding:4px 0">周期与提醒设置</summary>
       <div style="display:grid;gap:8px;margin-top:8px">
         <div class="stepper-row"><span>默认周期长度</span><div class="stepper"><button type="button" id="cycMinus">−</button><span id="cycLenVal">28 天</span><button type="button" id="cycPlus">＋</button></div></div>
         <div class="stepper-row"><span>默认经期时长</span><div class="stepper"><button type="button" id="perMinus">−</button><span id="perLenVal">5 天</span><button type="button" id="perPlus">＋</button></div></div>
@@ -962,9 +1012,22 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
 
 <!-- 5: 趋势 -->
 <article>
-  <section class="wide">
-    <div class="row"><h2 id="heatmapTitle">打卡与经期月历</h2><button type="button" class="action" id="trendOpenPeriod">管理经期 →</button></div>
-    <div id="monthHeatmap"></div>
+  <section class="wide" id="trendCalCard">
+    <div class="trend-cal-head">
+      <div class="trend-cal-nav">
+        <button type="button" id="trendCalPrev" aria-label="上个月">‹</button>
+        <h2 id="heatmapTitle" style="font-size:16.5px">打卡与经期月历</h2>
+        <button type="button" id="trendCalNext" aria-label="下个月">›</button>
+      </div>
+      <button type="button" class="action" id="trendOpenPeriod">管理经期 →</button>
+    </div>
+    <div class="cal-viewport" id="trendCalViewport">
+      <div class="cal-track" id="trendCalTrack">
+        <div class="cal-pane"><div class="cal-grid" id="trendCalGridPrev"></div></div>
+        <div class="cal-pane"><div id="monthHeatmap"></div></div>
+        <div class="cal-pane"><div class="cal-grid" id="trendCalGridNext"></div></div>
+      </div>
+    </div>
     <div class="cycle-legend">
       <span><i class="cyc-sw rec"></i>经期</span>
       <span><i class="cyc-sw pred"></i>预测经期</span>
@@ -983,7 +1046,7 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
     </div>
     <div class="num" id="mass"></div>
     <canvas id="chart" width="960" height="350"></canvas>
-    <small>━ 本期　┄ 对照　断点为缺失</small>
+    <small>━ 本期　┄ 对照</small>
   </section>
   <section class="wide"><h2>周报与月报</h2><div id="reports"></div></section>
 </article>
@@ -995,7 +1058,6 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
     <p id="courseNote" hidden></p>
     <div class="chips"><button id="home">主页</button><input id="address" placeholder="网址或 B 站关键词" style="flex:1"><button class="go" id="visit">访问</button><button id="outside">新标签打开</button><button id="star">收藏</button></div>
     <div id="links" class="chips"></div>
-    <small>网页拒绝内嵌或要登录时，请点「新标签打开」。</small>
     <iframe title="网站预览" id="webView" sandbox="allow-forms allow-scripts allow-same-origin allow-presentation" referrerpolicy="no-referrer" allowfullscreen></iframe>
   </section>
 </article>
@@ -1050,17 +1112,17 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
   </section>
   <section class="wide" id="mineList" aria-label="个人档案与工具">
     <button type="button" class="mine-row" id="tileBody" onclick="openPeriodPage()">
-      <span class="mr-label">身体与经期<small>围度、症状与周期提醒</small></span>
+      <span class="mr-label">身体与经期</span>
       <span class="mr-badge" id="badgeBody">去记录</span>
       <span class="mr-chev">›</span>
     </button>
     <button type="button" class="mine-row" id="tileAward" onclick="go(7)">
-      <span class="mr-label">成就与挑战<small>点亮徽章与个人小目标</small></span>
+      <span class="mr-label">成就与挑战</span>
       <span class="mr-badge" id="badgeAward">0/4</span>
       <span class="mr-chev">›</span>
     </button>
     <button type="button" class="mine-row" id="tileCourse" onclick="go(2)">
-      <span class="mr-label">课程与视频库<small>收藏喜欢的跟练视频</small></span>
+      <span class="mr-label">课程与视频库</span>
       <span class="mr-badge" id="badgeCourse">0 个</span>
       <span class="mr-chev">›</span>
     </button>
@@ -1074,13 +1136,12 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
   <section class="wide">
     <h2>数据备份与离线</h2>
     <div id="dataStats"></div>
-    <p id="storage">记录保存在当前浏览器，清理前请导出。JSON 备份包含偏好、套餐和陪餐记录。</p>
-    <p id="offlineStatus">离线模式：正在检查本地缓存…</p>
+    <p id="storage" hidden></p>
+    <p id="offlineStatus">离线缓存 · 检查中</p>
     <div class="chips">
       <button id="backup" class="go" style="flex:1">导出 JSON 备份</button>
       <button id="checkUpdate">检查更新</button>
     </div>
-    <p style="margin-top:8px">支持导入 iPhone 轻燃 journal.json（合并去重），或网页版备份（替换）。</p>
     <input id="restore" type="file" accept=".json" hidden><button type="button" id="restoreBtn" style="width:100%;margin-top:8px">导入 JSON 备份</button>
   </section>
 </article>
@@ -1100,7 +1161,6 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
 </dialog>
 <dialog id="videoDialog">
   <h2>收藏到「<span id="videoName"></span>」</h2>
-  <p style="margin:6px 0">在 B 站视频页点分享 → 复制链接，粘贴到这里。再次点运动名就能直接打开。</p>
   <form id="videoForm"><input style="width:100%" required id="videoInput" placeholder="粘贴视频网址或整段分享文案"><p id="badURL" role="alert"></p><div class="chips"><button type="button" onclick="$('videoDialog').close()">取消</button><button class="go" style="flex:1">保存视频</button></div></form>
 </dialog>
 <dialog id="confirmDialog">
@@ -1109,11 +1169,13 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
   <div class="chips"><button type="button" id="confirmCancel" style="flex:1">取消</button><button type="button" id="confirmOk" class="go" style="flex:1">确定</button></div>
 </dialog>
 <dialog id="drawer">
-  <div class="row"><b>个性设置<small>右滑退出</small></b><button onclick="$('drawer').close()">完成 ×</button></div>
+  <div class="row"><b>个性设置</b><button onclick="$('drawer').close()">完成 ×</button></div>
   <h2>外观模式</h2>
   <div id="nightSwitch" class="segment" style="--cols:3;--pos:0"></div>
   <h2>主题颜色<span id="themeName">淡粉樱花</span></h2>
   <div id="themes"></div>
+  <h2>字体风格<span id="fontName">悠哉手写</span></h2>
+  <div id="fontPicker"></div>
   <h2>首页样式</h2>
   <div id="studio"></div>
   <h2>个人目标</h2>
@@ -1125,7 +1187,6 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
   <button id="setHome" class="go" style="width:100%">保存浏览器设置</button>
   <p style="margin-top:12px"><a href="https://passport.bilibili.com/" target="_blank" rel="noopener">去 B 站登录 / 找回密码 ↗</a></p>
   <p><a href="https://account.bilibili.com/" target="_blank" rel="noopener">B 站账号中心 · 修改密码 ↗</a></p>
-  <p style="margin-top:8px"><small>轻燃不读取或保存第三方密码。</small></p>
   <button style="width:100%;margin-top:14px" onclick="$('drawer').close();go(9)">本机数据与备份</button>
 </dialog>
 <dialog id="calendarDialog">
@@ -1135,8 +1196,13 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
     <b id="calTitle">2026年12月</b>
     <button type="button" class="cal-nav" id="calNext" aria-label="下个月">›</button>
   </div>
-  <div class="cal-grid" id="calGrid"></div>
-  <div class="cal-hint">左右滑动切换月份</div>
+  <div class="cal-viewport" id="calViewport">
+    <div class="cal-track" id="calTrack">
+      <div class="cal-pane"><div class="cal-grid" id="calGridPrev"></div></div>
+      <div class="cal-pane"><div class="cal-grid" id="calGrid"></div></div>
+      <div class="cal-pane"><div class="cal-grid" id="calGridNext"></div></div>
+    </div>
+  </div>
   <div class="cycle-legend" style="margin:10px 0 12px">
     <span><i class="cyc-sw rec"></i>经期</span>
     <span><i class="cyc-sw pred"></i>预测经期</span>
@@ -1155,13 +1221,17 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
   <div id="selectOptions"></div>
 </dialog>
 <dialog id="comboDialog">
-  <h2 id="comboDialogTitle">编辑套餐</h2>
-  <p id="comboDialogMeta" style="margin:6px 0 10px"></p>
-  <form id="comboForm" style="display:grid;gap:10px;margin-top:4px">
+  <div class="row"><h2 id="comboDialogTitle">编辑套餐</h2><button type="button" class="action" onclick="$('comboDialog').close()">关闭</button></div>
+  <p id="comboDialogMeta" style="margin:4px 0 8px"></p>
+  <form id="comboForm" style="display:grid;gap:9px;margin-top:2px">
     <input id="comboNameInput" maxlength="20" placeholder="输入套餐名称" required style="width:100%">
-    <div class="chips" style="margin:0">
+    <div class="combo-meal-seg" id="comboMealSeg"></div>
+    <small style="margin:2px 0 -4px">菜名 / 克 / 千卡</small>
+    <div id="comboItemsList"></div>
+    <button type="button" id="comboAddItem">+ 添加一道菜</button>
+    <div class="chips" style="margin:2px 0 0">
       <button type="button" onclick="$('comboDialog').close()" style="flex:1">取消</button>
-      <button type="submit" class="go" style="flex:1" id="comboSaveBtn">保存名称</button>
+      <button type="submit" class="go" style="flex:1" id="comboSaveBtn">保存套餐</button>
     </div>
     <button type="button" class="danger" id="comboDeleteBtn" style="width:100%">删除这个套餐</button>
   </form>
@@ -1169,12 +1239,13 @@ body[data-night="true"] #periodCard{background:linear-gradient(140deg,rgba(78,36
 <div role="status" id="toast"></div>
 
 <script>
-const APP_VERSION='v6',key='lightfit.win.v1',gardenKey='lightfit.garden.view.v1',fedKey='lightfit.pet.fed.v1';
+const APP_VERSION='v7',key='lightfit.win.v1',gardenKey='lightfit.garden.view.v1',fedKey='lightfit.pet.fed.v1';
 const $=id=>document.getElementById(id),date=()=>$('day').value,iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const testingFit=new URLSearchParams(location.search).get('sandbox')==='rings',fitStore=()=>testingFit?sessionStorage:localStorage;
 let db={tasks:['动感单车','跳绳','拉伸放松','23点前早睡'],days:{}},tm,canSave=true,currentPage=0,bannerDismissed=false;
 let weekCenter=iso(new Date()),weekSwipedAt=0,careDismissedDay='';
-if(testingFit){document.querySelector('header b').innerHTML='轻燃 <i>Fit</i><small>测试</small>';$('storage').textContent='仅此标签页临时保存'}
+let trendCalYear=new Date().getFullYear(),trendCalMonth=new Date().getMonth(),trendCalSwipedAt=0;
+if(testingFit){document.querySelector('header b').innerHTML='轻燃 <i>Fit</i><small>测试</small>';$('storage').hidden=false;$('storage').textContent='仅此标签页临时保存'}
 try{db=JSON.parse(fitStore().getItem(key))||db}catch{canSave=false}
 function migrateHabits(book){if(book.habitRevision===1)return;book.tasks=book.tasks.filter(t=>t!=='哑铃训练'&&t!=='23点前早睡');book.tasks.push('23点前早睡');book.habitRevision=1}
 migrateHabits(db);
@@ -1304,37 +1375,93 @@ function ensureCombos(){
   if(!Array.isArray(db.combos))db.combos=[];
   return db.combos;
 }
-let editingComboIdx=-1,pendingNewCombo=null;
+let editingComboIdx=-1,pendingNewCombo=null,comboDraftMeal='早餐',comboDraftItems=[];
+const COMBO_MEALS=['早餐','午餐','晚餐','加餐'];
+function calcComboTotal(items){return items.reduce((a,it)=>a+Math.round((Number(it[1])||0)*(Number(it[2])||0)/100),0)}
+function updateComboMeta(){
+  const total=calcComboTotal(comboDraftItems);
+  $('comboDialogMeta').textContent=comboDraftMeal+' · 共 '+comboDraftItems.length+' 道菜 · 约 '+total+' 千卡';
+}
+function renderComboMealSeg(){
+  const host=$('comboMealSeg');host.replaceChildren();
+  COMBO_MEALS.forEach(m=>{
+    const b=button(m,()=>{comboDraftMeal=m;renderComboMealSeg();updateComboMeta();buzz(5)});
+    b.type='button';b.setAttribute('aria-pressed',String(comboDraftMeal===m));
+    host.append(b);
+  });
+}
+function renderComboDraftItems(){
+  const host=$('comboItemsList');host.replaceChildren();
+  if(!comboDraftItems.length){
+    const emp=document.createElement('small');emp.textContent='还没有菜品，点下面「+ 添加一道菜」吧～';
+    host.append(emp);updateComboMeta();return;
+  }
+  comboDraftItems.forEach((it,idx)=>{
+    const row=document.createElement('div');row.className='combo-item-row';
+    const nameIn=document.createElement('input');
+    nameIn.placeholder='菜名';nameIn.maxLength=28;nameIn.value=it[0]||'';nameIn.setAttribute('list','foods');
+    const gIn=document.createElement('input');
+    gIn.type='number';gIn.min='1';gIn.max='9999';gIn.placeholder='克';gIn.value=it[1]??100;gIn.inputMode='decimal';
+    const cIn=document.createElement('input');
+    cIn.type='number';cIn.min='0';cIn.max='1000';cIn.step='0.1';cIn.placeholder='千卡/100g';cIn.value=it[2]??0;cIn.inputMode='decimal';
+    const del=document.createElement('button');
+    del.type='button';del.className='combo-del-item';del.textContent='×';del.setAttribute('aria-label','删除菜品');
+    const sub=document.createElement('div');sub.className='ci-sub';
+    const syncSub=()=>{
+      const kcal=Math.round((Number(gIn.value)||0)*(Number(cIn.value)||0)/100);
+      sub.textContent=(nameIn.value.trim()||'未命名')+' · '+Math.round(Number(gIn.value)||0)+' 克 · 约 '+kcal+' 千卡';
+      updateComboMeta();
+    };
+    nameIn.oninput=()=>{
+      it[0]=nameIn.value;
+      if(Object.hasOwn(foods,nameIn.value.trim())){it[2]=foods[nameIn.value.trim()];cIn.value=it[2]}
+      syncSub();
+    };
+    gIn.oninput=()=>{it[1]=Number(gIn.value)||0;syncSub()};
+    cIn.oninput=()=>{it[2]=Number(cIn.value)||0;syncSub()};
+    del.onclick=()=>{comboDraftItems.splice(idx,1);renderComboDraftItems();buzz(6)};
+    row.append(nameIn,gIn,cIn,del,sub);
+    syncSub();host.append(row);
+  });
+}
+$('comboAddItem').onclick=()=>{
+  comboDraftItems.push(['',100,100]);
+  renderComboDraftItems();buzz(6);
+  const inputs=$('comboItemsList').querySelectorAll('input');
+  if(inputs.length>=3)inputs[inputs.length-3].focus();
+};
 function openComboEditor(idx,newCombo=null){
   editingComboIdx=idx;pendingNewCombo=newCombo;
   const co=newCombo||ensureCombos()[idx];
   if(!co)return;
-  const total=co.items.reduce((a,it)=>a+Math.round(it[1]*it[2]/100),0);
+  comboDraftMeal=COMBO_MEALS.includes(co.meal)?co.meal:'加餐';
+  comboDraftItems=co.items.map(it=>[String(it[0]||''),Number(it[1])||0,Number(it[2])||0]);
   $('comboDialogTitle').textContent=newCombo?'保存为常吃套餐':'编辑套餐';
-  $('comboDialogMeta').textContent=co.desc+' · '+total+' 千卡';
   $('comboNameInput').value=co.name;
-  $('comboSaveBtn').textContent=newCombo?'保存套餐':'保存名称';
+  $('comboSaveBtn').textContent=newCombo?'保存套餐':'保存修改';
   $('comboDeleteBtn').hidden=!!newCombo;
+  renderComboMealSeg();renderComboDraftItems();
   $('comboDialog').showModal();
-  setTimeout(()=>{const inp=$('comboNameInput');inp.focus();inp.select()},60);
 }
 $('comboForm').onsubmit=e=>{
   e.preventDefault();
   const name=$('comboNameInput').value.trim();
   if(!name)return notify('请输入套餐名称');
+  const cleanItems=comboDraftItems.map(it=>[String(it[0]||'').trim(),Number(it[1])||0,Number(it[2])||0]).filter(it=>it[0]&&it[1]>0&&it[2]>=0);
+  if(!cleanItems.length)return notify('请至少保留一道有效的菜品（填写菜名和克数）');
+  const desc=cleanItems.slice(0,3).map(it=>it[0]).join('+');
+  const total=calcComboTotal(cleanItems);
   const list=ensureCombos();
   if(pendingNewCombo){
-    pendingNewCombo.name=name;
-    list.push(pendingNewCombo);
-    const total=pendingNewCombo.items.reduce((a,it)=>a+Math.round(it[1]*it[2]/100),0);
+    list.push({name,meal:comboDraftMeal,desc,items:cleanItems});
     pendingNewCombo=null;editingComboIdx=-1;
     $('comboDialog').close();buzz(10);
     save('已存为「'+name+'」（'+total+' 千卡）');
   }else if(editingComboIdx>=0&&list[editingComboIdx]){
-    list[editingComboIdx].name=name;
+    list[editingComboIdx]={name,meal:comboDraftMeal,desc,items:cleanItems};
     editingComboIdx=-1;
     $('comboDialog').close();buzz(10);
-    save('已改名为「'+name+'」');
+    save('已更新「'+name+'」（'+total+' 千卡）');
   }
 };
 $('comboDeleteBtn').onclick=async()=>{
@@ -1362,7 +1489,7 @@ function renderMealCombos(){
   if(!list.length){
     const empty=document.createElement('small');
     empty.style.cssText='grid-column:1/-1;padding:8px 2px';
-    empty.textContent='还没有常吃套餐，点右上角「+ 存今日餐」或「恢复默认」。';
+    empty.textContent='暂无常吃套餐';
     host.append(empty);return;
   }
   const pencil='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
@@ -1436,6 +1563,36 @@ nightMQ.addEventListener?.('change',()=>{if(cfg.mode==='auto')applyMode('auto')}
   const b=button(label,()=>{applyMode(m);save('已切换为'+label)});b.type='button';$('nightSwitch').append(b);
 });
 
+const fontList=[
+  {name:'悠哉手写',desc:'软萌',stack:'"LightFitCute",ui-rounded,"SF Pro Rounded","PingFang SC",sans-serif',sample:'轻燃 Fit'},
+  {name:'霞鹜漫黑',desc:'圆润',stack:'"LightFitMarker",ui-rounded,"SF Pro Rounded","PingFang SC",sans-serif',sample:'轻燃 Fit'},
+  {name:'快乐泡泡',desc:'俏皮',stack:'"LightFitKuaiLe",ui-rounded,"SF Pro Rounded","PingFang SC",sans-serif',sample:'轻燃 Fit'},
+  {name:'系统圆润',desc:'清爽',stack:'ui-rounded,"SF Pro Rounded","PingFang SC","Hiragino Sans GB",sans-serif',sample:'轻燃 Fit'}
+];
+function activeFontStack(){return (fontList[cfg.font??0]||fontList[0]).stack}
+function applyFont(idx){
+  const i=(Number.isInteger(idx)&&fontList[idx])?idx:0;
+  cfg.font=i;
+  document.documentElement.style.setProperty('--fontFit',fontList[i].stack);
+  if($('fontName'))$('fontName').textContent=fontList[i].name;
+  renderFontPicker();
+  if(!$('chart').closest('article').hidden)chart();
+  if(!$('art').closest('article').hidden)poster();
+}
+function renderFontPicker(){
+  const host=$('fontPicker');if(!host)return;
+  host.replaceChildren();
+  fontList.forEach((f,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='font-card';
+    b.setAttribute('aria-pressed',String((cfg.font??0)===i));
+    const sp=document.createElement('b');sp.textContent=f.sample;sp.style.fontFamily=f.stack;
+    const sm=document.createElement('small');sm.textContent=f.name+' · '+f.desc;
+    b.append(sp,sm);
+    b.onclick=()=>{applyFont(i);buzz(8);save('字体已切换为「'+f.name+'」')};
+    host.append(b);
+  });
+}
+
 function theme(i){
   cfg.theme=i;document.body.dataset.palette=i;
   ['--p','--soft','--bg'].forEach((k,j)=>document.documentElement.style.setProperty(k,themes[i][j+1]));
@@ -1447,6 +1604,7 @@ function theme(i){
     b.style.background='linear-gradient(135deg,'+s+' 18%,'+p+' 100%)';b.style.color='#fff';
     $('themes').append(b);
   });
+  applyFont(cfg.font??0);
   applyMode(cfg.mode||'light');
 }
 
@@ -1527,7 +1685,7 @@ $('videoForm').onsubmit=e=>{e.preventDefault();let u=videoURL($('videoInput').va
 function courseVisit(c,search=false){chosen=c;let u=!search&&c.url?c.url:'https://search.bilibili.com/all?keyword='+encodeURIComponent(c.n+' '+$('intensity').value+' 跟练');$('webView').removeAttribute('src');go(6);if(c.url&&!search&&!cfg.external){$('address').value=u;window.open(u,'_blank','noopener')}else browse(u)}
 function courses(){
   let level=$('intensity').value,box=$('courses'),q=$('courseFilter').value.trim().toLowerCase();box.replaceChildren();
-  $('courseNote').hidden=!chosen;$('courseNote').textContent=chosen?'当前运动 · '+chosen.n+'　点击收藏可绑定视频':'';
+  $('courseNote').hidden=!chosen;$('courseNote').textContent=chosen?'当前运动 · '+chosen.n:'';
   $('star').textContent=chosen?'★ 收藏到运动':'收藏';
   for(let c of db.library){
     let n=c.n;if(!n.toLowerCase().includes(q)||($('onlyFav').checked&&!c.url))continue;
@@ -1554,20 +1712,19 @@ function metric(d,k){let arr=db.days[d]?.items.filter(i=>i.k===(k==='运动分�
 function chart(){
   let k=$('metric').value,n=+$('period').value,c=$('chart').getContext('2d'),dates=Array.from({length:n},(_,i)=>shift(i+1-n)),a=dates.map(d=>metric(d,k)),b=dates.map(d=>{if(!$('compare').selectedIndex)return metric(shift(-n,d),k);let dt=new Date(d+'T12:00');dt.setFullYear(dt.getFullYear()-1);return iso(dt).slice(5)===d.slice(5)?metric(iso(dt),k):undefined}),vals=a.concat(b).filter(Number.isFinite);
   $('mass').textContent=a.at(-1)??'—';
-  let narrow=window.innerWidth<=540;c.canvas.width=narrow?720:960;c.canvas.height=350;c.scale(narrow?.75:1,1);c.font=(narrow?'32':'23')+'px "LightFitCute",ui-rounded,"SF Pro Rounded","PingFang SC",sans-serif';
+  let narrow=window.innerWidth<=540;c.canvas.width=narrow?720:960;c.canvas.height=350;c.scale(narrow?.75:1,1);c.font=(narrow?'32':'23')+'px '+activeFontStack();
   c.fillStyle=isNight()?'#c6b0c3':'#776977';setupTip(c.canvas,dates,a,b,k);c.lineCap='round';
   if(!vals.length){c.textAlign='center';return c.fillText('暂无记录，请先在相应页面录入',480,172)}
   let lo=Math.min(...vals)-1,hi=Math.max(...vals)+1,x=i=>110+800*i/(n-1);
   for(let j=0;j<=4;j++){c.fillText((hi-j*(hi-lo)/4).toFixed(1),0,32+65*j);c.save();c.fillStyle=isNight()?'rgba(255,220,240,.14)':'#ded8e6';c.fillRect(100,24+65*j,840,1);c.restore();let idx=Math.round(j*(n-1)/4);c.fillText(dates[idx].slice(5),x(idx)-38,330)}
   [b,a].forEach((s,j)=>{c.strokeStyle=c.fillStyle=j?themes[cfg.theme][1]:'#9a94bd';c.setLineDash(j?[]:[7,6]);c.lineWidth=4;let prev;s.forEach((v,i)=>{if(v==null){prev=null;return}let y=24+260*(hi-v)/(hi-lo);if(prev){let mid=(prev[0]+x(i))/2;c.beginPath();c.moveTo(...prev);c.bezierCurveTo(mid,prev[1],mid,y,x(i),y);c.stroke();if(j){c.save();let shade=c.createLinearGradient(0,20,0,288);shade.addColorStop(0,themes[cfg.theme][1]+'47');shade.addColorStop(1,themes[cfg.theme][1]+'04');c.lineTo(x(i),288);c.lineTo(prev[0],288);c.closePath();c.fillStyle=shade;c.fill();c.restore()}}c.beginPath();c.arc(x(i),y,j?6:4,0,Math.PI*2);c.fill();if(j){c.save();c.fillStyle='#fff';c.beginPath();c.arc(x(i),y,2,0,Math.PI*2);c.fill();c.restore()}prev=[x(i),y]})});
 }
-function renderMonthHeatmap(){
-  const host=$('monthHeatmap');host.replaceChildren();
-  const base=new Date(date()+'T12:00'),yr=base.getFullYear(),mo=base.getMonth();
-  $('heatmapTitle').textContent=yr+'年'+(mo+1)+'月 · 打卡与经期';
+function shiftYM(y,m,d){let ny=y,nm=m+d;while(nm<0){nm+=12;ny--}while(nm>11){nm-=12;ny++}return [ny,nm]}
+function isMonthMax(y,m){const t=new Date();return (y>t.getFullYear())||(y===t.getFullYear()&&m>=t.getMonth()+2)}
+function fillTrendMonthGrid(host,yr,mo,today,info){
+  host.replaceChildren();
   ['日','一','二','三','四','五','六'].forEach(w=>{const h=document.createElement('div');h.className='hm-head';h.textContent=w;host.append(h)});
-  const first=new Date(yr,mo,1).getDay(),totalDays=new Date(yr,mo+1,0).getDate(),today=iso(new Date());
-  const info=computeCycleInfo();
+  const first=new Date(yr,mo,1).getDay(),totalDays=new Date(yr,mo+1,0).getDate();
   for(let i=0;i<first;i++){const e=document.createElement('div');e.className='hm-cell empty';host.append(e)}
   let monthActive=0,monthMins=0;
   for(let day=1;day<=totalDays;day++){
@@ -1590,12 +1747,31 @@ function renderMonthHeatmap(){
     const tip=fmtMD(keyD)+(cLabel?' · '+cLabel:'')+(cnt?' · 打卡 '+cnt+' 项':'');
     cell.title=tip;cell.setAttribute('aria-label',tip);
     cell.onclick=()=>{
-      if(keyD<=today){$('day').value=keyD;render();toast(tip+(m?' · 运动 '+m+' 分':'')+'（已切换日期）')}
+      if(Date.now()-trendCalSwipedAt<260)return;
+      if(keyD<=today){$('day').value=keyD;weekCenter=keyD;render();toast(tip+(m?' · 运动 '+m+' 分':'')+'（已切换日期）')}
       else toast(tip);
       buzz(6);
     };
     host.append(cell);
   }
+  return {monthActive,monthMins};
+}
+function stepTrendMonth(delta){
+  if(delta>0&&isMonthMax(trendCalYear,trendCalMonth))return false;
+  [trendCalYear,trendCalMonth]=shiftYM(trendCalYear,trendCalMonth,delta);
+  renderMonthHeatmap();buzz(5);return true;
+}
+function renderMonthHeatmap(){
+  const today=iso(new Date()),info=computeCycleInfo();
+  $('heatmapTitle').textContent=trendCalYear+'年'+(trendCalMonth+1)+'月';
+  $('trendCalNext').disabled=isMonthMax(trendCalYear,trendCalMonth);
+  const [py,pm]=shiftYM(trendCalYear,trendCalMonth,-1);
+  const [ny,nm]=shiftYM(trendCalYear,trendCalMonth,1);
+  fillTrendMonthGrid($('trendCalGridPrev'),py,pm,today,info);
+  const {monthActive,monthMins}=fillTrendMonthGrid($('monthHeatmap'),trendCalYear,trendCalMonth,today,info);
+  fillTrendMonthGrid($('trendCalGridNext'),ny,nm,today,info);
+  const track=$('trendCalTrack');
+  track.style.transition='none';track.style.transform='translate3d(-100%,0,0)';
   $('streakStats').innerHTML=
     '<div class="streak-box"><b>'+streakCount()+'</b><small>连续打卡(天)</small></div>'+
     '<div class="streak-box"><b>'+monthActive+'</b><small>本月达标(天)</small></div>'+
@@ -1613,6 +1789,8 @@ function renderMonthHeatmap(){
       '<div class="streak-box teal"><b>'+(info.nextStart?info.nextStart.slice(5).replace('-','/'):'—')+'</b><small>预计下次经期</small></div>';
   }
 }
+$('trendCalPrev').onclick=()=>stepTrendMonth(-1);
+$('trendCalNext').onclick=()=>stepTrendMonth(1);
 
 /* ===== Main Render ===== */
 function latestWeight(){return Object.keys(db.days).filter(d=>d<=date()).sort().reverse().map(d=>last(d,kg)).find(Number.isFinite)}
@@ -1676,19 +1854,18 @@ function render(){
 function maxWeekCenter(){return shift(57,iso(new Date()))}
 function minWeekCenter(){return shift(-365,iso(new Date()))}
 function clampWeekCenter(d){const lo=minWeekCenter(),hi=maxWeekCenter();return d<lo?lo:d>hi?hi:d}
-function renderWeekStrip(animDir=0){
+function renderWeekStrip(){
   const host=$('week'),today=iso(new Date()),sel=date(),ci=computeCycleInfo();
-  host.style.transition='';host.style.transform='';
-  host.classList.remove('wk-slide-next','wk-slide-prev');
   host.replaceChildren();
-  const days=Array.from({length:7},(_,idx)=>shift(idx-3,weekCenter));
-  const m1=new Date(days[0]+'T12:00'),m2=new Date(days[6]+'T12:00');
+  const visible=Array.from({length:7},(_,idx)=>shift(idx-3,weekCenter));
+  const m1=new Date(visible[0]+'T12:00'),m2=new Date(visible[6]+'T12:00');
   const label=m1.getMonth()===m2.getMonth()?(m1.getFullYear()===new Date().getFullYear()?(m1.getMonth()+1)+'月':m1.getFullYear()+'年'+(m1.getMonth()+1)+'月'):(m1.getMonth()+1)+'月 – '+(m2.getMonth()+1)+'月';
-  $('wkMonthLabel').textContent=label+(weekCenter>today?' · 预览未来':' · 左右滑看前后');
+  $('wkMonthLabel').textContent=label;
   $('wkBackToday').hidden=(weekCenter===today&&sel===today);
-  days.forEach(d=>{
-    const isFuture=d>today,isToday=d===today,ck=cycleDayKind(d,ci),cLabel=cycleKindLabel(ck);
+  for(let off=-10;off<=10;off++){
+    const d=shift(off,weekCenter),isFuture=d>today,isToday=d===today,ck=cycleDayKind(d,ci),cLabel=cycleKindLabel(ck);
     const done=!!db.days[d]?.done?.length;
+    const slot=document.createElement('div');slot.className='wk-slot';
     const b=button('',()=>{
       if(Date.now()-weekSwipedAt<240)return;
       if(isFuture){
@@ -1710,9 +1887,10 @@ function renderWeekStrip(animDir=0){
       if(ck==='period'||ck==='ovulation')b.insertAdjacentHTML('beforeend','<i class="wk-pip" aria-hidden="true"></i>');
     }
     b.insertAdjacentHTML('beforeend',done?ico('flower'):'<i class="wk-empty"></i>');
-    host.append(b);
-  });
-  if(animDir&&!reduced()){void host.offsetWidth;host.classList.add(animDir>0?'wk-slide-next':'wk-slide-prev')}
+    slot.append(b);host.append(slot);
+  }
+  host.style.transition='none';
+  host.style.transform='translate3d(-100%,0,0)';
 }
 $('wkBackToday').onclick=()=>{dateToToday();buzz(8)};
 
@@ -1863,7 +2041,7 @@ function poster(){
   let c=$('art').getContext('2d'),g=c.createLinearGradient(0,0,900,1440),ix=$('stylePoster').selectedIndex;
   g.addColorStop(0,['#ffd6e6','#cbffdf','#ffcbac','#d8cafa','#272540'][ix]);g.addColorStop(1,['#fff8e9','#fff8dc','#fff1ef','#fff4ff','#571f49'][ix]);
   c.fillStyle=g;c.fillRect(0,0,1080,1440);
-  function txt(t,y,s){c.fillStyle=ix===4?'white':'#482239';c.font='bold '+s+'px "LightFitCute",ui-rounded,"SF Pro Rounded","PingFang SC",sans-serif';c.fillText(t,82,y,910)}
+  function txt(t,y,s){c.fillStyle=ix===4?'white':'#482239';c.font='bold '+s+'px '+activeFontStack();c.fillText(t,82,y,910)}
   txt('LIGHTFIT    /    '+date(),118,40);txt('今日份元气',300,115);
   ['#ff7097','#fbab67','#ac86ee'].forEach((color,i)=>{c.lineCap='round';c.lineWidth=42;c.strokeStyle=color;c.beginPath();c.arc(540,605,211-i*56,Math.PI*(.2+i*.21),Math.PI*(1.93+i*.21));c.stroke()});
   txt(minutes()+' 分钟',987,110);txt(sum('运动')+' 千卡   /   '+data().done.length+' 项打卡 · 连续 '+streakCount()+' 天',1090,46);
@@ -1876,7 +2054,7 @@ function drawPoster(){
   const bg=[['#ffcada','#fff2e9'],['#ffb490','#fff2cf'],['#a0eddc','#d3cfff'],['#efdcff','#fff2f5'],['#241943','#412b60']][i],ink=i===4?'#fff':'#472e45';
   const gradient=c.createLinearGradient(0,0,900,1350);gradient.addColorStop(0,bg[0]);gradient.addColorStop(1,bg[1]);
   c.save();c.fillStyle=gradient;c.fillRect(0,0,1080,1440);
-  function text(t,x,y,s,style='700',max=880){c.fillStyle=ink;c.font=style+' '+s+'px "LightFitCute",ui-rounded,"SF Pro Rounded","PingFang SC",sans-serif';c.fillText(t,x,y,max)}
+  function text(t,x,y,s,style='700',max=880){c.fillStyle=ink;c.font=style+' '+s+'px '+activeFontStack();c.fillText(t,x,y,max)}
   function circ(x,y,r,col){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()}
   c.strokeStyle=i===4?'#ff70cc':'#fffc';c.lineWidth=i===0?50:6;c.strokeRect(51,51,978,1338);
   if(i===0){c.fillStyle='white';c.fillRect(50,994,980,395)}
@@ -2171,6 +2349,7 @@ function syncUI(){
 }
 
 /* ===== Gestures: Settings Swipe-Right, WeekRail Day-Swipe, Subpage Back-Swipe ===== */
+function rubberBand(raw,limit=64,k=90){return Math.sign(raw)*limit*(1-Math.exp(-Math.abs(raw)/k))}
 function setupDrawerSwipe(){
   const drawer=$('drawer');let startX=0,startY=0,startT=0,prevX=0,prevT=0,vx=0,dx=0,mode=0,closing=false;
   const interactive='input:not([type=checkbox]):not([type=radio]):not([type=button]),textarea,select';
@@ -2178,93 +2357,222 @@ function setupDrawerSwipe(){
   drawer.addEventListener('close',()=>{clearStyle();mode=0;closing=false});
   drawer.addEventListener('click',e=>{if(e.target!==drawer||closing)return;const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer.close()});
   drawer.addEventListener('touchstart',e=>{if(closing||!drawer.open||e.touches.length!==1)return;if(e.target.closest?.(interactive)){mode=-1;return}const t=e.touches[0];startX=prevX=t.clientX;startY=t.clientY;startT=prevT=Date.now();vx=0;dx=0;mode=0},{passive:true});
-  drawer.addEventListener('touchmove',e=>{if(closing||mode===-1||!drawer.open||e.touches.length!==1)return;const t=e.touches[0],mx=t.clientX-startX,my=t.clientY-startY;if(mode===0){if(Math.hypot(mx,my)<10)return;if(mx>0&&mx>Math.abs(my)*1.15){mode=1;drawer.style.transition='none'}else{mode=-1;return}}if(mode===1){e.preventDefault();const now=Date.now(),dt=now-prevT;if(dt>0){vx=(t.clientX-prevX)/dt;if(dt>=16){prevX=t.clientX;prevT=now}}dx=Math.max(0,mx);const ratio=Math.min(1,dx/Math.max(1,drawer.offsetWidth));drawer.style.transform='translateX('+dx+'px)';drawer.style.opacity=String(1-ratio*0.25)}},{passive:false});
-  const endSwipe=e=>{if(closing||mode!==1){mode=0;return}const t=e.changedTouches?.[0];if(t)dx=Math.max(0,t.clientX-startX);const w=drawer.offsetWidth||360,totalV=dx/Math.max(1,Date.now()-startT),shouldClose=dx>Math.min(88,w*0.24)||(dx>36&&Math.max(vx,totalV)>0.4);mode=0;if(shouldClose){if(reduced()){clearStyle();drawer.close();return}closing=true;drawer.style.transition='transform .2s ease-out,opacity .2s ease-out';drawer.style.transform='translateX(100%)';drawer.style.opacity='0';setTimeout(()=>{clearStyle();closing=false;if(drawer.open)drawer.close()},200)}else{drawer.style.transition='transform .2s ease-out,opacity .2s ease-out';drawer.style.transform='translateX(0)';drawer.style.opacity='1';setTimeout(()=>{if(!closing)clearStyle()},210)}};
+  drawer.addEventListener('touchmove',e=>{if(closing||mode===-1||!drawer.open||e.touches.length!==1)return;const t=e.touches[0],mx=t.clientX-startX,my=t.clientY-startY;if(mode===0){if(Math.hypot(mx,my)<8)return;if(Math.abs(mx)>Math.abs(my)*1.12){mode=1;drawer.style.transition='none'}else{mode=-1;return}}if(mode===1){e.preventDefault();const now=Date.now(),dt=now-prevT;if(dt>0){vx=vx*0.35+((t.clientX-prevX)/dt)*0.65;if(dt>=12){prevX=t.clientX;prevT=now}}dx=mx;const tx=mx<0?rubberBand(mx,26,65):mx;const ratio=Math.min(1,Math.max(0,tx)/Math.max(1,drawer.offsetWidth));drawer.style.transform='translate3d('+tx.toFixed(1)+'px,0,0)';drawer.style.opacity=String(1-ratio*0.22)}},{passive:false});
+  const endSwipe=()=>{if(closing||mode!==1){mode=0;return}const w=drawer.offsetWidth||360,totalV=dx/Math.max(1,Date.now()-startT),shouldClose=dx>Math.min(82,w*0.22)||(dx>30&&Math.max(vx,totalV)>0.35);mode=0;if(shouldClose){if(reduced()){clearStyle();drawer.close();return}closing=true;drawer.style.transition='transform .24s cubic-bezier(.22,1,.36,1),opacity .22s ease-out';drawer.style.transform='translate3d(100%,0,0)';drawer.style.opacity='0';setTimeout(()=>{clearStyle();closing=false;if(drawer.open)drawer.close()},245)}else{drawer.style.transition='transform .3s cubic-bezier(.22,1,.36,1),opacity .24s ease-out';drawer.style.transform='translate3d(0,0,0)';drawer.style.opacity='1';setTimeout(()=>{if(!closing)clearStyle()},310)}};
   drawer.addEventListener('touchend',endSwipe,{passive:true});
-  drawer.addEventListener('touchcancel',()=>{if(mode===1){mode=0;clearStyle()}else mode=0},{passive:true});
+  drawer.addEventListener('touchcancel',()=>{if(mode===1){mode=0;drawer.style.transition='transform .26s cubic-bezier(.22,1,.36,1)';drawer.style.transform='translate3d(0,0,0)';setTimeout(clearStyle,270)}else mode=0},{passive:true});
 }
-function setupWeekSwipe(){
-  const rail=$('weekViewport'),strip=$('week');
-  let sx=0,sy=0,st=0,prevX=0,prevT=0,vx=0,dx=0,mode=0;
-  const damp=(raw,max=54)=>Math.sign(raw)*max*(1-Math.exp(-Math.abs(raw)/75));
-  const springTo=(fromX,ms=280)=>{
-    strip.style.transition='none';
-    strip.style.transform='translateX('+fromX.toFixed(1)+'px)';
-    if(reduced()){strip.style.transform='';strip.style.transition='';return}
-    requestAnimationFrame(()=>{
-      strip.style.transition='transform '+ms+'ms cubic-bezier(.22,1,.36,1)';
-      strip.style.transform='translateX(0px)';
-      setTimeout(()=>{if(mode===0){strip.style.transition='';strip.style.transform=''}},ms+20);
-    });
+function attachMonthTrackSwipe({viewport,track,isNextDisabled,onCommit,onSwiped}){
+  let sx=0,sy=0,st=0,prevX=0,prevT=0,vx=0,dx=0,mode=0,busy=false;
+  const setPct=(px,ms=0)=>{
+    const w=Math.max(1,viewport.offsetWidth);
+    track.style.transition=ms?'transform '+ms+'ms cubic-bezier(.22,1,.36,1)':'none';
+    track.style.transform='translate3d('+(-w+px).toFixed(1)+'px,0,0)';
   };
-  rail.addEventListener('touchstart',e=>{
-    if(e.touches.length!==1){mode=0;return}
+  viewport.addEventListener('touchstart',e=>{
+    if(busy||e.touches.length!==1||e.target.closest?.('.cal-nav,.trend-cal-nav')){mode=0;return}
     const t=e.touches[0];sx=prevX=t.clientX;sy=t.clientY;st=prevT=Date.now();vx=0;dx=0;mode=1;
-    strip.classList.remove('wk-slide-next','wk-slide-prev');
-    strip.style.transition='none';
+    track.style.transition='none';
   },{passive:true});
-  rail.addEventListener('touchmove',e=>{
-    if(!mode)return;
-    if(e.touches.length>1){mode=0;springTo(dx*0.5,240);return}
+  viewport.addEventListener('touchmove',e=>{
+    if(!mode||busy)return;
+    if(e.touches.length>1){mode=0;setPct(0,260);return}
     const t=e.touches[0],rawDx=t.clientX-sx,rawDy=t.clientY-sy;
     if(mode===1){
       if(Math.abs(rawDy)>10&&Math.abs(rawDy)>Math.abs(rawDx)){mode=0;return}
-      if(Math.abs(rawDx)>7&&Math.abs(rawDx)>Math.abs(rawDy)*1.12)mode=2;
+      if(Math.abs(rawDx)>6&&Math.abs(rawDx)>Math.abs(rawDy)*1.1)mode=2;
     }
     if(mode===2){
       e.preventDefault();
       const now=Date.now(),dt=now-prevT;
-      if(dt>0){vx=(t.clientX-prevX)/dt;if(dt>=16){prevX=t.clientX;prevT=now}}
+      if(dt>0){vx=vx*0.35+((t.clientX-prevX)/dt)*0.65;if(dt>=12){prevX=t.clientX;prevT=now}}
       dx=rawDx;
-      const atMaxFuture=weekCenter>=maxWeekCenter()&&rawDx<0;
-      const atMinPast=weekCenter<=minWeekCenter()&&rawDx>0;
-      const tx=(atMaxFuture||atMinPast)?damp(rawDx,40):rawDx*0.84;
-      strip.style.transform='translateX('+tx.toFixed(1)+'px)';
+      const blocked=dx<0&&isNextDisabled();
+      setPct(blocked?rubberBand(dx,58,85):dx,0);
+    }
+  },{passive:false});
+  const end=()=>{
+    if(mode!==2){mode=0;return}
+    mode=0;onSwiped();
+    const w=Math.max(240,viewport.offsetWidth);
+    const totalV=dx/Math.max(1,Date.now()-st);
+    const effV=Math.abs(vx)>Math.abs(totalV)?vx:totalV;
+    let delta=0;
+    if(dx<-w*0.22||(effV<-0.32&&dx<-18))delta=1;
+    else if(dx>w*0.22||(effV>0.32&&dx>18))delta=-1;
+    if(delta>0&&isNextDisabled())delta=0;
+    if(delta!==0){
+      busy=true;
+      setPct(delta>0?-w:w,270);
+      setTimeout(()=>{onCommit(delta);busy=false},280);
+    }else{
+      setPct(0,290);
+    }
+  };
+  viewport.addEventListener('touchend',end,{passive:true});
+  viewport.addEventListener('touchcancel',()=>{if(mode===2){mode=0;setPct(0,260)}else mode=0},{passive:true});
+}
+function setupWeekSwipe(){
+  const rail=$('weekViewport'),strip=$('week');
+  let sx=0,sy=0,st=0,prevX=0,prevT=0,vx=0,offset=0,mode=0,raf=0;
+  const stopAnim=()=>{if(raf){cancelAnimationFrame(raf);raf=0}};
+  const cellW=()=>Math.max(40,(rail.offsetWidth||340)/7);
+  const baseX=()=>-cellW()*7;
+  const apply=(off,ms=0)=>{
+    strip.style.transition=ms?'transform '+ms+'ms cubic-bezier(.22,1,.36,1)':'none';
+    strip.style.transform='translate3d('+(baseX()+off).toFixed(1)+'px,0,0)';
+  };
+  const commitOffset=(off)=>{
+    const cw=cellW();
+    const rawDelta=Math.round(-off/cw);
+    if(!rawDelta){apply(0,260);return}
+    const clamped=Math.max(-7,Math.min(7,rawDelta));
+    const next=clampWeekCenter(shift(clamped,weekCenter));
+    if(next!==weekCenter){
+      weekCenter=next;
+      renderWeekStrip();
+      buzz(4);
+    }else{
+      apply(0,260);
+    }
+  };
+  const runInertia=(initOff,initV)=>{
+    stopAnim();
+    let pos=initOff,vel=initV,lastT=performance.now();
+    const cw=cellW();
+    const minOff=-cw*6.6,maxOff=cw*6.6;
+    const step=(now)=>{
+      const dt=Math.min(32,now-lastT);lastT=now;
+      vel*=Math.pow(0.915,dt/16.67);
+      pos+=vel*dt;
+      const atFut=weekCenter>=maxWeekCenter()&&pos<0;
+      const atPast=weekCenter<=minWeekCenter()&&pos>0;
+      if(atFut||atPast){pos=rubberBand(pos,38,55);vel*=0.4}
+      if(pos<minOff){pos=minOff;vel=0}
+      if(pos>maxOff){pos=maxOff;vel=0}
+      apply(pos,0);
+      if(Math.abs(vel)<0.045||atFut||atPast){
+        raf=0;
+        const targetDays=(atFut||atPast)?0:Math.max(-7,Math.min(7,Math.round(-pos/cw)));
+        const snapOff=-targetDays*cw;
+        apply(snapOff,220);
+        setTimeout(()=>{if(!raf&&mode===0)commitOffset(snapOff)},225);
+        return;
+      }
+      raf=requestAnimationFrame(step);
+    };
+    raf=requestAnimationFrame(step);
+  };
+  rail.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1){mode=0;return}
+    stopAnim();
+    const t=e.touches[0];sx=prevX=t.clientX;sy=t.clientY;st=prevT=Date.now();vx=0;offset=0;mode=1;
+    strip.style.transition='none';
+  },{passive:true});
+  rail.addEventListener('touchmove',e=>{
+    if(!mode)return;
+    if(e.touches.length>1){mode=0;apply(0,240);return}
+    const t=e.touches[0],rawDx=t.clientX-sx,rawDy=t.clientY-sy;
+    if(mode===1){
+      if(Math.abs(rawDy)>10&&Math.abs(rawDy)>Math.abs(rawDx)){mode=0;return}
+      if(Math.abs(rawDx)>6&&Math.abs(rawDx)>Math.abs(rawDy)*1.08)mode=2;
+    }
+    if(mode===2){
+      e.preventDefault();
+      const now=Date.now(),dt=now-prevT;
+      if(dt>0){vx=vx*0.35+((t.clientX-prevX)/dt)*0.65;if(dt>=12){prevX=t.clientX;prevT=now}}
+      const cw=cellW(),maxDrag=cw*6.5;
+      const atFut=weekCenter>=maxWeekCenter()&&rawDx<0;
+      const atPast=weekCenter<=minWeekCenter()&&rawDx>0;
+      if(atFut||atPast)offset=rubberBand(rawDx,40,70);
+      else if(Math.abs(rawDx)>maxDrag)offset=Math.sign(rawDx)*(maxDrag+rubberBand(Math.abs(rawDx)-maxDrag,32,60));
+      else offset=rawDx;
+      apply(offset,0);
     }
   },{passive:false});
   const end=()=>{
     if(mode!==2){mode=0;return}
     mode=0;weekSwipedAt=Date.now();
-    const cellW=Math.max(40,(strip.offsetWidth||340)/7);
-    const totalV=dx/Math.max(1,Date.now()-st);
+    if(reduced()){commitOffset(offset);return}
+    const totalV=offset/Math.max(1,Date.now()-st);
     const effV=Math.abs(vx)>Math.abs(totalV)?vx:totalV;
-    let deltaDays=0;
-    if(Math.abs(dx)>=cellW*0.42){
-      deltaDays=Math.max(-7,Math.min(7,Math.round(-dx/cellW)));
-      if(deltaDays===0)deltaDays=dx<0?1:-1;
-    }else if(Math.abs(effV)>0.36&&Math.abs(dx)>14){
-      deltaDays=effV<0?3:-3;
-    }
-    const next=clampWeekCenter(shift(deltaDays,weekCenter));
-    if(deltaDays!==0&&next!==weekCenter){
-      weekCenter=next;
-      renderWeekStrip(0);
-      springTo(dx<0?Math.min(58,cellW*1.15):Math.max(-58,-cellW*1.15),290);
-      buzz(5);
+    if(Math.abs(effV)>0.22){
+      runInertia(offset,Math.max(-1.6,Math.min(1.6,effV)));
     }else{
-      springTo(dx*0.5,240);
+      const cw=cellW(),targetDays=Math.max(-7,Math.min(7,Math.round(-offset/cw)));
+      const snapOff=-targetDays*cw;
+      apply(snapOff,230);
+      setTimeout(()=>{if(!raf&&mode===0)commitOffset(snapOff)},235);
     }
   };
   rail.addEventListener('touchend',end,{passive:true});
-  rail.addEventListener('touchcancel',()=>{if(mode===2){mode=0;springTo(dx*0.4,220)}else mode=0},{passive:true});
+  rail.addEventListener('touchcancel',()=>{if(mode===2){mode=0;apply(0,240)}else mode=0},{passive:true});
 }
 function setupExtraGestures(){
   setupWeekSwipe();
-  let sx=0,sy=0;
+  attachMonthTrackSwipe({
+    viewport:$('trendCalViewport'),
+    track:$('trendCalTrack'),
+    isNextDisabled:()=>isMonthMax(trendCalYear,trendCalMonth),
+    onCommit:delta=>stepTrendMonth(delta),
+    onSwiped:()=>{trendCalSwipedAt=Date.now()}
+  });
+  let sx=0,sy=0,dx=0,mode=0,art=null;
   const backMap={2:1,4:9,6:2,7:9,8:0};
-  document.querySelector('main').addEventListener('touchstart',e=>{if(e.target.closest?.('input,select,textarea,canvas,iframe,#weekRail'))sx=-1;else{sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
-  document.querySelector('main').addEventListener('touchend',e=>{if(sx<0||!(currentPage in backMap))return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(sx<36&&dx>72&&dx>Math.abs(dy)*1.8)go(backMap[currentPage])},{passive:true});
+  const main=document.querySelector('main');
+  const clearArt=()=>{if(art){art.style.transition='';art.style.transform='';art.style.opacity='';art=null}};
+  main.addEventListener('touchstart',e=>{
+    if(!(currentPage in backMap)||e.touches.length!==1||e.target.closest?.('input,select,textarea,canvas,iframe,#weekRail,#trendCalViewport')){mode=0;return}
+    const t=e.touches[0];if(t.clientX>=36){mode=0;return}
+    sx=t.clientX;sy=t.clientY;dx=0;mode=1;art=document.querySelectorAll('article')[currentPage];
+  },{passive:true});
+  main.addEventListener('touchmove',e=>{
+    if(!mode||!art)return;
+    const rawDx=e.touches[0].clientX-sx,rawDy=e.touches[0].clientY-sy;
+    if(mode===1){if(Math.abs(rawDy)>12){mode=0;clearArt();return}if(rawDx>8){mode=2;art.style.transition='none'}}
+    if(mode===2){e.preventDefault();dx=Math.max(0,rawDx);art.style.transform='translate3d('+dx.toFixed(1)+'px,0,0)';art.style.opacity=String(Math.max(0.55,1-dx/360))}
+  },{passive:false});
+  const endArt=()=>{
+    if(mode!==2||!art){mode=0;clearArt();return}
+    const target=art;mode=0;
+    if(dx>84){
+      target.style.transition='transform .2s cubic-bezier(.22,1,.36,1),opacity .18s ease-out';
+      target.style.transform='translate3d(100%,0,0)';target.style.opacity='0';
+      setTimeout(()=>{clearArt();go(backMap[currentPage])},195);
+    }else{
+      target.style.transition='transform .26s cubic-bezier(.22,1,.36,1),opacity .22s ease-out';
+      target.style.transform='translate3d(0,0,0)';target.style.opacity='1';
+      setTimeout(clearArt,270);
+    }
+  };
+  main.addEventListener('touchend',endArt,{passive:true});
+  main.addEventListener('touchcancel',endArt,{passive:true});
 }
 
-/* ===== Offline Service Worker + Manual Update Check ===== */
+/* ===== Offline Service Worker + Auto Update Prompt ===== */
 let swReg=null;
+function promptUpdate(worker){
+  const el=$('toast');el.replaceChildren();
+  const s=document.createElement('span');s.textContent='发现新版本 ✨';
+  const b=document.createElement('button');b.textContent='立即更新';
+  b.onclick=()=>{worker.postMessage('SKIP_WAITING');notify('正在更新…');setTimeout(()=>location.reload(),500)};
+  el.append(s,b);clearTimeout(tm);
+}
 function setupOffline(){
   const el=$('offlineStatus'),set=msg=>{if(el)el.textContent=msg};
-  if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol)){set('离线模式：需在 HTTPS 网页或主屏幕打开后启用 · '+APP_VERSION);return}
+  if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol)){set('离线缓存 · 不可用 · '+APP_VERSION);return}
   let ready=false;
-  const paint=()=>{if(ready)set('离线模式：已就绪（'+APP_VERSION+'）· 断网也可打开'+(navigator.onLine?'':'（离线运行中）'));else set(navigator.onLine?'离线模式：正在准备本地缓存…':'离线模式：请先联网完成首次缓存')};
+  const paint=()=>{if(ready)set('离线已就绪 · '+APP_VERSION+(navigator.onLine?'':'（离线中）'));else set(navigator.onLine?'离线缓存 · 准备中':'离线缓存 · 未就绪')};
   paint();addEventListener('online',()=>{paint();swReg?.update().catch(()=>{})});addEventListener('offline',paint);
-  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(r=>{swReg=r;return navigator.serviceWorker.ready}).then(()=>{ready=true;paint()}).catch(()=>{if(!ready)set('离线模式：缓存暂未完成，请联网后重试')});
+  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(r=>{
+    swReg=r;
+    if(r.waiting&&navigator.serviceWorker.controller)promptUpdate(r.waiting);
+    r.addEventListener('updatefound',()=>{
+      const nw=r.installing;
+      nw?.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)promptUpdate(nw)});
+    });
+    return navigator.serviceWorker.ready;
+  }).then(()=>{ready=true;paint()}).catch(()=>{if(!ready)set('离线缓存 · 未完成')});
   $('checkUpdate').onclick=async()=>{
     if(!navigator.onLine)return notify('当前离线，联网后再检查更新');
     try{
@@ -2386,7 +2694,7 @@ function renderHomeCycleCard(info){
   const inPeriod=info.phase==='period';
   if(info.phase==='none'){
     icoEl.className='chc-ico none';icoEl.innerHTML=calSvg;
-    title.textContent='经期记录与预测';sub.textContent='记一次开始即可开启预测';
+    title.textContent='经期记录';sub.textContent='';
     btn.textContent='记开始';bar.hidden=true;
   }else if(inPeriod){
     icoEl.className='chc-ico';icoEl.innerHTML=dropSvg;
@@ -2437,7 +2745,7 @@ function fmtMD(d){if(!d)return '—';const q=new Date(d+'T12:00');return (q.getM
 function renderPeriod(){
   const info=computeCycleInfo(),cfgC=getCycleCfg();
   const hl=$('periodHeadline'),sub=$('periodSub'),badge=$('periodBadge');
-  if(info.phase==='none'){hl.textContent='尚未记录经期';sub.textContent='点击下方按钮记录一次经期开始，即可开启智能预测提醒';badge.textContent='待开启'}
+  if(info.phase==='none'){hl.textContent='尚未记录经期';sub.textContent='';badge.textContent='待开启'}
   else if(info.phase==='period'){hl.textContent='经期第 '+info.periodDay+' 天';sub.textContent='预计下次开始：'+fmtMD(info.nextStart)+'（'+info.daysUntil+' 天后）';badge.textContent='经期中'}
   else if(info.phase==='soon'){hl.textContent=info.daysUntil===0?'预计今天经期来临':'预计 '+info.daysUntil+' 天后经期来临';sub.textContent='预计日期：'+fmtMD(info.nextStart)+' · 注意保暖与休息';badge.textContent='即将来临'}
   else if(info.phase==='late'){hl.textContent='预计已推迟 '+Math.abs(info.daysUntil)+' 天';sub.textContent='原预计：'+fmtMD(info.nextStart)+' · 放松心情，按自己节奏来';badge.textContent='已推迟'}
@@ -2499,27 +2807,20 @@ $('remPlus').onclick=()=>{const c=getCycleCfg();c.remindDays=Math.min(7,c.remind
 
 /* ===== Custom Liquid Glass Calendar Modal ===== */
 let calYear=2026,calMonth=11,calSwipedAt=0;
-function isCalNextDisabled(){const t=new Date();return (calYear>t.getFullYear())||(calYear===t.getFullYear()&&calMonth>=t.getMonth()+2)}
-function openCalendar(){const q=new Date(date()+'T12:00');calYear=q.getFullYear();calMonth=q.getMonth();renderCalendar(0);$('calendarDialog').showModal()}
+function isCalNextDisabled(){return isMonthMax(calYear,calMonth)}
+function openCalendar(){const q=new Date(date()+'T12:00');calYear=q.getFullYear();calMonth=q.getMonth();renderCalendar();$('calendarDialog').showModal()}
 function stepCalMonth(delta){
   if(delta>0&&isCalNextDisabled())return false;
-  calMonth+=delta;
-  if(calMonth<0){calMonth=11;calYear--}
-  else if(calMonth>11){calMonth=0;calYear++}
-  renderCalendar(delta);buzz(6);return true;
+  [calYear,calMonth]=shiftYM(calYear,calMonth,delta);
+  renderCalendar();buzz(6);return true;
 }
-function renderCalendar(animDir=0){
-  $('calTitle').textContent=calYear+'年'+(calMonth+1)+'月';
-  const grid=$('calGrid');
-  grid.style.transition='';grid.style.transform='';grid.style.opacity='';
-  grid.classList.remove('cal-slide-next','cal-slide-prev');
+function fillModalMonthGrid(grid,yr,mo,today,sel,info){
   grid.replaceChildren();
   ['日','一','二','三','四','五','六'].forEach(w=>{const h=document.createElement('div');h.className='cal-wd';h.textContent=w;grid.append(h)});
-  const first=new Date(calYear,calMonth,1).getDay(),total=new Date(calYear,calMonth+1,0).getDate();
-  const today=iso(new Date()),sel=date(),info=computeCycleInfo();
+  const first=new Date(yr,mo,1).getDay(),total=new Date(yr,mo+1,0).getDate();
   for(let i=0;i<first;i++){const e=document.createElement('div');e.className='cal-day empty';grid.append(e)}
   for(let d=1;d<=total;d++){
-    const keyD=calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const keyD=yr+'-'+String(mo+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
     const isFuture=keyD>today,ck=cycleDayKind(keyD,info),hasDone=!!db.days[keyD]?.done?.length;
     const b=button(String(d),()=>{if(isFuture||Date.now()-calSwipedAt<260)return;$('day').value=keyD;weekCenter=keyD;$('calendarDialog').close();render();buzz(8)});
     b.type='button';b.disabled=isFuture;
@@ -2534,48 +2835,27 @@ function renderCalendar(animDir=0){
     }
     grid.append(b);
   }
+}
+function renderCalendar(){
+  $('calTitle').textContent=calYear+'年'+(calMonth+1)+'月';
+  const today=iso(new Date()),sel=date(),info=computeCycleInfo();
+  const [py,pm]=shiftYM(calYear,calMonth,-1);
+  const [ny,nm]=shiftYM(calYear,calMonth,1);
+  fillModalMonthGrid($('calGridPrev'),py,pm,today,sel,info);
+  fillModalMonthGrid($('calGrid'),calYear,calMonth,today,sel,info);
+  fillModalMonthGrid($('calGridNext'),ny,nm,today,sel,info);
+  const track=$('calTrack');
+  track.style.transition='none';track.style.transform='translate3d(-100%,0,0)';
   $('calNext').disabled=isCalNextDisabled();
-  if(animDir&&!reduced()){void grid.offsetWidth;grid.classList.add(animDir>0?'cal-slide-next':'cal-slide-prev')}
 }
 function setupCalendarSwipe(){
-  const dlg=$('calendarDialog'),grid=$('calGrid');
-  let sx=0,sy=0,dx=0,mode=0;
-  const resetDrag=()=>{
-    grid.style.transition=reduced()?'':'transform .18s ease-out,opacity .18s ease-out';
-    grid.style.transform='translateX(0)';grid.style.opacity='1';
-    setTimeout(()=>{if(mode===0){grid.style.transition='';grid.style.transform='';grid.style.opacity=''}},200);
-  };
-  dlg.addEventListener('touchstart',e=>{
-    if(e.touches.length!==1||e.target.closest?.('.cal-nav,.sheet-grip,.chips')){mode=0;return}
-    sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0;mode=1;
-    grid.classList.remove('cal-slide-next','cal-slide-prev');grid.style.transition='';
-  },{passive:true});
-  dlg.addEventListener('touchmove',e=>{
-    if(!mode)return;
-    if(e.touches.length>1){mode=0;resetDrag();return}
-    const rawDx=e.touches[0].clientX-sx,rawDy=e.touches[0].clientY-sy;
-    if(mode===1){
-      if(Math.abs(rawDy)>12&&Math.abs(rawDy)>Math.abs(rawDx)){mode=0;return}
-      if(Math.abs(rawDx)>10&&Math.abs(rawDx)>Math.abs(rawDy)*1.2)mode=2;
-    }
-    if(mode===2){
-      e.preventDefault();
-      dx=rawDx;
-      const blocked=dx<0&&isCalNextDisabled();
-      const shiftX=blocked?dx*0.24:dx*0.65;
-      grid.style.transform='translateX('+shiftX.toFixed(1)+'px)';
-      grid.style.opacity=String(Math.max(0.5,1-Math.abs(dx)/(blocked?360:220)));
-    }
-  },{passive:false});
-  const end=()=>{
-    if(mode!==2){mode=0;return}
-    mode=0;calSwipedAt=Date.now();
-    if(dx<=-46&&!isCalNextDisabled())stepCalMonth(1);
-    else if(dx>=46)stepCalMonth(-1);
-    else resetDrag();
-  };
-  dlg.addEventListener('touchend',end,{passive:true});
-  dlg.addEventListener('touchcancel',()=>{if(mode===2){mode=0;resetDrag()}else mode=0},{passive:true});
+  attachMonthTrackSwipe({
+    viewport:$('calViewport'),
+    track:$('calTrack'),
+    isNextDisabled:isCalNextDisabled,
+    onCommit:delta=>stepCalMonth(delta),
+    onSwiped:()=>{calSwipedAt=Date.now()}
+  });
 }
 $('dayTrigger').onclick=openCalendar;
 $('openCalFromPeriod').onclick=openCalendar;
